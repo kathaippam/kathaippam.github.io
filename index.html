@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101816" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Apprendre le tamoul familier d'Eelam en lettres latines, leçon par leçon.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kathaippam">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-512.png">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Kathaippam</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one narrow column; home is a winding lesson path per unit, lessons open as a full-screen card with a chunky action footer. */
+:root{
+  --bg:#F4F6F1; --surface:#FFFFFF; --sunk:#E9EDE5; --ink:#1B2723; --muted:#5B6A64; --line:#D8DFD5;
+  --primary:#0F6B5C; --primary-deep:#09493F; --on-primary:#FFFFFF;
+  --accent:#E8A317; --accent-deep:#B57D0B; --on-accent:#2E1F00;
+  --sel:#1F6FB2; --sel-bg:#E3EEF8;
+  --good:#23824F; --good-bg:#DDF1E4; --bad:#C0392B; --bad-bg:#FAE3DF;
+  --u1:#0F6B5C; --u2:#1F6FB2; --u3:#A63D5C; --u4:#6A4AA0; --u5:#9A6A00; --u6:#2F7D3B;
+  --u7:#0E7490; --u8:#B5521E; --u9:#BE3A34; --u10:#3F51B5; --u11:#5B6B2F; --u12:#9D2C6B; --u13:#8B5A2B; --u14:#4A6D8C; --u15:#B0472F;
+  --on-unit:#FFFFFF; --heart:#E0444F; --flame:#E8761A;
+  --display:"Baloo Thambi 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --tamil:"Baloo Thambi 2","Noto Sans Tamil","Tamil MN","Tamil Sangam MN",sans-serif;
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101816; --surface:#18221F; --sunk:#202C28; --ink:#E6EDE9; --muted:#97A7A0; --line:#2B3834;
+    --primary:#3DB39B; --primary-deep:#237563; --on-primary:#06231D;
+    --accent:#F0B43A; --accent-deep:#A87A1C; --on-accent:#2E1F00;
+    --sel:#6FB0EA; --sel-bg:#172A3D;
+    --good:#5CCB8A; --good-bg:#14301F; --bad:#F2826E; --bad-bg:#3A1C17;
+    --u1:#3DB39B; --u2:#6FB0EA; --u3:#E37C9A; --u4:#A88BE0; --u5:#E2B23F; --u6:#6FC27C;
+    --u7:#4FB8D0; --u8:#F0925A; --u9:#F07C76; --u10:#8C9BF0; --u11:#B5C46E; --u12:#E883BE; --u13:#D9A570; --u14:#93B5D6; --u15:#F08E73;
+    --on-unit:#0E1513; --heart:#F06672; --flame:#F59A45;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101816; --surface:#18221F; --sunk:#202C28; --ink:#E6EDE9; --muted:#97A7A0; --line:#2B3834;
+  --primary:#3DB39B; --primary-deep:#237563; --on-primary:#06231D;
+  --accent:#F0B43A; --accent-deep:#A87A1C; --on-accent:#2E1F00;
+  --sel:#6FB0EA; --sel-bg:#172A3D;
+  --good:#5CCB8A; --good-bg:#14301F; --bad:#F2826E; --bad-bg:#3A1C17;
+  --u1:#3DB39B; --u2:#6FB0EA; --u3:#E37C9A; --u4:#A88BE0; --u5:#E2B23F; --u6:#6FC27C;
+    --u7:#4FB8D0; --u8:#F0925A; --u9:#F07C76; --u10:#8C9BF0; --u11:#B5C46E; --u12:#E883BE; --u13:#D9A570; --u14:#93B5D6; --u15:#F08E73;
+  --on-unit:#0E1513; --heart:#F06672; --flame:#F59A45;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:560px;margin:0 auto}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px solid var(--line);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
+.top-in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:800 24px/1 var(--tamil);box-shadow:0 3px 0 var(--accent-deep)}
+.brand h1{font-size:1.35rem;font-weight:800;letter-spacing:.01em}
+.brand p{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats{display:flex;align-items:center;gap:6px;flex:none}
+.stat{display:inline-flex;align-items:center;gap:4px;font:700 1rem/1 var(--display);padding:6px 8px;border-radius:10px;font-variant-numeric:tabular-nums}
+.stat svg{width:20px;height:20px}
+.stat.streak{color:var(--flame)} .stat.xp{color:var(--accent-deep)}
+:root[data-theme="dark"] .stat.xp{color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .stat.xp{color:var(--accent)}}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:2px solid transparent;background:transparent;display:grid;place-items:center;color:var(--muted)}
+.icon-btn:hover{background:var(--sunk)}
+.icon-btn svg{width:22px;height:22px}
+
+/* Home */
+.intro{padding-block:20px 4px;color:var(--muted);max-width:60ch}
+.intro b{color:var(--ink)}
+.unit{margin-top:24px}
+.unit-banner{background:var(--uc);color:var(--on-unit);border-radius:var(--r);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 0 color-mix(in srgb,var(--uc) 65%,#000)}
+.unit-banner .eyebrow{font:700 .72rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+.unit-banner h2{font-size:1.45rem;font-weight:800}
+.unit-banner p.sub{font-size:.9rem;opacity:.9;margin-top:2px}
+.guide-btn{flex:none;display:inline-flex;align-items:center;gap:6px;border:2px solid color-mix(in srgb,var(--on-unit) 45%,transparent);background:transparent;color:var(--on-unit);border-radius:12px;padding:8px 12px;font:700 .9rem/1 var(--display)}
+.guide-btn svg{width:18px;height:18px}
+.guide-btn:hover{background:color-mix(in srgb,var(--on-unit) 14%,transparent)}
+.path{display:flex;flex-direction:column;align-items:center;gap:18px;padding-block:28px 8px}
+.node-row{position:relative;transform:translateX(var(--x,0));display:flex;flex-direction:column;align-items:center;gap:6px}
+.node{width:72px;height:72px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--uc);color:var(--on-unit);box-shadow:0 6px 0 color-mix(in srgb,var(--uc) 62%,#000);transition:transform .08s}
+.node:active{transform:translateY(5px);box-shadow:0 1px 0 color-mix(in srgb,var(--uc) 62%,#000)}
+.node svg{width:32px;height:32px}
+.node.locked{background:var(--sunk);color:var(--muted);box-shadow:0 6px 0 var(--line)}
+.node.done{background:var(--accent);color:var(--on-accent);box-shadow:0 6px 0 var(--accent-deep)}
+.node.current{outline:4px solid color-mix(in srgb,var(--uc) 30%,transparent);outline-offset:5px}
+.node-label{font:600 .8rem/1 var(--body);color:var(--muted)}
+.bubble{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--surface);color:var(--uc);border:2px solid var(--line);border-radius:12px;padding:6px 12px;font:800 .9rem/1 var(--display);white-space:nowrap;letter-spacing:.02em;animation:bob 1.6s ease-in-out infinite}
+.bubble::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--line)}
+@keyframes bob{50%{transform:translate(-50%,-4px)}}
+.finish{margin-top:32px;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 22px;border-radius:14px;border:0;background:var(--primary);color:var(--on-primary);font:800 1.05rem/1 var(--display);letter-spacing:.04em;text-transform:uppercase;box-shadow:0 4px 0 var(--primary-deep);transition:transform .06s}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--primary-deep)}
+.btn:disabled{background:var(--sunk);color:var(--muted);box-shadow:0 4px 0 var(--line);cursor:not-allowed}
+.btn.ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.good{background:var(--good);box-shadow:0 4px 0 color-mix(in srgb,var(--good) 60%,#000);color:var(--on-primary)}
+.btn.bad{background:var(--bad);box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 60%,#000);color:var(--on-primary)}
+.btn.block{width:100%}
+
+/* Lesson */
+.lesson{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.l-top{flex:none;max-width:600px;width:100%;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:12px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.bar{flex:1;height:16px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:99px;background:var(--primary);transition:width .35s ease;position:relative}
+.bar span::after{content:"";position:absolute;left:8px;right:8px;top:3px;height:4px;border-radius:99px;background:rgba(255,255,255,.35)}
+.hearts{display:inline-flex;align-items:center;gap:4px;color:var(--heart);font:800 1.05rem/1 var(--display);font-variant-numeric:tabular-nums}
+.hearts svg{width:24px;height:24px}
+.l-body{flex:1;overflow-y:auto}
+.l-inner{max-width:600px;margin:0 auto;padding-block:12px 24px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+.kicker{font:700 .78rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--sel)}
+.prompt{font-size:1.6rem;font-weight:800}
+.prompt q{quotes:"« " " »"}
+.say{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:var(--r);background:var(--surface);border:2px solid var(--line)}
+.say .fr{font-size:1.15rem;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:14px 16px;border-radius:14px;background:var(--surface);border:2px solid var(--line);border-bottom-width:4px;font-size:1.05rem;font-weight:600;min-height:58px}
+.opt:hover:not(:disabled){background:var(--sunk)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font:700 .8rem/1 var(--body);color:var(--muted)}
+.opt .txt{display:flex;flex-direction:column;min-width:0}
+.opt.sel{border-color:var(--sel);background:var(--sel-bg);color:var(--sel)}
+.opt.sel .k{border-color:var(--sel);color:var(--sel)}
+.opt.right{border-color:var(--good);background:var(--good-bg);color:var(--good)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.opt:disabled{cursor:default}
+.tm{font-family:var(--tamil);font-size:.85rem;font-weight:500;color:var(--muted)}
+.ta{font-family:var(--display);font-weight:700}
+
+/* Intro card */
+.card-new{background:var(--surface);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.card-new .big{font:800 2.4rem/1.1 var(--display);color:var(--primary);word-break:break-word}
+.card-new .fr{font-size:1.2rem;font-weight:600}
+.card-new .tm{font-size:1rem}
+.note{font-size:.95rem;color:var(--muted);max-width:52ch}
+.card-new .note{margin-top:10px;padding-top:14px;border-top:2px dashed var(--line)}
+
+/* Build */
+.answer-line{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:10px 0 12px;border-bottom:2px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0 58px,var(--line) 58px 60px)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{padding:10px 14px;border-radius:12px;background:var(--surface);border:2px solid var(--line);border-bottom-width:4px;font:700 1.1rem/1 var(--display)}
+.tile:hover:not(:disabled){background:var(--sunk)}
+.tile.ghosted{background:var(--sunk);color:transparent;border-color:var(--sunk);cursor:default}
+
+/* Match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:grid;gap:10px;align-content:start;min-width:0}
+.mbtn{padding:12px;border-radius:14px;background:var(--surface);border:2px solid var(--line);border-bottom-width:4px;font-weight:600;font-size:.98rem;min-height:58px;text-align:center;word-break:break-word}
+.mbtn.ta-side{font:700 1.08rem/1.2 var(--display)}
+.mbtn.sel{border-color:var(--sel);background:var(--sel-bg);color:var(--sel)}
+.mbtn.solved{border-color:transparent;background:var(--sunk);color:var(--muted);opacity:.55;cursor:default}
+.mbtn.badflash{border-color:var(--bad);background:var(--bad-bg);color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* Write */
+.write-in{width:100%;min-height:120px;resize:none;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:600 1.2rem/1.4 var(--display)}
+.write-in:focus{border-color:var(--sel);outline:none}
+.hint{font-size:.9rem;color:var(--muted)}
+
+/* Footer feedback */
+.l-foot{flex:none;border-top:2px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
+.l-foot.ok{background:var(--good-bg);border-color:transparent}
+.l-foot.ko{background:var(--bad-bg);border-color:transparent}
+.foot-in{max-width:600px;margin:0 auto;padding-block:16px 18px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+.fb{display:flex;gap:12px;align-items:flex-start}
+.fb-ico{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface)}
+.fb-ico svg{width:26px;height:26px}
+.l-foot.ok .fb-ico{color:var(--good)} .l-foot.ko .fb-ico{color:var(--bad)}
+.fb-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fb-txt strong{font:800 1.35rem/1.15 var(--display)}
+.l-foot.ok .fb-txt strong{color:var(--good)} .l-foot.ko .fb-txt strong{color:var(--bad)}
+.fb-txt .fb-sub{font-size:.85rem;color:var(--muted)}
+.fb-txt .ans{font-weight:600}
+.l-foot.ok .ans{color:var(--good)} .l-foot.ko .ans{color:var(--bad)}
+
+/* End screens */
+.end{flex:1;overflow-y:auto;display:flex}
+.end-in{margin:auto;max-width:480px;width:100%;padding-block:32px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.medal{width:120px;height:120px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;box-shadow:0 8px 0 var(--accent-deep);font:800 56px/1 var(--tamil)}
+.medal.sad{background:var(--sunk);color:var(--heart);box-shadow:0 8px 0 var(--line)}
+.medal svg{width:60px;height:60px}
+.end h2{font-size:2rem;font-weight:800}
+.end p.lead{color:var(--muted);max-width:40ch}
+.tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.res{border-radius:14px;border:2px solid var(--c);overflow:hidden;background:var(--surface)}
+.res .lab{background:var(--c);color:var(--on-unit);font:700 .72rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:7px 4px}
+.res .val{display:flex;align-items:center;justify-content:center;gap:4px;padding:12px 4px;font:800 1.4rem/1 var(--display);color:var(--c);font-variant-numeric:tabular-nums}
+.res .val svg{width:20px;height:20px}
+.end .actions{display:grid;gap:12px;width:100%}
+
+/* Sheets */
+.backdrop{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,#000 45%,transparent);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:640px){.backdrop{align-items:center}}
+.sheet{background:var(--surface);color:var(--ink);width:100%;max-width:560px;max-height:88vh;overflow-y:auto;border-radius:22px 22px 0 0;padding-block:20px calc(24px + env(safe-area-inset-bottom,0px));padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+@media (min-width:640px){.sheet{border-radius:22px}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sheet-head h2{font-size:1.5rem;font-weight:800}
+.sheet .tips{background:var(--sunk);border-radius:14px;padding:14px 16px;font-size:.92rem}
+.sheet .tips ul{margin:6px 0 0;padding-left:18px;display:grid;gap:2px}
+.vocab{list-style:none;margin:0;padding:0;display:grid}
+.vocab li{padding-block:12px;border-bottom:2px solid var(--sunk);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px}
+.vocab li:last-child{border-bottom:0}
+.vocab .ta{font-size:1.15rem;color:var(--primary)}
+.vocab .frc{color:var(--ink);font-weight:500}
+.vocab .note{grid-column:1/-1;font-size:.88rem}
+.unit-note{font-size:.92rem;color:var(--muted);border-left:4px solid var(--accent);padding-left:12px}
+.row-set{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px;border-bottom:2px solid var(--sunk)}
+.row-set .t{display:flex;flex-direction:column;min-width:0}
+.row-set .t small{color:var(--muted);font-size:.85rem}
+.switch{flex:none;width:54px;height:32px;border-radius:99px;border:0;background:var(--line);position:relative;transition:background .15s}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--surface);transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch[aria-checked="true"]{background:var(--primary)}
+.switch[aria-checked="true"]::after{transform:translateX(22px)}
+.confirm-text{color:var(--muted)}
+.sheet .actions{display:grid;gap:10px}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:.95rem;max-width:calc(100% - 32px);text-align:center}
+
+@media (max-width:420px){
+  .prompt{font-size:1.35rem}
+  .card-new .big{font-size:2rem}
+  .brand p{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+const UNITS = [
+  { id:'salut', title:'Salutations', sub:'Bonjour, ça va, merci, au revoir', c:'--u1',
+    unitNote:'Ici, on vouvoie toujours avec « ningal ». C\'est la forme respectueuse, et elle marche avec tout le monde.', items:[
+    {fr:'bonjour', ta:'vanakam', tm:'வணக்கம்', note:'Se dit à toute heure de la journée.', alt:['vanakkam']},
+    {fr:'ça va ?', ta:'éppidi, sougama ?', tm:'எப்பிடி, சுகமா?', note:'Mot à mot « alors, ça va ? ». « Éppidi » est la prononciation de Jaffna, en Inde on dit « eppadi ». On peut aussi dire juste « sougama ? ». La voix monte sur « ma ».', alt:['eppidi sugamaa','eppadi sugama','eppadi sougama','sougama','sugamaa']},
+    {fr:'oui', ta:'ôm', tm:'ஓம்', note:'Le « oui » typique d\'Eelam. En Inde on dit « aama ».', alt:['om','oam']},
+    {fr:'merci', ta:'nandri', tm:'நன்றி', note:'Entre proches, on remercie peu : ça peut sembler trop formel.'},
+    {fr:'oui, ça va', ta:'ôm, sougam', tm:'ஓம், சுகம்', alt:['om sugam','oam sugam']},
+    {fr:'et vous ?', ta:'ningal éppidi ?', tm:'நீங்கள் எப்பிடி?', note:'« Ningal » est le « vous » de politesse. À utiliser avec les aînés et les gens qu\'on ne connaît pas.', alt:['neengal eppidi','ningal eppadi','neenga eppadi']},
+    {fr:'pas mal', ta:'paravayillai', tm:'பரவாயில்லை', note:'Veut aussi dire « ce n\'est pas grave ».', alt:['paravaayillai','paravailai']},
+    {fr:'au revoir (je pars)', ta:'poyitou varén', tm:'போயிட்டு வாறன்', note:'Mot à mot « je pars et je reviens ». Ne dis jamais seulement « porén » : ça porte malheur. À Jaffna on entend aussi « poyitou varan ».', alt:['poyittu vaaren','poyitou varan','poittu varen','poitu varan']},
+    {fr:'au revoir (à celui qui part)', ta:'sari, poyitou vango', tm:'சரி, போயிட்டு வாங்கோ', note:'Mot à mot « d\'accord, allez et revenez ». Le « -go » à la fin rend la phrase polie, c\'est typique de Jaffna.', alt:['sari poyittu vaango','sari poitu vango','sari poyitu vanga']},
+  ]},
+  { id:'famille', title:'La famille proche', sub:'Papa, maman, frères et sœurs', c:'--u2', items:[
+    {fr:'papa', ta:'appa', tm:'அப்பா'},
+    {fr:'maman', ta:'amma', tm:'அம்மா'},
+    {fr:'grand frère', ta:'anna', tm:'அண்ணா', note:'On le dit aussi à un homme un peu plus âgé, par respect.'},
+    {fr:'grande sœur', ta:'akka', tm:'அக்கா', note:'On le dit aussi à une femme un peu plus âgée, par respect.'},
+    {fr:'petit frère', ta:'tambi', tm:'தம்பி', note:'Sert aussi à appeler gentiment un garçon plus jeune.', alt:['thambi']},
+    {fr:'petite sœur', ta:'tangatchi', tm:'தங்கச்சி', note:'Sert aussi à appeler gentiment une fille plus jeune.', alt:['thangachchi','tangachi']},
+  ]},
+  { id:'grands', title:'Les grands-parents', sub:'Côté papa, côté maman', c:'--u3',
+    unitNote:'Facile à retenir : on colle deux mots. Appa + amma = appamma, la mère de papa.', items:[
+    {fr:'grand-père (côté papa)', ta:'appappa', tm:'அப்பப்பா', note:'Le père de papa : appa + appa.'},
+    {fr:'grand-mère (côté papa)', ta:'appamma', tm:'அப்பம்மா', note:'La mère de papa : appa + amma.'},
+    {fr:'grand-père (côté maman)', ta:'ammappa', tm:'அம்மப்பா', note:'Le père de maman : amma + appa.'},
+    {fr:'grand-mère (côté maman)', ta:'ammamma', tm:'அம்மம்மா', note:'La mère de maman : amma + amma.'},
+    {fr:'mamie', ta:'atchi', tm:'ஆச்சி', note:'Très utilisé à Jaffna.', alt:['aachchi','achi']},
+    {fr:'papi', ta:'appou', tm:'அப்பு', note:'Utilisé à Jaffna.', alt:['appu']},
+  ]},
+  { id:'oncles', title:'Oncles et tantes', sub:'Chaque oncle a son nom', c:'--u4',
+    unitNote:'En tamoul, on ne dit pas juste « oncle » : le mot change selon le côté de la famille et l\'âge.', items:[
+    {fr:'oncle (frère aîné de papa)', ta:'périyappa', tm:'பெரியப்பா', note:'Mot à mot « grand papa ».', alt:['periyappa']},
+    {fr:'oncle (frère cadet de papa)', ta:'sittappa', tm:'சித்தப்பா', note:'À Jaffna on dit aussi « kounjiappou ».', alt:['siththappa','kounjiappou','kunjiappu']},
+    {fr:'tante (sœur aînée de maman)', ta:'périyamma', tm:'பெரியம்மா', note:'Mot à mot « grande maman ».', alt:['periyamma']},
+    {fr:'tante (sœur cadette de maman)', ta:'sitti', tm:'சித்தி', note:'À Jaffna on dit aussi « kounjamma ».', alt:['siththi','kounjamma','kunjamma']},
+    {fr:'oncle (frère de maman)', ta:'mama', tm:'மாமா', note:'On le dit aussi aux hommes plus âgés, par respect.', alt:['maama']},
+    {fr:'tante (sœur de papa)', ta:'mami', tm:'மாமி', note:'On le dit aussi aux femmes plus âgées, par respect.', alt:['maami']},
+  ]},
+  { id:'couple', title:'Couple, enfants, cousins', sub:'Mari, femme, fils, fille', c:'--u5',
+    unitNote:'Les enfants des frères de papa et des sœurs de maman ne sont pas des « cousins » : on les appelle anna, akka, tambi, tangatchi.', items:[
+    {fr:'mari', ta:'pourouchan', tm:'புருஷன்', alt:['purushan','puruchan']},
+    {fr:'femme (épouse)', ta:'péndil', tm:'பெண்டில்', note:'Mot typique d\'Eelam.', alt:['pendil']},
+    {fr:'fils', ta:'magan', tm:'மகன்', alt:['mahan']},
+    {fr:'fille (enfant)', ta:'magal', tm:'மகள்', alt:['mahal']},
+    {fr:'bébé, petit', ta:'kounjou', tm:'குஞ்சு', note:'Mot affectueux pour un bébé ou un petit enfant.', alt:['kunju']},
+    {fr:'cousin (fils de mama ou mami)', ta:'matchan', tm:'மச்சான்', note:'Entre potes, ça veut aussi dire « mon pote ».', alt:['machchan','machan']},
+    {fr:'cousine (fille de mama ou mami)', ta:'matchal', tm:'மச்சாள்', alt:['machchal','machal']},
+  ]},
+  { id:'phrases', title:'Phrases du quotidien', sub:'Ce qu\'on dit tous les jours, en vouvoyant', c:'--u6',
+    unitNote:'Toutes ces phrases sont au vouvoiement : tu peux les dire à tes aînés sans risque.', items:[
+    {fr:'comment allez-vous ?', ta:'éppidi iroukkiringal ?', tm:'எப்பிடி இருக்கிறீங்கள்?', note:'« Éppidi » est la prononciation de Jaffna. En Inde on dit « eppadi ».', alt:['eppidi irukkireengal','eppadi irukkeengal','eppidi irukiringal']},
+    {fr:'je vais bien', ta:'nan nalla iroukkirén', tm:'நான் நல்லா இருக்கிறன்', note:'À Jaffna on entend aussi « iroukkiran ».', alt:['naan nallaa irukkiren','nan nalla iroukkiran']},
+    {fr:'qu\'est-ce que vous faites ?', ta:'énna seyyiringal ?', tm:'என்ன செய்யிறீங்கள்?', alt:['enna seyyireengal','enna seyiringal']},
+    {fr:'vous avez mangé ?', ta:'sapittingala ?', tm:'சாப்பிட்டீங்களா?', note:'Question très courante : c\'est une façon de montrer qu\'on tient à quelqu\'un.', alt:['saappitteengalaa','sapitingala']},
+    {fr:'venez ici', ta:'inga vango', tm:'இங்க வாங்கோ', note:'Le « -go » à la fin rend la demande polie. À Jaffna on dit aussi « indja vango ».', alt:['inga vaango','inja vango','indja vango','inga vanga']},
+    {fr:'je sais pas', ta:'énakkou tériyadou', tm:'எனக்குத் தெரியாது', alt:['enakku theriyaathu','enaku teriyadu']},
+    {fr:'on se voit plus tard', ta:'pirakou santippam', tm:'பிறகு சந்திப்பம்', alt:['piragu santhippam','piraku santipam']},
+    {fr:'d\'accord', ta:'sari', tm:'சரி'},
+  ]},
+  { id:'verbes', title:'Verbes du quotidien', sub:'Manger, boire, aller, venir…', c:'--u7',
+    unitNote:'Ces verbes sont à l\'infinitif. Pour demander poliment, on change la fin en « -oungo » : sapida (manger) devient sapidoungo (mangez).', items:[
+    {fr:'manger', ta:'sapida', tm:'சாப்பிட', alt:['saappida','sappida']},
+    {fr:'boire', ta:'koudikka', tm:'குடிக்க', alt:['kudikka','koudika']},
+    {fr:'aller', ta:'poga', tm:'போக', alt:['pooga','poha']},
+    {fr:'venir', ta:'vara', tm:'வர', alt:['vaara']},
+    {fr:'parler', ta:'kathaikka', tm:'கதைக்க', note:'Mot typique d\'Eelam. En Inde on dit « pesa ».', alt:['kadaikka','kathaika']},
+    {fr:'regarder, voir', ta:'parkka', tm:'பார்க்க', alt:['paarkka','parka']},
+    {fr:'donner', ta:'koudoukka', tm:'குடுக்க', alt:['kudukka','koudouka']},
+    {fr:'faire', ta:'seyya', tm:'செய்ய', alt:['seya','cheyya']},
+    {fr:'acheter', ta:'vanga', tm:'வாங்க', note:'Attention : en Inde, « vanga » veut aussi dire « venez ». À Jaffna, on dit « vango » pour venez.', alt:['vaanga']},
+    {fr:'être, rester, s\'asseoir', ta:'irukka', tm:'இருக்க', alt:['iroukka','iruka']},
+    {fr:'se coucher, aller dormir', ta:'padoukka', tm:'படுக்க', note:'Mot à mot « s\'allonger ». C\'est ce qu\'on dit pour aller dormir.', alt:['padukka','paduka']},
+    {fr:'travailler', ta:'vélai seyya', tm:'வேலை செய்ய', note:'Mot à mot « faire du travail ». Vélai = travail.', alt:['velai seyya','velai seya']},
+  ]},
+  { id:'actions', title:'Actions du quotidien', sub:'Accueillir, demander, comprendre', c:'--u8',
+    unitNote:'Toutes ces phrases sont polies. La fin « -go » est la marque de politesse typique de Jaffna.', items:[
+    {fr:'mangez', ta:'sapidoungo', tm:'சாப்பிடுங்கோ', note:'On le dit sans arrêt aux invités. Refuser une fois, c\'est poli. Refuser deux fois, c\'est vexant.', alt:['saappidungo','sapidungo']},
+    {fr:'asseyez-vous', ta:'iroungo', tm:'இருங்கோ', note:'La première chose qu\'on dit quand quelqu\'un arrive à la maison.', alt:['irungo','irounga']},
+    {fr:'buvez du thé', ta:'tétanni koudiyoungo', tm:'தேத்தண்ணி குடியுங்கோ', alt:['theththanni kudiyungo','tetanni kudiungo']},
+    {fr:'venez manger', ta:'sapida vango', tm:'சாப்பிட வாங்கோ', alt:['saappida vaango','sapida vanga']},
+    {fr:'attendez un peu', ta:'kontcham poroungo', tm:'கொஞ்சம் பொறுங்கோ', note:'Très Jaffna. On entend aussi « kontcham iroungo ».', alt:['konjam porungo','konjam irungo','kontcham iroungo']},
+    {fr:'parlez doucement', ta:'mella kathaiyoungo', tm:'மெல்லக் கதையுங்கோ', note:'Mella veut dire « doucement » ou « lentement ».', alt:['mella kathaiyungo','mella kadaiungo']},
+    {fr:'répétez, s\'il vous plaît', ta:'tiroumba solloungo', tm:'திரும்பச் சொல்லுங்கோ', note:'Mot à mot « redites ». La forme en « -go » suffit pour être poli.', alt:['thirumba sollungo','tirumba solungo']},
+    {fr:'je ne comprends pas', ta:'énakkou vilangellai', tm:'எனக்கு விளங்கேல்லை', note:'Très typique d\'Eelam. En Inde on dirait « puriyala ».', alt:['enakku vilangelle','enaku vilangelai']},
+    {fr:'je vais dormir', ta:'nan padoukka porén', tm:'நான் படுக்கப் போறன்', note:'À Jaffna on entend aussi « poran ».', alt:['naan padukka poren','nan padukka poran']},
+    {fr:'je vais au travail', ta:'nan vélaikkou porén', tm:'நான் வேலைக்குப் போறன்', note:'Vélaikkou = « au travail ».', alt:['naan velaikku poren','nan velaikku poran']},
+  ]},
+  { id:'aliments', title:'Les aliments', sub:'Riz, curry, thé, piment', c:'--u9', items:[
+    {fr:'riz (cuit)', ta:'sorou', tm:'சோறு', note:'Le riz cuit, celui qu\'on mange. Le riz cru se dit « arisi ».', alt:['soru','chorou']},
+    {fr:'curry', ta:'kari', tm:'கறி', alt:['kary','curry']},
+    {fr:'eau', ta:'tanni', tm:'தண்ணி', alt:['thanni','tani']},
+    {fr:'thé', ta:'tétanni', tm:'தேத்தண்ணி', note:'Mot de Jaffna : mot à mot « eau de thé ». Il se boit sucré, avec du lait.', alt:['theththanni','tetani']},
+    {fr:'lait', ta:'pal', tm:'பால்', alt:['paal']},
+    {fr:'poisson', ta:'min', tm:'மீன்', alt:['meen']},
+    {fr:'poulet', ta:'kozhi', tm:'கோழி', note:'Le « zh » se dit comme un « r » très doux.', alt:['koli','kori','kozi']},
+    {fr:'œuf', ta:'mouttai', tm:'முட்டை', alt:['muttai','moutai']},
+    {fr:'légumes', ta:'marakkari', tm:'மரக்கறி', note:'Mot typique du Sri Lanka. En Inde on dit « kaaykari ».', alt:['marakari']},
+    {fr:'pain', ta:'pan', tm:'பாண்', alt:['paan']},
+    {fr:'piment', ta:'milagay', tm:'மிளகாய்', alt:['milagai','milakai']},
+    {fr:'c\'est délicieux', ta:'nalla rousi', tm:'நல்ல ருசி', note:'Mot à mot « bon goût ». Le plus beau compliment à faire à celle ou celui qui a cuisiné.', alt:['nalla rusi','nala rusi']},
+  ]},
+  { id:'directions', title:'Les directions', sub:'Droite, gauche, ici, là-bas', c:'--u10', items:[
+    {fr:'à droite', ta:'valappakkam', tm:'வலப்பக்கம்', note:'Pakkam veut dire « côté ».', alt:['valapakkam','valappakam']},
+    {fr:'à gauche', ta:'idappakkam', tm:'இடப்பக்கம்', alt:['idapakkam','idappakam']},
+    {fr:'tout droit', ta:'nera', tm:'நேரா', alt:['neraa','naera']},
+    {fr:'ici', ta:'inga', tm:'இங்க', note:'À Jaffna on dit aussi « indja ».', alt:['inja','indja']},
+    {fr:'là-bas', ta:'anga', tm:'அங்க', note:'À Jaffna on dit aussi « andja ».', alt:['anja','andja']},
+    {fr:'près', ta:'kitta', tm:'கிட்ட', alt:['kita']},
+    {fr:'loin', ta:'touram', tm:'தூரம்', alt:['thooram','turam']},
+    {fr:'où ?', ta:'enga ?', tm:'எங்க?', note:'À Jaffna on dit aussi « endja ».', alt:['enja','endja']},
+    {fr:'où est la maison ?', ta:'vidou enga ?', tm:'வீடு எங்க?', note:'Vidou = maison.', alt:['veedu enga','vidu enga']},
+    {fr:'c\'est loin ?', ta:'tourama ?', tm:'தூரமா?', alt:['thooramaa','turama']},
+    {fr:'tournez à droite', ta:'valappakkam tiroumboungo', tm:'வலப்பக்கம் திரும்புங்கோ', alt:['valappakkam thirumbungo','valapakkam tirumbungo']},
+    {fr:'allez tout droit', ta:'nera pongo', tm:'நேரா போங்கோ', alt:['neraa poongo','nera ponga']},
+  ]},
+  { id:'utiles', title:'Mots utiles', sub:'Non, pardon, combien, quand…', c:'--u11', items:[
+    {fr:'non', ta:'illai', tm:'இல்லை', note:'On l\'entend aussi raccourci en « ille ».', alt:['ille','ilai']},
+    {fr:'pardon, excusez-moi', ta:'mannikkavoum', tm:'மன்னிக்கவும்', note:'Assez formel. Dans la vie de tous les jours, beaucoup disent simplement « sorry ».', alt:['mannikkavum','manikavum']},
+    {fr:'combien ?', ta:'évvalavou ?', tm:'எவ்வளவு?', note:'Pour demander un prix : « évvalavou ? ».', alt:['evvalavu','evalavu']},
+    {fr:'quoi ?', ta:'énna ?', tm:'என்ன?', alt:['enna','ena']},
+    {fr:'quand ?', ta:'éppa ?', tm:'எப்ப?', alt:['eppa','epa']},
+    {fr:'pourquoi ?', ta:'én ?', tm:'ஏன்?', alt:['een','aen']},
+    {fr:'qui ?', ta:'ar ?', tm:'ஆர்?', note:'Mot de Jaffna. En Inde on dit « yaar ».', alt:['aar','yar','yaar']},
+    {fr:'maintenant', ta:'ippa', tm:'இப்ப', alt:['ipa','ippo']},
+    {fr:'aujourd\'hui', ta:'indaikkou', tm:'இண்டைக்கு', note:'Mot de Jaffna. En Inde on dit « innaikku ».', alt:['indaikku','indaiku']},
+    {fr:'demain', ta:'nalaikkou', tm:'நாளைக்கு', alt:['naalaikku','nalaiku']},
+    {fr:'hier', ta:'néttou', tm:'நேற்று', alt:['nettu','netrou','netru']},
+    {fr:'un peu', ta:'kontcham', tm:'கொஞ்சம்', alt:['konjam','kontcham']},
+  ]},
+  { id:'pronoms', title:'Les pronoms', sub:'Je, vous, il, elle, nous…', c:'--u12',
+    unitNote:'On reste au vouvoiement : « ningal » pour parler à quelqu\'un. Pour parler d\'un aîné, on dit « avar » plutôt que « avan » ou « aval ».', items:[
+    {fr:'je, moi', ta:'nan', tm:'நான்', alt:['naan']},
+    {fr:'vous', ta:'ningal', tm:'நீங்கள்', note:'Le « vous » de politesse, et aussi le « vous » pluriel.', alt:['neengal','ninggal']},
+    {fr:'il (plus jeune ou même âge)', ta:'avan', tm:'அவன்', note:'Pour un garçon ou un homme plus jeune que soi, ou du même âge.', alt:['awan']},
+    {fr:'elle (plus jeune ou même âge)', ta:'aval', tm:'அவள்', note:'Pour une fille ou une femme plus jeune que soi, ou du même âge.', alt:['awal']},
+    {fr:'il ou elle (poli, pour un aîné)', ta:'avar', tm:'அவர்', note:'La forme respectueuse, pour un homme ou une femme plus âgé.', alt:['awar']},
+    {fr:'nous', ta:'nangal', tm:'நாங்கள்', alt:['naangal','nangel']},
+    {fr:'ils, elles', ta:'avai', tm:'அவை', note:'Mot de Jaffna. Plus formel : « avargal ».', alt:['avargal','avarkal']},
+    {fr:'ceci, ça (ici)', ta:'idou', tm:'இது', alt:['idu','ithu']},
+    {fr:'cela (là-bas)', ta:'adou', tm:'அது', alt:['adu','athu']},
+    {fr:'mon, ma, mes', ta:'énra', tm:'என்ர', note:'Façon de Jaffna. Exemple : énra amma (ma mère). En Inde on dit « en ».', alt:['enra','enda','énda']},
+    {fr:'votre, vos', ta:'oungada', tm:'உங்கட', note:'Façon de Jaffna. Exemple : oungada vidou (votre maison).', alt:['ungada','ungade']},
+    {fr:'comment vous appelez-vous ?', ta:'oungada péyar énna ?', tm:'உங்கட பெயர் என்ன?', note:'Mot à mot « votre nom, quoi ? ». Péyar = nom.', alt:['ungada peyar enna','oungada peyar ena']},
+  ]},
+  { id:'chiffres', title:'Les chiffres', sub:'De 1 à 10, et combien ça coûte', c:'--u13',
+    unitNote:'Ce sont les chiffres comme on les dit à Jaffna, à l\'oral. À l\'écrit ou en Inde, certains sont un peu différents (onrou, irandou, moundrou).', items:[
+    {fr:'un (1)', ta:'ondou', tm:'ஒண்டு', note:'Façon de Jaffna. En Inde on dit « onnou ».', alt:['ondu','onru','onnu']},
+    {fr:'deux (2)', ta:'rendou', tm:'ரெண்டு', alt:['rendu','irandu','randu']},
+    {fr:'trois (3)', ta:'moundou', tm:'மூண்டு', note:'Façon de Jaffna. En Inde on dit « mounou ».', alt:['moondu','munru','moonu']},
+    {fr:'quatre (4)', ta:'nalou', tm:'நாலு', alt:['naalu','nalu']},
+    {fr:'cinq (5)', ta:'andjou', tm:'அஞ்சு', alt:['anju','anjou','ainthu']},
+    {fr:'six (6)', ta:'arou', tm:'ஆறு', alt:['aaru','aru']},
+    {fr:'sept (7)', ta:'élou', tm:'ஏழு', note:'Écrit avec le son « zh », mais à Jaffna on dit presque « élou ».', alt:['ezhu','elu','yelu']},
+    {fr:'huit (8)', ta:'éttou', tm:'எட்டு', alt:['ettu','etu']},
+    {fr:'neuf (9)', ta:'onbadou', tm:'ஒன்பது', alt:['onpathu','onbathu','onbadu']},
+    {fr:'dix (10)', ta:'pattou', tm:'பத்து', alt:['paththu','pattu']},
+    {fr:'cent (100)', ta:'nourou', tm:'நூறு', alt:['nooru','nuru']},
+    {fr:'ça coûte combien ?', ta:'idou évvalavou ?', tm:'இது எவ்வளவு?', note:'Mot à mot « ceci, combien ? ».', alt:['idu evvalavu','ithu evalavu']},
+  ]},
+  { id:'maison', title:'La maison', sub:'Porte, cuisine, chaise, clé', c:'--u14',
+    unitNote:'Plusieurs mots de la maison viennent du portugais, une trace de l\'histoire du Sri Lanka : koussini (cuisine), méssai (table), yannal (fenêtre).', items:[
+    {fr:'maison', ta:'vidou', tm:'வீடு', alt:['veedu','vidu']},
+    {fr:'porte', ta:'kadavou', tm:'கதவு', alt:['kadavu','kathavu']},
+    {fr:'chambre, pièce', ta:'arai', tm:'அறை', alt:['arey']},
+    {fr:'cuisine', ta:'koussini', tm:'குசினி', note:'Mot du Sri Lanka, du portugais « cozinha ».', alt:['kusini','kousini']},
+    {fr:'lit', ta:'kattil', tm:'கட்டில்', alt:['katil']},
+    {fr:'chaise', ta:'kadirai', tm:'கதிரை', note:'Mot d\'Eelam. En Inde on dit « narkali ».', alt:['kathirai','kadirey']},
+    {fr:'table', ta:'méssai', tm:'மேசை', note:'Du portugais « mesa ».', alt:['mesai','mesei']},
+    {fr:'fenêtre', ta:'yannal', tm:'யன்னல்', note:'Mot de Jaffna. En Inde on dit « djannal ».', alt:['yanal','jannal']},
+    {fr:'jardin, cour', ta:'valavou', tm:'வளவு', note:'Mot de Jaffna pour le terrain autour de la maison.', alt:['valavu','valau']},
+    {fr:'clé', ta:'tirappou', tm:'திறப்பு', note:'Mot d\'Eelam. En Inde on dit « savi ».', alt:['thirappu','tirapu']},
+    {fr:'entrez', ta:'oulla vango', tm:'உள்ள வாங்கோ', note:'Mot à mot « venez à l\'intérieur ». À dire en accueillant quelqu\'un.', alt:['ulla vaango','oula vango']},
+    {fr:'fermez la porte', ta:'kadavai sattoungo', tm:'கதவைச் சாத்துங்கோ', alt:['kadavai saaththungo','kathavai sathungo']},
+  ]},
+  { id:'temps', title:'Le temps et les moments', sub:'Matin, soir, semaine, heure', c:'--u15', items:[
+    {fr:'jour', ta:'nal', tm:'நாள்', alt:['naal']},
+    {fr:'matin', ta:'kalamai', tm:'காலமை', note:'Façon de Jaffna. En Inde on dit « kalaila ».', alt:['kaalamai','kalamei']},
+    {fr:'midi, après-midi', ta:'mattiyanam', tm:'மத்தியானம்', alt:['maththiyaanam','matiyanam']},
+    {fr:'soir', ta:'pinnéram', tm:'பின்னேரம்', note:'Mot typique d\'Eelam. En Inde on dit « sayangalam ».', alt:['pinneram','pineram']},
+    {fr:'nuit', ta:'iravou', tm:'இரவு', note:'À Jaffna on dit aussi « ra ».', alt:['iravu','irau']},
+    {fr:'semaine', ta:'kizhamai', tm:'கிழமை', note:'Veut aussi dire « jour de la semaine ».', alt:['kilamai','kizamai']},
+    {fr:'mois', ta:'masam', tm:'மாசம்', alt:['maasam','masem']},
+    {fr:'année', ta:'varoucham', tm:'வருஷம்', alt:['varusham','varusam']},
+    {fr:'heure', ta:'mani', tm:'மணி', alt:['maani']},
+    {fr:'à quelle heure ?', ta:'éttanai manikkou ?', tm:'எத்தனை மணிக்கு?', alt:['eththanai manikku','etanai maniku']},
+    {fr:'tous les jours', ta:'ovvorou naloum', tm:'ஒவ்வொரு நாளும்', alt:['ovvoru naalum','ovoru nalum']},
+    {fr:'à demain', ta:'nalaikkou santippam', tm:'நாளைக்கு சந்திப்பம்', note:'Mot à mot « demain, on se voit ».', alt:['naalaikku santhippam','nalaiku santipam']},
+  ]},
+];
+
+// Learning order: greet, then the building blocks (pronouns, question words), the people around you,
+// concrete nouns, verbs, and finally the sentences that combine them.
+const ORDER = ['salut', 'pronoms', 'utiles', 'chiffres', 'famille', 'grands', 'oncles', 'couple', 'aliments', 'maison', 'temps', 'verbes', 'phrases', 'actions', 'directions'];
+UNITS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+UNITS.forEach((u, i) => { u.c = `--u${i + 1}`; });
+
+const ICON = {
+  star:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 006.5 23H20v-5"/></svg>',
+  repeat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 014-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 01-4 4H4"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+  flame:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.6 5.5 5.8 5.5 11a5.5 5.5 0 01-11 0c0-2.4 1.2-4 2.5-5 .1 1.8 1 3.1 2.4 3.6C11 8.6 11.3 5 12 2z"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2L4 14h7l-1.5 8L19 10h-7z"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>',
+};
+
+/* ---------- Helpers ---------- */
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+const words = s => s.replace(/[?,!.]/g, ' ').split(/\s+/).filter(Boolean);
+
+/* ---------- Lessons ---------- */
+const LESSONS = [];
+UNITS.forEach(u => {
+  u.items.forEach(it => { it.unit = u.id; it.key = u.id + ':' + it.ta; });
+  const n = u.items.length, k = Math.ceil(n / 4), size = Math.ceil(n / k);
+  u.lessons = [];
+  for (let i = 0; i < k; i++) {
+    const L = { id: `${u.id}-${i + 1}`, unit: u, items: u.items.slice(i * size, (i + 1) * size), kind: 'learn', label: `Leçon ${i + 1}` };
+    u.lessons.push(L); LESSONS.push(L);
+  }
+  const R = { id: `${u.id}-rev`, unit: u, items: u.items, kind: 'review', label: 'Révision' };
+  u.lessons.push(R); LESSONS.push(R);
+});
+const ALL = UNITS.flatMap(u => u.items);
+
+/* ---------- Saved progress (this browser only) ---------- */
+const KEY = 'kathaippam-v1';
+const DEFAULTS = { done:{}, xp:0, streak:0, last:null, seen:{}, tamil:false, sound:true };
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') return Object.assign({}, DEFAULTS, s); } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULTS));
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+let P = load();
+
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const dayNum = s => { const [y, m, d] = s.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
+function bumpStreak() {
+  const t = today();
+  if (P.last === t) return;
+  P.streak = (P.last && dayNum(t) - dayNum(P.last) === 1) ? P.streak + 1 : 1;
+  P.last = t;
+}
+const liveStreak = () => (!P.last ? 0 : (dayNum(today()) - dayNum(P.last) <= 1 ? P.streak : 0));
+function currentIndex() { const i = LESSONS.findIndex(l => !P.done[l.id]); return i === -1 ? LESSONS.length : i; }
+
+/* ---------- Sound ---------- */
+let actx;
+function tone(ok) {
+  if (!P.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime;
+    (ok ? [659, 880] : [233, 185]).forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), s = t + i * 0.09;
+      o.type = ok ? 'sine' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, s);
+      g.gain.exponentialRampToValueAtTime(0.14, s + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, s + 0.2);
+      o.connect(g).connect(actx.destination); o.start(s); o.stop(s + 0.22);
+    });
+  } catch (e) {}
+}
+
+/* ---------- Answer checking for typed answers ---------- */
+function norm(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/([tdkgpbs])h/g, '$1').replace(/ou/g, 'u').replace(/ee/g, 'i').replace(/dj/g, 'j')
+    .replace(/[^a-z]/g, '').replace(/(.)\1+/g, '$1');
+}
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function judge(input, item) {
+  const a = norm(input); if (!a) return { ok:false };
+  const targets = [item.ta, ...(item.alt || [])].map(norm);
+  if (targets.includes(a)) return { ok:true, near:norm(item.ta) !== a && !(item.alt || []).some(x => norm(x) === a) };
+  const best = Math.min(...targets.map(t => lev(a, t)));
+  if (a.length >= 5 && best <= 1) return { ok:true, near:true };
+  return { ok:false };
+}
+
+/* ---------- Exercise generation ---------- */
+function distract(item, field, n, pool) {
+  const seen = new Set([item[field]]), out = [];
+  for (const src of [pool, ALL]) for (const c of shuffle(src)) {
+    if (out.length >= n) break;
+    if (!seen.has(c[field])) { seen.add(c[field]); out.push(c[field]); }
+  }
+  return out;
+}
+function mkPick(item, dir, pool) {
+  const field = dir === 'toTa' ? 'ta' : 'fr';
+  return { type:'pick', item, dir, answer:item[field], opts:shuffle([item[field], ...distract(item, field, 3, pool)]) };
+}
+function mkBuild(item) {
+  const target = words(item.ta);
+  const extras = shuffle([...new Set(ALL.flatMap(i => words(i.ta)))].filter(w => !target.includes(w))).slice(0, target.length > 2 ? 3 : 2);
+  return { type:'build', item, target, tiles:shuffle([...target, ...extras]).map((w, id) => ({ id, w })) };
+}
+function mkMatch(items) {
+  return { type:'match', pairs:items, left:shuffle(items), right:shuffle(items) };
+}
+function cloneEx(ex) {
+  if (ex.type === 'pick') return mkPick(ex.item, ex.dir, ex.item ? UNITS.find(u => u.id === ex.item.unit).items : ALL);
+  if (ex.type === 'build') return mkBuild(ex.item);
+  return { ...ex };
+}
+function buildLesson(L) {
+  const pool = L.unit.items, q = [], rest = [];
+  if (L.kind === 'learn') {
+    L.items.forEach(it => {
+      if (!P.seen[it.key]) q.push({ type:'intro', item:it });
+      q.push(mkPick(it, 'toTa', pool));
+    });
+    L.items.forEach(it => {
+      rest.push(mkPick(it, 'toFr', pool));
+      if (words(it.ta).length > 1) rest.push(mkBuild(it));
+    });
+    const extra = shuffle(pool.filter(i => !L.items.includes(i) && P.seen[i.key]));
+    const m = [...L.items, ...extra].slice(0, 5);
+    if (m.length >= 3) rest.push(mkMatch(m));
+    rest.push({ type:'write', item:pickOne(L.items) });
+    return [...q, ...shuffle(rest)];
+  }
+  const items = shuffle(L.items);
+  items.forEach(it => {
+    rest.push(mkPick(it, Math.random() < .5 ? 'toTa' : 'toFr', pool));
+    if (words(it.ta).length > 1) rest.push(mkBuild(it));
+  });
+  rest.push(mkMatch(items.slice(0, 5)));
+  items.slice(0, 2).forEach(it => rest.push({ type:'write', item:it }));
+  return shuffle(rest);
+}
+
+/* ---------- Home ---------- */
+const OFFSETS = [0, 48, 72, 48, 0, -48, -72, -48];
+let sheet = null; // {kind:'guide', unit} | {kind:'settings', confirmReset}
+
+function renderHome(scrollToCurrent) {
+  const cur = currentIndex();
+  let gi = 0;
+  const units = UNITS.map((u, ui) => {
+    const nodes = u.lessons.map((L, li) => {
+      const idx = gi++;
+      const state = P.done[L.id] ? 'done' : idx === cur ? 'current' : 'locked';
+      const icon = state === 'done' ? ICON.check : state === 'locked' ? ICON.lock : (L.kind === 'review' ? ICON.repeat : ICON.star);
+      return `<div class="node-row" style="--x:${OFFSETS[li % OFFSETS.length]}px">
+        ${state === 'current' ? `<span class="bubble">${P.done[LESSONS[0].id] ? 'Continuer' : 'Commencer'}</span>` : ''}
+        <button class="node ${state}" data-act="start" data-id="${L.id}" ${state === 'current' ? 'id="current-node"' : ''}
+          aria-label="${esc(u.title)}, ${esc(L.label)}${state === 'locked' ? ' (verrouillée)' : state === 'done' ? ' (terminée)' : ''}">${icon}</button>
+        <span class="node-label">${esc(L.label)}</span>
+      </div>`;
+    }).join('');
+    return `<section class="unit" style="--uc:var(${u.c})">
+      <div class="unit-banner">
+        <div><p class="eyebrow">Unité ${ui + 1}</p><h2>${esc(u.title)}</h2><p class="sub">${esc(u.sub)}</p></div>
+        <button class="guide-btn" data-act="guide" data-id="${u.id}">${ICON.book}Guide</button>
+      </div>
+      <div class="path">${nodes}</div>
+    </section>`;
+  }).join('');
+  app.innerHTML = `
+    <header class="top"><div class="top-in">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">க</span><div><h1>Kathaippam</h1><p>Le tamoul d'Eelam, en français</p></div></div>
+      <div class="stats">
+        <span class="stat streak" title="Jours d'affilée">${ICON.flame}<b>${liveStreak()}</b></span>
+        <span class="stat xp" title="Points gagnés">${ICON.bolt}<b>${P.xp}</b></span>
+        <button class="icon-btn" data-act="settings" aria-label="Réglages">${ICON.gear}</button>
+      </div>
+    </div></header>
+    <main class="wrap">
+      <p class="intro"><b>Kathaippam</b> veut dire « parlons » à Jaffna. Apprends le tamoul familier d'Eelam, écrit en lettres latines, comme ça se prononce.</p>
+      ${units}
+      <p class="finish">${cur >= LESSONS.length ? 'Tout est terminé. Sabash ! Refais les révisions pour garder la main.' : `${Object.keys(P.done).length} leçon${Object.keys(P.done).length > 1 ? 's' : ''} terminée${Object.keys(P.done).length > 1 ? 's' : ''} sur ${LESSONS.length}`}</p>
+    </main>
+    ${renderSheet()}`;
+  if (scrollToCurrent) { const n = document.getElementById('current-node'); if (n) n.scrollIntoView({ block:'center' }); }
+}
+
+function renderSheet() {
+  if (!sheet) return '';
+  if (sheet.kind === 'guide') {
+    const u = UNITS.find(x => x.id === sheet.unit);
+    return `<div class="backdrop" data-act="close-sheet"><div class="sheet" role="dialog" aria-label="Guide ${esc(u.title)}" data-stop>
+      <div class="sheet-head"><h2>${esc(u.title)}</h2><button class="icon-btn" data-act="close-sheet" aria-label="Fermer">${ICON.close}</button></div>
+      ${u.unitNote ? `<p class="unit-note">${esc(u.unitNote)}</p>` : ''}
+      <div class="tips"><b>Lire la prononciation</b><ul>
+        <li><b>ou</b> comme dans « loup »</li>
+        <li><b>é</b> comme dans « été »</li>
+        <li><b>r</b> léger et roulé, comme en espagnol</li>
+        <li><b>tch</b> comme dans « tchèque »</li>
+      </ul></div>
+      <ul class="vocab">${u.items.map(it => `<li>
+        <div><span class="ta">${esc(it.ta)}</span>${P.tamil ? `<br><span class="tm">${it.tm}</span>` : ''}</div>
+        <div class="frc">${esc(it.fr)}</div>
+        ${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}
+      </li>`).join('')}</ul>
+    </div></div>`;
+  }
+  return `<div class="backdrop" data-act="close-sheet"><div class="sheet" role="dialog" aria-label="Réglages" data-stop>
+    <div class="sheet-head"><h2>Réglages</h2><button class="icon-btn" data-act="close-sheet" aria-label="Fermer">${ICON.close}</button></div>
+    <div class="row-set"><div class="t"><b>Écriture tamoule</b><small>Affiche aussi les mots en lettres tamoules (வணக்கம்)</small></div>
+      <button class="switch" role="switch" aria-checked="${P.tamil}" aria-label="Écriture tamoule" data-act="toggle-tamil"></button></div>
+    <div class="row-set"><div class="t"><b>Sons</b><small>Petit son pour les bonnes et mauvaises réponses</small></div>
+      <button class="switch" role="switch" aria-checked="${P.sound}" aria-label="Sons" data-act="toggle-sound"></button></div>
+    <div class="actions">
+      ${sheet.confirmReset
+        ? `<p class="confirm-text">Toutes tes leçons, tes points et ta série seront effacés.</p>
+           <button class="btn bad block" data-act="reset-confirm">Tout effacer</button>
+           <button class="btn ghost block" data-act="reset-cancel">Garder ma progression</button>`
+        : `<button class="btn ghost block" data-act="reset">Recommencer à zéro</button>`}
+    </div>
+    <p class="hint">Ta progression est gardée dans ce navigateur uniquement.</p>
+  </div></div>`;
+}
+
+/* ---------- Lesson ---------- */
+let S = null;
+
+function startLesson(L) {
+  S = { L, q:buildLesson(L), i:0, hearts:5, mistakes:0, checks:0, quitAsk:false };
+  resetEx(); renderLesson();
+}
+function resetEx() {
+  Object.assign(S, { sel:null, built:[], text:'', answered:false, result:null, mL:null, mR:null, solved:new Set(), bad:null });
+}
+const ex = () => S.q[S.i];
+
+function canCheck() {
+  const e = ex();
+  if (e.type === 'pick') return S.sel !== null;
+  if (e.type === 'build') return S.built.length > 0;
+  if (e.type === 'write') return S.text.trim().length > 0;
+  if (e.type === 'match') return S.solved.size === e.pairs.length;
+  return true;
+}
+const tmLine = it => P.tamil ? `<span class="tm">${it.tm}</span>` : '';
+
+function exerciseHTML() {
+  const e = ex(), it = e.item;
+  if (e.type === 'intro') {
+    const multi = words(it.ta).length > 1;
+    return `<p class="kicker">${multi ? 'Nouvelle expression' : 'Nouveau mot'}</p>
+      <div class="card-new">
+        <span class="big">${esc(it.ta)}</span>
+        ${P.tamil ? `<span class="tm">${it.tm}</span>` : ''}
+        <span class="fr">${esc(it.fr)}</span>
+        ${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}
+      </div>`;
+  }
+  if (e.type === 'pick') {
+    const toTa = e.dir === 'toTa';
+    const opts = e.opts.map((o, i) => {
+      let cls = '';
+      if (S.answered) cls = o === e.answer ? 'right' : (i === S.sel ? 'wrong' : '');
+      else if (i === S.sel) cls = 'sel';
+      const src = toTa ? ALL.find(x => x.ta === o) : null;
+      return `<button class="opt ${cls}" data-act="opt" data-i="${i}" ${S.answered ? 'disabled' : ''}>
+        <span class="k">${i + 1}</span><span class="txt"><span class="${toTa ? 'ta' : ''}">${esc(o)}</span>${toTa && src ? tmLine(src) : ''}</span></button>`;
+    }).join('');
+    return toTa
+      ? `<p class="kicker">Choisis la bonne réponse</p><h2 class="prompt">Comment dit-on <q>${esc(it.fr)}</q> ?</h2><div class="opts">${opts}</div>`
+      : `<p class="kicker">Choisis la bonne réponse</p><h2 class="prompt">Que veut dire <q class="ta">${esc(it.ta)}</q> ?</h2>${P.tamil ? `<p class="tm">${it.tm}</p>` : ''}<div class="opts">${opts}</div>`;
+  }
+  if (e.type === 'build') {
+    const used = new Set(S.built);
+    return `<p class="kicker">Traduis en tamoul</p>
+      <div class="say"><span class="fr">${esc(it.fr)}</span></div>
+      <div class="answer-line" aria-label="Ta réponse">${S.built.map(id => `<button class="tile" data-act="tile-rm" data-id="${id}" ${S.answered ? 'disabled' : ''}>${esc(e.tiles[id].w)}</button>`).join('')}</div>
+      <div class="bank">${e.tiles.map(t => used.has(t.id)
+        ? `<button class="tile ghosted" disabled aria-hidden="true">${esc(t.w)}</button>`
+        : `<button class="tile" data-act="tile-add" data-id="${t.id}" ${S.answered ? 'disabled' : ''}>${esc(t.w)}</button>`).join('')}</div>`;
+  }
+  if (e.type === 'match') {
+    const cls = (k, side) => S.solved.has(k) ? 'solved' : (S.bad && S.bad[side] === k ? 'badflash' : ((side === 0 ? S.mL : S.mR) === k ? 'sel' : ''));
+    return `<p class="kicker">Associe les paires</p><h2 class="prompt">Touche un mot, puis sa traduction</h2>
+      <div class="match">
+        <div class="col">${e.left.map(p => `<button class="mbtn ${cls(p.key, 0)}" data-act="m-left" data-k="${esc(p.key)}" ${S.solved.has(p.key) ? 'disabled' : ''}>${esc(p.fr)}</button>`).join('')}</div>
+        <div class="col">${e.right.map(p => `<button class="mbtn ta-side ${cls(p.key, 1)}" data-act="m-right" data-k="${esc(p.key)}" ${S.solved.has(p.key) ? 'disabled' : ''}>${esc(p.ta)}</button>`).join('')}</div>
+      </div>`;
+  }
+  if (e.type === 'write') {
+    return `<p class="kicker">Écris en tamoul</p>
+      <div class="say"><span class="fr">${esc(it.fr)}</span></div>
+      <label for="answer-input" class="hint">Écris comme ça se prononce, en lettres latines. Les accents ne comptent pas.</label>
+      <textarea id="answer-input" class="write-in" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…" ${S.answered ? 'disabled' : ''}>${esc(S.text)}</textarea>`;
+  }
+  return '';
+}
+
+const PRAISE = [['Sabash !', '« Bravo » en tamoul'], ['Nalladhu !', '« C\'est bien » en tamoul'], ['Super !', '']];
+
+function footHTML() {
+  const e = ex();
+  if (e.type === 'intro') return `<div class="foot-in"><button class="btn block" id="primary" data-act="primary">Compris</button></div>`;
+  if (e.type === 'match') return `<div class="foot-in"><button class="btn block" id="primary" data-act="primary" ${canCheck() ? '' : 'disabled'}>Continuer</button></div>`;
+  if (!S.answered) return `<div class="foot-in"><button class="btn block" id="primary" data-act="primary" ${canCheck() ? '' : 'disabled'}>Vérifier</button></div>`;
+  const it = e.item, showFr = e.type === 'pick' && e.dir === 'toFr';
+  const ans = showFr ? it.fr : it.ta;
+  if (S.result.ok) {
+    const [t, sub] = S.praise;
+    const body = S.result.near
+      ? `<span class="ans">Presque parfait. On écrit : ${esc(it.ta)}</span>`
+      : (sub ? `<span class="fb-sub">${sub}</span>` : '');
+    return `<div class="foot-in"><div class="fb"><span class="fb-ico">${ICON.check}</span><div class="fb-txt"><strong>${t}</strong>${body}${it.note && e.type !== 'pick' ? `<span class="fb-sub">${esc(it.note)}</span>` : ''}</div></div>
+      <button class="btn good block" id="primary" data-act="primary">Continuer</button></div>`;
+  }
+  return `<div class="foot-in"><div class="fb"><span class="fb-ico">${ICON.x}</span><div class="fb-txt"><strong>Pas tout à fait</strong>
+      <span class="ans">Bonne réponse : ${esc(ans)}</span>${!showFr && P.tamil ? `<span class="tm">${it.tm}</span>` : ''}
+      ${showFr ? '' : `<span class="fb-sub">${esc(it.fr)}</span>`}</div></div>
+    <button class="btn bad block" id="primary" data-act="primary">Continuer</button></div>`;
+}
+
+function renderLesson() {
+  const pct = Math.round(S.i / S.q.length * 100);
+  const footCls = S.answered ? (S.result.ok ? 'ok' : 'ko') : '';
+  app.innerHTML = `<div class="lesson" role="dialog" aria-label="Leçon ${esc(S.L.unit.title)}">
+    <div class="l-top">
+      <button class="icon-btn" data-act="quit" aria-label="Quitter la leçon">${ICON.close}</button>
+      <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${Math.max(pct, 4)}%"></span></div>
+      <span class="hearts" aria-label="${S.hearts} cœurs">${ICON.heart}${S.hearts}</span>
+    </div>
+    <div class="l-body"><div class="l-inner">${exerciseHTML()}</div></div>
+    <div class="l-foot ${footCls}">${footHTML()}</div>
+  </div>
+  ${S.quitAsk ? `<div class="backdrop" data-act="quit-cancel"><div class="sheet" role="dialog" aria-label="Quitter" data-stop>
+    <h2>Quitter la leçon ?</h2><p class="confirm-text">Ce que tu as fait dans cette leçon ne sera pas gardé.</p>
+    <div class="actions"><button class="btn block" data-act="quit-cancel">Continuer la leçon</button><button class="btn ghost block" data-act="quit-confirm">Quitter</button></div>
+  </div></div>` : ''}`;
+  const ta = document.getElementById('answer-input');
+  if (ta && !S.answered) {
+    ta.addEventListener('input', () => { S.text = ta.value; document.getElementById('primary').disabled = !canCheck(); });
+    ta.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); if (canCheck()) primary(); } });
+    ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  }
+}
+
+function check() {
+  const e = ex();
+  let ok = false, near = false;
+  if (e.type === 'pick') ok = e.opts[S.sel] === e.answer;
+  if (e.type === 'build') ok = S.built.map(id => e.tiles[id].w).join(' ') === e.target.join(' ');
+  if (e.type === 'write') { const r = judge(S.text, e.item); ok = r.ok; near = !!r.near; }
+  S.answered = true; S.result = { ok, near }; S.checks++;
+  P.seen[e.item.key] = 1;
+  if (ok) { S.praise = pickOne(PRAISE); tone(true); }
+  else { S.mistakes++; S.hearts--; tone(false); if (S.hearts > 0) S.q.push(cloneEx(e)); }
+  renderLesson();
+}
+function next() {
+  if (S.hearts <= 0) { renderEnd(false); return; }
+  S.i++;
+  if (S.i >= S.q.length) { finish(); return; }
+  resetEx(); renderLesson();
+  document.querySelector('.l-body').scrollTop = 0;
+}
+function primary() {
+  const e = ex();
+  if (e.type === 'intro') { P.seen[e.item.key] = 1; save(); next(); return; }
+  if (e.type === 'match') { if (canCheck()) next(); return; }
+  if (!S.answered) { if (canCheck()) check(); } else next();
+}
+function finish() {
+  const gained = 10 + (S.mistakes === 0 ? 5 : 0);
+  P.done[S.L.id] = true; P.xp += gained; bumpStreak(); save();
+  renderEnd(true, gained);
+}
+function renderEnd(win, gained) {
+  const acc = S.checks ? Math.round((S.checks - S.mistakes) / S.checks * 100) : 100;
+  app.innerHTML = `<div class="lesson"><div class="end"><div class="end-in">
+    ${win ? `
+      <div class="medal" aria-hidden="true">க</div>
+      <h2>${S.mistakes === 0 ? 'Leçon parfaite !' : 'Leçon terminée !'}</h2>
+      <p class="lead">${esc(S.L.unit.title)} · ${esc(S.L.label)}. Sabash, continue comme ça.</p>
+      <div class="tiles3">
+        <div class="res" style="--c:var(--accent-deep)"><div class="lab">Points</div><div class="val">${ICON.bolt}${gained}</div></div>
+        <div class="res" style="--c:var(--good)"><div class="lab">Précision</div><div class="val">${ICON.target}${acc}%</div></div>
+        <div class="res" style="--c:var(--flame)"><div class="lab">Série</div><div class="val">${ICON.flame}${liveStreak()}</div></div>
+      </div>
+      <div class="actions"><button class="btn block" id="primary" data-act="home">Continuer</button></div>`
+    : `
+      <div class="medal sad" aria-hidden="true">${ICON.heart}</div>
+      <h2>Plus de cœurs</h2>
+      <p class="lead">Tu as fait 5 erreurs dans cette leçon. Recommence-la, tu vas y arriver. Le guide de l'unité peut t'aider.</p>
+      <div class="actions">
+        <button class="btn block" id="primary" data-act="retry">Recommencer</button>
+        <button class="btn ghost block" data-act="guide-from-fail" data-id="${S.L.unit.id}">Voir le guide</button>
+        <button class="btn ghost block" data-act="home">Retour</button>
+      </div>`}
+  </div></div></div>`;
+}
+
+/* ---------- Events ---------- */
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+}
+
+function tryPair() {
+  if (S.mL && S.mR) {
+    if (S.mL === S.mR) { S.solved.add(S.mL); P.seen[S.mL] = 1; tone(true); }
+    else {
+      S.bad = [S.mL, S.mR]; tone(false);
+      setTimeout(() => { if (S && S.bad) { S.bad = null; renderLesson(); } }, 450);
+    }
+    S.mL = S.mR = null;
+  }
+  renderLesson();
+}
+
+app.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-act]');
+  if (!t) return;
+  if (t.classList.contains('backdrop') && ev.target.closest('[data-stop]')) return;
+  const act = t.dataset.act, id = t.dataset.id;
+  switch (act) {
+    case 'start': {
+      const idx = LESSONS.findIndex(l => l.id === id);
+      if (idx > currentIndex() && !P.done[id]) { toast('Termine d\'abord la leçon précédente.'); return; }
+      startLesson(LESSONS[idx]); break;
+    }
+    case 'guide': sheet = { kind:'guide', unit:id }; renderHome(); break;
+    case 'settings': sheet = { kind:'settings' }; renderHome(); break;
+    case 'close-sheet': sheet = null; renderHome(); break;
+    case 'toggle-tamil': P.tamil = !P.tamil; save(); renderHome(); break;
+    case 'toggle-sound': P.sound = !P.sound; save(); renderHome(); if (P.sound) tone(true); break;
+    case 'reset': sheet.confirmReset = true; renderHome(); break;
+    case 'reset-cancel': sheet.confirmReset = false; renderHome(); break;
+    case 'reset-confirm': P = JSON.parse(JSON.stringify(DEFAULTS)); save(); sheet = null; renderHome(); toast('Progression effacée.'); break;
+    case 'opt': if (!S.answered) { S.sel = +t.dataset.i; renderLesson(); } break;
+    case 'tile-add': if (!S.answered) { S.built.push(+id); renderLesson(); } break;
+    case 'tile-rm': if (!S.answered) { S.built = S.built.filter(x => x !== +id); renderLesson(); } break;
+    case 'm-left': S.mL = t.dataset.k; tryPair(); break;
+    case 'm-right': S.mR = t.dataset.k; tryPair(); break;
+    case 'primary': primary(); break;
+    case 'quit': S.quitAsk = true; renderLesson(); break;
+    case 'quit-cancel': S.quitAsk = false; renderLesson(); break;
+    case 'quit-confirm': S = null; renderHome(true); break;
+    case 'home': S = null; renderHome(true); break;
+    case 'retry': startLesson(S.L); break;
+    case 'guide-from-fail': S = null; sheet = { kind:'guide', unit:id }; renderHome(true); break;
+  }
+});
+
+document.addEventListener('keydown', ev => {
+  if (!S || S.quitAsk) {
+    if (ev.key === 'Escape' && sheet) { sheet = null; renderHome(); }
+    if (ev.key === 'Escape' && S && S.quitAsk) { S.quitAsk = false; renderLesson(); }
+    return;
+  }
+  if (ev.target.id === 'answer-input') return;
+  const e = ex(); if (!e) return;
+  if (ev.key === 'Enter') { const b = document.getElementById('primary'); if (b && !b.disabled) { ev.preventDefault(); b.click(); } }
+  if (e.type === 'pick' && !S.answered && /^[1-4]$/.test(ev.key)) { S.sel = +ev.key - 1; renderLesson(); }
+  if (ev.key === 'Escape') { S.quitAsk = true; renderLesson(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

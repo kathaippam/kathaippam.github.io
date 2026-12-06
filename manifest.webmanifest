@@ -1,0 +1,15 @@
+{
+  "name": "Kathaippam",
+  "short_name": "Kathaippam",
+  "description": "Apprendre le tamoul familier d'Eelam en lettres latines.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F1",
+  "theme_color": "#0F6B5C",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
