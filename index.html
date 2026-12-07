@@ -270,22 +270,22 @@ const UNITS = [
     {fr:'au revoir (je pars)', ta:'poyitou varen', tm:'போயிட்டு வாறன்', note:'Mot à mot « je pars et je reviens ». Ne dis jamais seulement « poren » : ça porte malheur. À Jaffna on entend aussi « poyitou varan ».', alt:['poyittu vaaren','poyitou varan','poittu varen','poitu varan']},
     {fr:'au revoir (à celui qui part)', ta:'sari, poyitou vango', tm:'சரி, போயிட்டு வாங்கோ', note:'Mot à mot « d\'accord, allez et revenez ». Le « -go » à la fin rend la phrase polie, c\'est typique de Jaffna.', alt:['sari poyittu vaango','sari poitu vango','sari poyitu vanga']},
   ]},
-  { id:'famille', title:'La famille proche', sub:'Papa, maman, frères et sœurs', c:'--u2', items:[
+  { id:'famille', title:'La famille', sub:'Parents, frères et sœurs, grands-parents, cousins', c:'--u2',
+    unitNote:'Pour les grands-parents, on colle deux mots : appa + amma = appamma, la mère de papa. Et les enfants des frères de papa ou des sœurs de maman ne sont pas des « cousins » : on les appelle anna, akka, tambi, tangatchi.', items:[
     {fr:'papa', ta:'appa', tm:'அப்பா'},
     {fr:'maman', ta:'amma', tm:'அம்மா'},
     {fr:'grand frère', ta:'anna', tm:'அண்ணா', note:'On le dit aussi à un homme un peu plus âgé, par respect.'},
     {fr:'grande sœur', ta:'akka', tm:'அக்கா', note:'On le dit aussi à une femme un peu plus âgée, par respect.'},
     {fr:'petit frère', ta:'tambi', tm:'தம்பி', note:'Sert aussi à appeler gentiment un garçon plus jeune.', alt:['thambi']},
     {fr:'petite sœur', ta:'tangatchi', tm:'தங்கச்சி', note:'Sert aussi à appeler gentiment une fille plus jeune.', alt:['thangachchi','tangachi']},
-  ]},
-  { id:'grands', title:'Les grands-parents', sub:'Côté papa, côté maman', c:'--u3',
-    unitNote:'Facile à retenir : on colle deux mots. Appa + amma = appamma, la mère de papa.', items:[
     {fr:'grand-père (côté papa)', ta:'appappa', tm:'அப்பப்பா', note:'Le père de papa : appa + appa.'},
     {fr:'grand-mère (côté papa)', ta:'appamma', tm:'அப்பம்மா', note:'La mère de papa : appa + amma.'},
     {fr:'grand-père (côté maman)', ta:'ammappa', tm:'அம்மப்பா', note:'Le père de maman : amma + appa.'},
     {fr:'grand-mère (côté maman)', ta:'ammamma', tm:'அம்மம்மா', note:'La mère de maman : amma + amma.'},
     {fr:'mamie', ta:'atchi', tm:'ஆச்சி', note:'Très utilisé à Jaffna.', alt:['aachchi','achi']},
     {fr:'papi', ta:'appou', tm:'அப்பு', note:'Utilisé à Jaffna.', alt:['appu']},
+    {fr:'cousin (fils de mama ou mami)', ta:'matchan', tm:'மச்சான்', note:'Entre potes, ça veut aussi dire « mon pote ».', alt:['machchan','machan']},
+    {fr:'cousine (fille de mama ou mami)', ta:'matchal', tm:'மச்சாள்', alt:['machchal','machal']},
   ]},
   { id:'oncles', title:'Oncles et tantes', sub:'Chaque oncle a son nom', c:'--u4',
     unitNote:'En tamoul, on ne dit pas juste « oncle » : le mot change selon le côté de la famille et l\'âge.', items:[
@@ -296,15 +296,12 @@ const UNITS = [
     {fr:'oncle (frère de maman)', ta:'mama', tm:'மாமா', note:'On le dit aussi aux hommes plus âgés, par respect.', alt:['maama']},
     {fr:'tante (sœur de papa)', ta:'mami', tm:'மாமி', note:'On le dit aussi aux femmes plus âgées, par respect.', alt:['maami']},
   ]},
-  { id:'couple', title:'Couple, enfants, cousins', sub:'Mari, femme, fils, fille', c:'--u5',
-    unitNote:'Les enfants des frères de papa et des sœurs de maman ne sont pas des « cousins » : on les appelle anna, akka, tambi, tangatchi.', items:[
+  { id:'couple', title:'Couple et enfants', sub:'Mari, femme, fils, fille', c:'--u5', items:[
     {fr:'mari', ta:'pourouchan', tm:'புருஷன்', alt:['purushan','puruchan']},
     {fr:'femme (épouse)', ta:'pendil', tm:'பெண்டில்', note:'Mot typique d\'Eelam.', alt:['pendil']},
     {fr:'fils', ta:'magan', tm:'மகன்', alt:['mahan']},
     {fr:'fille (enfant)', ta:'magal', tm:'மகள்', alt:['mahal']},
     {fr:'bébé, petit', ta:'kounjou', tm:'குஞ்சு', note:'Mot affectueux pour un bébé ou un petit enfant.', alt:['kunju']},
-    {fr:'cousin (fils de mama ou mami)', ta:'matchan', tm:'மச்சான்', note:'Entre potes, ça veut aussi dire « mon pote ».', alt:['machchan','machan']},
-    {fr:'cousine (fille de mama ou mami)', ta:'matchal', tm:'மச்சாள்', alt:['machchal','machal']},
   ]},
   { id:'phrases', title:'Phrases du quotidien', sub:'Ce qu\'on dit tous les jours, en vouvoyant', c:'--u6',
     unitNote:'Toutes ces phrases sont au vouvoiement : tu peux les dire à tes aînés sans risque.', items:[
@@ -450,7 +447,7 @@ const UNITS = [
 
 // Learning order: greet, then the building blocks (pronouns, question words), the people around you,
 // concrete nouns, verbs, and finally the sentences that combine them.
-const ORDER = ['salut', 'pronoms', 'utiles', 'chiffres', 'famille', 'grands', 'oncles', 'couple', 'aliments', 'maison', 'temps', 'verbes', 'phrases', 'actions', 'directions'];
+const ORDER = ['salut', 'pronoms', 'utiles', 'verbes', 'chiffres', 'famille', 'oncles', 'couple', 'aliments', 'maison', 'temps', 'phrases', 'actions', 'directions'];
 UNITS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 UNITS.forEach((u, i) => { u.c = `--u${i + 1}`; });
 
