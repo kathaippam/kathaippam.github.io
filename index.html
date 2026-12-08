@@ -788,16 +788,15 @@ function ageFrom(iso) {
 function profileFields(m = {}) {
   const age = m.birthdate ? ageFrom(m.birthdate) : null;
   return `<div class="fld-2">
-      <label class="fld"><span>Prénom</span><input id="p-first" autocomplete="given-name" maxlength="60" required value="${esc(m.first_name || '')}"></label>
-      <label class="fld"><span>Nom</span><input id="p-last" autocomplete="family-name" maxlength="60" required value="${esc(m.last_name || '')}"></label>
+      <label class="fld"><span>Prénom <em class="age">· facultatif</em></span><input id="p-first" autocomplete="given-name" maxlength="60" value="${esc(m.first_name || '')}"></label>
+      <label class="fld"><span>Nom <em class="age">· facultatif</em></span><input id="p-last" autocomplete="family-name" maxlength="60" value="${esc(m.last_name || '')}"></label>
     </div>
-    <label class="fld"><span>Date de naissance <em class="age" id="p-age">${age != null ? '· ' + age + ' ans' : ''}</em></span><input id="p-birth" type="date" autocomplete="bday" min="1900-01-01" max="${todayISO()}" required value="${esc(m.birthdate || '')}"></label>`;
+    <label class="fld"><span>Date de naissance <em class="age" id="p-age">${age != null ? '· ' + age + ' ans' : '· facultatif'}</em></span><input id="p-birth" type="date" autocomplete="bday" min="1900-01-01" max="${todayISO()}" value="${esc(m.birthdate || '')}"></label>`;
 }
 function readProfile(f, err) {
   const first_name = f.querySelector('#p-first').value.trim(), last_name = f.querySelector('#p-last').value.trim();
   const birthdate = f.querySelector('#p-birth').value, age = birthdate ? ageFrom(birthdate) : null;
-  if (!first_name || !last_name) { err.textContent = 'Écris ton prénom et ton nom.'; return null; }
-  if (age == null || age < 3 || age > 120) { err.textContent = 'Vérifie ta date de naissance.'; return null; }
+  if (birthdate && (age == null || age < 3 || age > 120)) { err.textContent = 'Vérifie ta date de naissance, ou laisse-la vide.'; return null; }
   return { first_name, last_name, birthdate, age };
 }
 
@@ -819,23 +818,23 @@ function accountHTML() {
   </form>`;
   if (user) {
     const m = meta(), full = [m.first_name, m.last_name].filter(Boolean).join(' ');
-    const editing = sheet.editProfile || !m.first_name;
+    const editing = !!sheet.editProfile, hasProfile = !!(m.first_name || m.last_name || m.birthdate);
     return `<div class="acct">
-    <div class="t"><b>${full ? esc(full) : 'Mon compte'}</b><small>${esc(user.email)}${m.birthdate ? ' · ' + ageFrom(m.birthdate) + ' ans' : ''}</small></div>
+    <div class="t"><b>${full ? esc(full) : 'Mon compte'}</b><small>${esc(user.email)}${m.birthdate && ageFrom(m.birthdate) != null ? ' · ' + ageFrom(m.birthdate) + ' ans' : ''}</small></div>
     <span class="sync ${syncOk ? '' : 'bad'}">${syncOk ? 'Progression enregistrée en ligne' : 'Synchronisation en attente, elle sera retentée à la prochaine leçon'}</span>
     ${editing ? `<form id="profile-form" class="acct" novalidate>
-        <div class="t"><b>${m.first_name ? 'Modifier mon profil' : 'Complète ton profil'}</b></div>
+        <div class="t"><b>${hasProfile ? 'Modifier mon profil' : 'Ajouter mon profil'}</b><small>Tout est facultatif. Ton prénom sert à te dire bonjour.</small></div>
         ${profileFields(m)}
         <p class="err" role="alert"></p>
         <button class="btn block" type="submit">Enregistrer</button>
-        ${m.first_name ? '<button type="button" class="linkish" data-act="profile-cancel">Annuler</button>' : ''}
+        <button type="button" class="linkish" data-act="profile-cancel">Annuler</button>
       </form>` : ''}
     ${sheet.confirmDelete
       ? `<p class="confirm-text">Ton compte et ta progression en ligne seront supprimés définitivement. Ta progression reste sur cet appareil.</p>
          <div class="actions"><button class="btn bad block" data-act="delete-confirm">Supprimer mon compte</button>
          <button class="btn ghost block" data-act="delete-cancel">Garder mon compte</button></div>`
       : `<div class="acct-row"><button class="btn ghost" data-act="logout">Se déconnecter</button>
-         ${editing ? '' : '<button class="linkish" data-act="profile-edit">Modifier mon profil</button>'}
+         ${editing ? '' : `<button class="linkish" data-act="profile-edit">${hasProfile ? 'Modifier mon profil' : 'Ajouter mon prénom'}</button>`}
          <button class="linkish" data-act="delete-ask">Supprimer mon compte</button></div>`}
   </div>`;
   }
@@ -1097,7 +1096,7 @@ app.addEventListener('click', ev => {
 app.addEventListener('input', ev => {
   if (ev.target.id !== 'p-birth') return;
   const a = ev.target.value ? ageFrom(ev.target.value) : null, out = document.getElementById('p-age');
-  if (out) out.textContent = a != null && a >= 0 && a <= 120 ? '· ' + a + ' ans' : '';
+  if (out) out.textContent = a != null && a >= 0 && a <= 120 ? '· ' + a + ' ans' : '· facultatif';
 });
 
 app.addEventListener('submit', async ev => {
