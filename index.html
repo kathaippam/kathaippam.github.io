@@ -573,8 +573,12 @@ const ALL = UNITS.flatMap(u => u.items);
 
 /* ---------- Saved progress (this browser only) ---------- */
 const KEY = 'kathaippam-v1';
-const FOLD_KEY = 'kathaippam-folded';
-let FOLDED = (() => { try { return new Set(JSON.parse(localStorage.getItem(FOLD_KEY)) || []); } catch (e) { return new Set(); } })();
+const FOLD_KEY = 'kathaippam-folded-v2';
+// By default every unit is folded except the first one.
+let FOLDED = (() => {
+  const all = () => new Set(UNITS.slice(1).map(u => u.id));
+  try { const v = localStorage.getItem(FOLD_KEY); return v ? new Set(JSON.parse(v)) : all(); } catch (e) { return all(); }
+})();
 function saveFolded() { try { localStorage.setItem(FOLD_KEY, JSON.stringify([...FOLDED])); } catch (e) {} }
 const DEFAULTS = { done:{}, xp:0, streak:0, last:null, seen:{}, tamil:false, sound:true };
 function load() {
