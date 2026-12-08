@@ -573,13 +573,10 @@ const ALL = UNITS.flatMap(u => u.items);
 
 /* ---------- Saved progress (this browser only) ---------- */
 const KEY = 'kathaippam-v1';
-const FOLD_KEY = 'kathaippam-folded-v2';
-// By default every unit is folded except the first one.
-let FOLDED = (() => {
-  const all = () => new Set(UNITS.slice(1).map(u => u.id));
-  try { const v = localStorage.getItem(FOLD_KEY); return v ? new Set(JSON.parse(v)) : all(); } catch (e) { return all(); }
-})();
-function saveFolded() { try { localStorage.setItem(FOLD_KEY, JSON.stringify([...FOLDED])); } catch (e) {} }
+// On every visit only the unit you're working on is open; the others are folded.
+let FOLDED = new Set();
+function currentUnitId() { const i = currentIndex(); return (LESSONS[i] || LESSONS[LESSONS.length - 1]).unit.id; }
+function foldToCurrent() { const cur = currentUnitId(); FOLDED = new Set(UNITS.filter(u => u.id !== cur).map(u => u.id)); }
 const DEFAULTS = { done:{}, xp:0, streak:0, last:null, seen:{}, tamil:false, sound:true };
 function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') return Object.assign({}, DEFAULTS, s); } catch (e) {}
@@ -635,7 +632,7 @@ if (sb) {
     if (!user) freshSignup = false;
     if (event === 'PASSWORD_RECOVERY') sheet = { kind:'settings', recovery:true };
     // Supabase calls must not run inside this callback, hence the timeout.
-    if (user && user.id !== before) setTimeout(async () => { await pull(); if (!S) renderHome(); }, 0);
+    if (user && user.id !== before) setTimeout(async () => { await pull(); foldToCurrent(); if (!S) renderHome(Object.keys(P.done).length > 0); }, 0);
     if (!S && event !== 'TOKEN_REFRESHED') renderHome();
   });
 }
@@ -1135,8 +1132,8 @@ app.addEventListener('click', ev => {
     case 'guide': sheet = { kind:'guide', unit:id }; renderHome(); break;
     case 'settings': sheet = { kind:'settings' }; renderHome(); break;
     case 'to-top': window.scrollTo({ top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); break;
-    case 'toggle-unit': FOLDED.has(id) ? FOLDED.delete(id) : FOLDED.add(id); saveFolded(); renderHome(); break;
-    case 'toggle-all': FOLDED = FOLDED.size < UNITS.length ? new Set(UNITS.map(u => u.id)) : new Set(); saveFolded(); renderHome(); break;
+    case 'toggle-unit': FOLDED.has(id) ? FOLDED.delete(id) : FOLDED.add(id); renderHome(); break;
+    case 'toggle-all': FOLDED = FOLDED.size < UNITS.length ? new Set(UNITS.map(u => u.id)) : new Set(); renderHome(); break;
     case 'account': authMode = 'login'; sheet = { kind:'account' }; renderHome(); break;
     case 'close-sheet': sheet = null; renderHome(); break;
     case 'toggle-tamil': P.tamil = !P.tamil; save(); renderHome(); break;
@@ -1153,7 +1150,7 @@ app.addEventListener('click', ev => {
     case 'quit': S.quitAsk = true; renderLesson(); break;
     case 'quit-cancel': S.quitAsk = false; renderLesson(); break;
     case 'quit-confirm': S = null; renderHome(true); break;
-    case 'home': S = null; renderHome(true); break;
+    case 'home': S = null; FOLDED.delete(currentUnitId()); renderHome(true); break;
     case 'retry': startLesson(S.L); break;
     case 'guide-from-fail': S = null; sheet = { kind:'guide', unit:id }; renderHome(true); break;
     case 'auth-switch': authMode = authMode === 'signup' ? 'login' : 'signup'; renderHome(); break;
@@ -1245,7 +1242,8 @@ document.addEventListener('keydown', ev => {
   if (ev.key === 'Escape') { S.quitAsk = true; renderLesson(); }
 });
 
-renderHome();
+foldToCurrent();
+renderHome(Object.keys(P.done).length > 0);
 </script>
 </body>
 </html>
