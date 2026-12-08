@@ -239,6 +239,21 @@ p{margin:0}
 .switch[aria-checked="true"]::after{transform:translateX(22px)}
 .confirm-text{color:var(--muted)}
 .sheet .actions{display:grid;gap:10px}
+.sheet a{color:var(--sel);font-weight:600}
+.acct{display:grid;gap:12px;padding:16px;border:2px solid var(--line);border-radius:14px;margin:0}
+.acct .t{display:flex;flex-direction:column;min-width:0}
+.acct .t small{color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+.fld{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+.fld input{min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px/1.3 var(--body)}
+.fld input:focus{border-color:var(--sel);outline:none}
+.err{color:var(--bad);font-weight:600;font-size:.92rem}
+.info{color:var(--good);font-weight:600;font-size:.92rem}
+.err:empty,.info:empty{display:none}
+.linkish{background:none;border:0;padding:6px 0;color:var(--sel);font-weight:600;font-size:.92rem;text-align:left;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.acct-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--muted)}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--good)}
+.sync.bad::before{background:var(--bad)}
 
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:.95rem;max-width:calc(100% - 32px);text-align:center}
 
@@ -256,6 +271,7 @@ p{margin:0}
 <div id="app"></div>
 <div id="toast" class="toast" hidden></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 const UNITS = [
   { id:'salut', title:'Salutations', sub:'Bonjour, ça va, merci, au revoir', c:'--u1',
@@ -495,8 +511,59 @@ function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') return Object.assign({}, DEFAULTS, s); } catch (e) {}
   return JSON.parse(JSON.stringify(DEFAULTS));
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {}
+  if (user) { clearTimeout(pushTimer); pushTimer = setTimeout(push, 800); }
+}
 let P = load();
+
+/* ---------- Account: progress synced across devices (Supabase) ---------- */
+// The publishable key is meant to be public; row level security limits each account to its own row.
+const SB_URL = 'https://byrlayqcnlagpoiwkqci.supabase.co';
+const SB_KEY = 'sb_publishable_CqdwP8qOGn5NbqSKXwMKkg_HB6uoN_g';
+const sb = (window.supabase && !/claude|anthropic/.test(location.hostname)) ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+let user = null, pushTimer = null, syncOk = true, authMode = 'login';
+
+// Keeps the furthest progress from both sides; display settings stay per device.
+function merge(local, remote) {
+  const newer = !remote.last ? local : !local.last ? remote : (dayNum(remote.last) > dayNum(local.last) ? remote : local);
+  return Object.assign({}, DEFAULTS, local, {
+    done: Object.assign({}, remote.done, local.done),
+    seen: Object.assign({}, remote.seen, local.seen),
+    xp: Math.max(local.xp || 0, remote.xp || 0),
+    streak: newer.streak || 0, last: newer.last || null,
+  });
+}
+async function push() {
+  if (!sb || !user) return;
+  const { error } = await sb.from('progress').upsert({ user_id:user.id, data:P, updated_at:new Date().toISOString() });
+  syncOk = !error;
+}
+async function pull() {
+  const { data, error } = await sb.from('progress').select('data').eq('user_id', user.id).maybeSingle();
+  if (error) { syncOk = false; return; }
+  if (data && data.data) P = merge(P, data.data);
+  save();
+}
+function authMessage(e) {
+  const m = String(e && e.message || '').toLowerCase();
+  if (m.includes('invalid login')) return 'E-mail ou mot de passe incorrect.';
+  if (m.includes('already registered') || m.includes('already been registered')) return 'Un compte existe déjà avec cet e-mail. Connecte-toi plutôt.';
+  if (m.includes('rate limit') || m.includes('too many')) return 'Trop d\'essais. Réessaie dans quelques minutes.';
+  if (m.includes('password')) return 'Le mot de passe doit faire au moins 6 caractères.';
+  if (m.includes('email')) return 'Cet e-mail n\'a pas l\'air valide.';
+  return 'Ça n\'a pas marché. Vérifie ta connexion internet et réessaie.';
+}
+if (sb) {
+  sb.auth.onAuthStateChange((event, session) => {
+    const before = user && user.id;
+    user = session ? session.user : null;
+    if (event === 'PASSWORD_RECOVERY') sheet = { kind:'settings', recovery:true };
+    // Supabase calls must not run inside this callback, hence the timeout.
+    if (user && user.id !== before) setTimeout(async () => { await pull(); if (!S) renderHome(); }, 0);
+    if (!S && event !== 'TOKEN_REFRESHED') renderHome();
+  });
+}
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 const dayNum = s => { const [y, m, d] = s.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
@@ -669,6 +736,7 @@ function renderSheet() {
   }
   return `<div class="backdrop" data-act="close-sheet"><div class="sheet" role="dialog" aria-label="Réglages" data-stop>
     <div class="sheet-head"><h2>Réglages</h2><button class="icon-btn" data-act="close-sheet" aria-label="Fermer">${ICON.close}</button></div>
+    ${accountHTML()}
     <div class="row-set"><div class="t"><b>Écriture tamoule</b><small>Affiche aussi les mots en lettres tamoules (வணக்கம்)</small></div>
       <button class="switch" role="switch" aria-checked="${P.tamil}" aria-label="Écriture tamoule" data-act="toggle-tamil"></button></div>
     <div class="row-set"><div class="t"><b>Sons</b><small>Petit son pour les bonnes et mauvaises réponses</small></div>
@@ -680,8 +748,41 @@ function renderSheet() {
            <button class="btn ghost block" data-act="reset-cancel">Garder ma progression</button>`
         : `<button class="btn ghost block" data-act="reset">Recommencer à zéro</button>`}
     </div>
-    <p class="hint">Ta progression est gardée dans ce navigateur uniquement.</p>
+    ${user ? '' : `<p class="hint">${sb ? 'Sans compte, ta progression reste sur cet appareil.' : 'Ta progression est gardée dans ce navigateur uniquement.'}</p>`}
   </div></div>`;
+}
+
+function accountHTML() {
+  if (!sb) return '';
+  if (user && sheet.recovery) return `<form class="acct" id="pass-form" novalidate>
+    <div class="t"><b>Nouveau mot de passe</b><small>${esc(user.email)}</small></div>
+    <label class="fld"><span>Mot de passe</span><input id="new-pass" type="password" autocomplete="new-password" minlength="6" required></label>
+    <p class="err" role="alert"></p>
+    <button class="btn block" type="submit">Enregistrer</button>
+  </form>`;
+  if (user) return `<div class="acct">
+    <div class="t"><b>Mon compte</b><small>${esc(user.email)}</small></div>
+    <span class="sync ${syncOk ? '' : 'bad'}">${syncOk ? 'Progression enregistrée en ligne' : 'Synchronisation en attente, elle sera retentée à la prochaine leçon'}</span>
+    ${sheet.confirmDelete
+      ? `<p class="confirm-text">Ton compte et ta progression en ligne seront supprimés définitivement. Ta progression reste sur cet appareil.</p>
+         <div class="actions"><button class="btn bad block" data-act="delete-confirm">Supprimer mon compte</button>
+         <button class="btn ghost block" data-act="delete-cancel">Garder mon compte</button></div>`
+      : `<div class="acct-row"><button class="btn ghost" data-act="logout">Se déconnecter</button>
+         <button class="linkish" data-act="delete-ask">Supprimer mon compte</button></div>`}
+  </div>`;
+  const signup = authMode === 'signup';
+  return `<form class="acct" id="auth-form" novalidate>
+    <div class="t"><b>${signup ? 'Créer un compte' : 'Se connecter'}</b><small>Pour retrouver ta progression sur tous tes appareils.</small></div>
+    <label class="fld"><span>E-mail</span><input id="auth-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>
+    <label class="fld"><span>Mot de passe${signup ? ' (6 caractères minimum)' : ''}</span><input id="auth-pass" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" minlength="6" required></label>
+    <p class="err" role="alert"></p><p class="info" role="status"></p>
+    <button class="btn block" type="submit">${signup ? 'Créer mon compte' : 'Se connecter'}</button>
+    <div class="acct-row">
+      <button type="button" class="linkish" data-act="auth-switch">${signup ? 'J\'ai déjà un compte' : 'Créer un compte'}</button>
+      ${signup ? '' : '<button type="button" class="linkish" data-act="forgot">Mot de passe oublié ?</button>'}
+    </div>
+    ${signup ? '<p class="hint">En créant un compte, tu acceptes la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>' : ''}
+  </form>`;
 }
 
 /* ---------- Lesson ---------- */
@@ -911,8 +1012,57 @@ app.addEventListener('click', ev => {
     case 'home': S = null; renderHome(true); break;
     case 'retry': startLesson(S.L); break;
     case 'guide-from-fail': S = null; sheet = { kind:'guide', unit:id }; renderHome(true); break;
+    case 'auth-switch': authMode = authMode === 'signup' ? 'login' : 'signup'; renderHome(); break;
+    case 'forgot': forgotPassword(t.closest('form')); break;
+    case 'logout': sb.auth.signOut({ scope:'local' }).then(() => toast('Tu es déconnecté. Ta progression reste sur cet appareil.')); break;
+    case 'delete-ask': sheet.confirmDelete = true; renderHome(); break;
+    case 'delete-cancel': sheet.confirmDelete = false; renderHome(); break;
+    case 'delete-confirm': deleteAccount(); break;
   }
 });
+
+app.addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = ev.target, err = f.querySelector('.err'), btn = f.querySelector('button[type=submit]');
+  const label = btn.textContent;
+  err.textContent = '';
+  if (f.id === 'auth-form') {
+    const email = f.querySelector('#auth-email').value.trim(), password = f.querySelector('#auth-pass').value;
+    if (!email || !password) { err.textContent = 'Écris ton e-mail et ton mot de passe.'; return; }
+    btn.disabled = true; btn.textContent = 'Un instant…';
+    const { error } = authMode === 'signup'
+      ? await sb.auth.signUp({ email, password })
+      : await sb.auth.signInWithPassword({ email, password });
+    btn.disabled = false; btn.textContent = label;
+    if (error) { err.textContent = authMessage(error); return; }
+    toast(authMode === 'signup' ? 'Compte créé. Ta progression est maintenant enregistrée en ligne.' : 'Connecté. Ta progression est synchronisée.');
+    authMode = 'login';
+  }
+  if (f.id === 'pass-form') {
+    const password = f.querySelector('#new-pass').value;
+    btn.disabled = true; btn.textContent = 'Un instant…';
+    const { error } = await sb.auth.updateUser({ password });
+    btn.disabled = false; btn.textContent = label;
+    if (error) { err.textContent = authMessage(error); return; }
+    sheet = null; renderHome(); toast('Mot de passe changé.');
+  }
+});
+
+async function forgotPassword(f) {
+  const email = f.querySelector('#auth-email').value.trim(), err = f.querySelector('.err'), info = f.querySelector('.info');
+  err.textContent = ''; info.textContent = '';
+  if (!email) { err.textContent = 'Écris d\'abord ton e-mail, puis touche « Mot de passe oublié ? ».'; return; }
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  if (error) { err.textContent = authMessage(error); return; }
+  info.textContent = 'Si un compte existe avec cet e-mail, tu vas recevoir un lien pour choisir un nouveau mot de passe.';
+}
+
+async function deleteAccount() {
+  const { error } = await sb.rpc('delete_my_account');
+  if (error) { toast('La suppression n\'a pas marché. Réessaie plus tard.'); return; }
+  await sb.auth.signOut({ scope:'local' });
+  sheet = null; renderHome(); toast('Ton compte a été supprimé.');
+}
 
 document.addEventListener('keydown', ev => {
   if (!S || S.quitAsk) {
