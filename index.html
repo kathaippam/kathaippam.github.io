@@ -243,7 +243,9 @@ p{margin:0}
 .acct{display:grid;gap:12px;padding:16px;border:2px solid var(--line);border-radius:14px;margin:0}
 .acct .t{display:flex;flex-direction:column;min-width:0}
 .acct .t small{color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
-.fld{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+.fld{display:grid;gap:4px;font-weight:600;font-size:.9rem;min-width:0}
+.fld input{width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+.acct{min-width:0}
 .fld input{min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px/1.3 var(--body)}
 .fld input:focus{border-color:var(--sel);outline:none}
 .err{color:var(--bad);font-weight:600;font-size:.92rem}
@@ -254,6 +256,19 @@ p{margin:0}
 .sync{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--muted)}
 .sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--good)}
 .sync.bad::before{background:var(--bad)}
+.login-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 .92rem/1 var(--body);white-space:nowrap;box-shadow:0 3px 0 var(--line)}
+.login-btn svg{width:18px;height:18px}
+.login-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+@media (max-width:420px){.brand p{display:none}.stat{padding:6px 4px}.top-in.has-login .brand>div{display:none}}
+@media (max-width:360px){.login-btn span{display:none}.login-btn{padding:0 9px}}
+.hello{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:2px solid var(--line);display:grid;gap:4px}
+.hello b{font:800 1.15rem/1.25 var(--display)}
+.hello .ta{color:var(--accent-deep);font-weight:600}
+:root[data-theme="dark"] .hello .ta{color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hello .ta{color:var(--accent)}}
+.hello .tm{font-family:var(--tamil);color:var(--muted);font-size:.95rem}
+.fld-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld .age{color:var(--muted);font-weight:500;font-size:.85rem}
 
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:.95rem;max-width:calc(100% - 32px);text-align:center}
 
@@ -468,6 +483,7 @@ UNITS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 UNITS.forEach((u, i) => { u.c = `--u${i + 1}`; });
 
 const ICON = {
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg>',
   star:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg>',
@@ -522,7 +538,7 @@ let P = load();
 const SB_URL = 'https://byrlayqcnlagpoiwkqci.supabase.co';
 const SB_KEY = 'sb_publishable_CqdwP8qOGn5NbqSKXwMKkg_HB6uoN_g';
 const sb = (window.supabase && !/claude|anthropic/.test(location.hostname)) ? window.supabase.createClient(SB_URL, SB_KEY) : null;
-let user = null, pushTimer = null, syncOk = true, authMode = 'login';
+let user = null, freshSignup = false, pushTimer = null, syncOk = true, authMode = 'login';
 
 // Keeps the furthest progress from both sides; display settings stay per device.
 function merge(local, remote) {
@@ -558,6 +574,7 @@ if (sb) {
   sb.auth.onAuthStateChange((event, session) => {
     const before = user && user.id;
     user = session ? session.user : null;
+    if (!user) freshSignup = false;
     if (event === 'PASSWORD_RECOVERY') sheet = { kind:'settings', recovery:true };
     // Supabase calls must not run inside this callback, hence the timeout.
     if (user && user.id !== before) setTimeout(async () => { await pull(); if (!S) renderHome(); }, 0);
@@ -697,15 +714,17 @@ function renderHome(scrollToCurrent) {
     </section>`;
   }).join('');
   app.innerHTML = `
-    <header class="top"><div class="top-in">
+    <header class="top"><div class="top-in${sb && !user ? ' has-login' : ''}">
       <div class="brand"><span class="brand-mark" aria-hidden="true">க</span><div><h1>Kathaippam</h1><p>Le tamoul d'Eelam, en français</p></div></div>
       <div class="stats">
         <span class="stat streak" title="Jours d'affilée">${ICON.flame}<b>${liveStreak()}</b></span>
         <span class="stat xp" title="Points gagnés">${ICON.bolt}<b>${P.xp}</b></span>
+        ${sb && !user ? `<button class="login-btn" data-act="account">${ICON.user}<span>Se connecter</span></button>` : ''}
         <button class="icon-btn" data-act="settings" aria-label="Réglages">${ICON.gear}</button>
       </div>
     </div></header>
     <main class="wrap">
+      ${helloHTML()}
       <p class="intro"><b>Kathaippam</b> veut dire « parlons » à Jaffna. Apprends le tamoul familier d'Eelam, écrit en lettres latines, comme ça se prononce.</p>
       ${units}
       <p class="finish">${cur >= LESSONS.length ? 'Tout est terminé. Sabash ! Refais les révisions pour garder la main.' : `${Object.keys(P.done).length} leçon${Object.keys(P.done).length > 1 ? 's' : ''} terminée${Object.keys(P.done).length > 1 ? 's' : ''} sur ${LESSONS.length}`}</p>
@@ -716,6 +735,12 @@ function renderHome(scrollToCurrent) {
 
 function renderSheet() {
   if (!sheet) return '';
+  if (sheet.kind === 'account') {
+    return `<div class="backdrop" data-act="close-sheet"><div class="sheet" role="dialog" aria-label="Mon compte" data-stop>
+      <div class="sheet-head"><h2>Mon compte</h2><button class="icon-btn" data-act="close-sheet" aria-label="Fermer">${ICON.close}</button></div>
+      ${accountHTML()}
+    </div></div>`;
+  }
   if (sheet.kind === 'guide') {
     const u = UNITS.find(x => x.id === sheet.unit);
     return `<div class="backdrop" data-act="close-sheet"><div class="sheet" role="dialog" aria-label="Guide ${esc(u.title)}" data-stop>
@@ -752,6 +777,38 @@ function renderSheet() {
   </div></div>`;
 }
 
+const meta = () => (user && user.user_metadata) || {};
+const todayISO = () => new Date().toISOString().slice(0, 10);
+function ageFrom(iso) {
+  const b = new Date(iso + 'T00:00:00'); if (isNaN(b)) return null;
+  const n = new Date(); let a = n.getFullYear() - b.getFullYear();
+  if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) a--;
+  return a;
+}
+function profileFields(m = {}) {
+  const age = m.birthdate ? ageFrom(m.birthdate) : null;
+  return `<div class="fld-2">
+      <label class="fld"><span>Prénom</span><input id="p-first" autocomplete="given-name" maxlength="60" required value="${esc(m.first_name || '')}"></label>
+      <label class="fld"><span>Nom</span><input id="p-last" autocomplete="family-name" maxlength="60" required value="${esc(m.last_name || '')}"></label>
+    </div>
+    <label class="fld"><span>Date de naissance <em class="age" id="p-age">${age != null ? '· ' + age + ' ans' : ''}</em></span><input id="p-birth" type="date" autocomplete="bday" min="1900-01-01" max="${todayISO()}" required value="${esc(m.birthdate || '')}"></label>`;
+}
+function readProfile(f, err) {
+  const first_name = f.querySelector('#p-first').value.trim(), last_name = f.querySelector('#p-last').value.trim();
+  const birthdate = f.querySelector('#p-birth').value, age = birthdate ? ageFrom(birthdate) : null;
+  if (!first_name || !last_name) { err.textContent = 'Écris ton prénom et ton nom.'; return null; }
+  if (age == null || age < 3 || age > 120) { err.textContent = 'Vérifie ta date de naissance.'; return null; }
+  return { first_name, last_name, birthdate, age };
+}
+
+function helloHTML() {
+  if (!user) return '';
+  const name = meta().first_name ? ' ' + esc(meta().first_name) : '';
+  return freshSignup
+    ? `<div class="hello"><b>Bienvenue${name} !</b><span class="ta">Vanakam${name} ! Varoungo.</span>${P.tamil ? '<span class="tm">வணக்கம்! வாருங்கோ.</span>' : ''}</div>`
+    : `<div class="hello"><b>Bonjour${name}, content de te revoir !</b><span class="ta">Vanakam${name} ! Oungalai tiroumba kandatou santosam.</span>${P.tamil ? '<span class="tm">வணக்கம்! உங்களைத் திரும்பக் கண்டது சந்தோசம்.</span>' : ''}</div>`;
+}
+
 function accountHTML() {
   if (!sb) return '';
   if (user && sheet.recovery) return `<form class="acct" id="pass-form" novalidate>
@@ -760,19 +817,32 @@ function accountHTML() {
     <p class="err" role="alert"></p>
     <button class="btn block" type="submit">Enregistrer</button>
   </form>`;
-  if (user) return `<div class="acct">
-    <div class="t"><b>Mon compte</b><small>${esc(user.email)}</small></div>
+  if (user) {
+    const m = meta(), full = [m.first_name, m.last_name].filter(Boolean).join(' ');
+    const editing = sheet.editProfile || !m.first_name;
+    return `<div class="acct">
+    <div class="t"><b>${full ? esc(full) : 'Mon compte'}</b><small>${esc(user.email)}${m.birthdate ? ' · ' + ageFrom(m.birthdate) + ' ans' : ''}</small></div>
     <span class="sync ${syncOk ? '' : 'bad'}">${syncOk ? 'Progression enregistrée en ligne' : 'Synchronisation en attente, elle sera retentée à la prochaine leçon'}</span>
+    ${editing ? `<form id="profile-form" class="acct" novalidate>
+        <div class="t"><b>${m.first_name ? 'Modifier mon profil' : 'Complète ton profil'}</b></div>
+        ${profileFields(m)}
+        <p class="err" role="alert"></p>
+        <button class="btn block" type="submit">Enregistrer</button>
+        ${m.first_name ? '<button type="button" class="linkish" data-act="profile-cancel">Annuler</button>' : ''}
+      </form>` : ''}
     ${sheet.confirmDelete
       ? `<p class="confirm-text">Ton compte et ta progression en ligne seront supprimés définitivement. Ta progression reste sur cet appareil.</p>
          <div class="actions"><button class="btn bad block" data-act="delete-confirm">Supprimer mon compte</button>
          <button class="btn ghost block" data-act="delete-cancel">Garder mon compte</button></div>`
       : `<div class="acct-row"><button class="btn ghost" data-act="logout">Se déconnecter</button>
+         ${editing ? '' : '<button class="linkish" data-act="profile-edit">Modifier mon profil</button>'}
          <button class="linkish" data-act="delete-ask">Supprimer mon compte</button></div>`}
   </div>`;
+  }
   const signup = authMode === 'signup';
   return `<form class="acct" id="auth-form" novalidate>
     <div class="t"><b>${signup ? 'Créer un compte' : 'Se connecter'}</b><small>Pour retrouver ta progression sur tous tes appareils.</small></div>
+    ${signup ? profileFields() : ''}
     <label class="fld"><span>E-mail</span><input id="auth-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>
     <label class="fld"><span>Mot de passe${signup ? ' (6 caractères minimum)' : ''}</span><input id="auth-pass" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" minlength="6" required></label>
     <p class="err" role="alert"></p><p class="info" role="status"></p>
@@ -781,7 +851,7 @@ function accountHTML() {
       <button type="button" class="linkish" data-act="auth-switch">${signup ? 'J\'ai déjà un compte' : 'Créer un compte'}</button>
       ${signup ? '' : '<button type="button" class="linkish" data-act="forgot">Mot de passe oublié ?</button>'}
     </div>
-    ${signup ? '<p class="hint">En créant un compte, tu acceptes la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>' : ''}
+    ${signup ? '<p class="hint">Moins de 15 ans ? Demande l\'accord d\'un parent avant de créer ton compte. En créant un compte, tu acceptes la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>' : ''}
   </form>`;
 }
 
@@ -994,6 +1064,7 @@ app.addEventListener('click', ev => {
     }
     case 'guide': sheet = { kind:'guide', unit:id }; renderHome(); break;
     case 'settings': sheet = { kind:'settings' }; renderHome(); break;
+    case 'account': authMode = 'login'; sheet = { kind:'account' }; renderHome(); break;
     case 'close-sheet': sheet = null; renderHome(); break;
     case 'toggle-tamil': P.tamil = !P.tamil; save(); renderHome(); break;
     case 'toggle-sound': P.sound = !P.sound; save(); renderHome(); if (P.sound) tone(true); break;
@@ -1015,10 +1086,18 @@ app.addEventListener('click', ev => {
     case 'auth-switch': authMode = authMode === 'signup' ? 'login' : 'signup'; renderHome(); break;
     case 'forgot': forgotPassword(t.closest('form')); break;
     case 'logout': sb.auth.signOut({ scope:'local' }).then(() => toast('Tu es déconnecté. Ta progression reste sur cet appareil.')); break;
+    case 'profile-edit': sheet.editProfile = true; renderHome(); break;
+    case 'profile-cancel': sheet.editProfile = false; renderHome(); break;
     case 'delete-ask': sheet.confirmDelete = true; renderHome(); break;
     case 'delete-cancel': sheet.confirmDelete = false; renderHome(); break;
     case 'delete-confirm': deleteAccount(); break;
   }
+});
+
+app.addEventListener('input', ev => {
+  if (ev.target.id !== 'p-birth') return;
+  const a = ev.target.value ? ageFrom(ev.target.value) : null, out = document.getElementById('p-age');
+  if (out) out.textContent = a != null && a >= 0 && a <= 120 ? '· ' + a + ' ans' : '';
 });
 
 app.addEventListener('submit', async ev => {
@@ -1028,15 +1107,31 @@ app.addEventListener('submit', async ev => {
   err.textContent = '';
   if (f.id === 'auth-form') {
     const email = f.querySelector('#auth-email').value.trim(), password = f.querySelector('#auth-pass').value;
+    const signup = authMode === 'signup';
+    const profile = signup ? readProfile(f, err) : {};
+    if (!profile) return;
     if (!email || !password) { err.textContent = 'Écris ton e-mail et ton mot de passe.'; return; }
     btn.disabled = true; btn.textContent = 'Un instant…';
-    const { error } = authMode === 'signup'
-      ? await sb.auth.signUp({ email, password })
+    freshSignup = signup;
+    const { error } = signup
+      ? await sb.auth.signUp({ email, password, options:{ data:profile } })
       : await sb.auth.signInWithPassword({ email, password });
     btn.disabled = false; btn.textContent = label;
-    if (error) { err.textContent = authMessage(error); return; }
-    toast(authMode === 'signup' ? 'Compte créé. Ta progression est maintenant enregistrée en ligne.' : 'Connecté. Ta progression est synchronisée.');
+    if (error) { freshSignup = false; err.textContent = authMessage(error); renderHome(); return; }
+    toast(signup ? 'Compte créé. Ta progression est maintenant enregistrée en ligne.' : 'Connecté. Ta progression est synchronisée.');
     authMode = 'login';
+    if (sheet && sheet.kind === 'account') sheet = null;
+    renderHome();
+  }
+  if (f.id === 'profile-form') {
+    const profile = readProfile(f, err);
+    if (!profile) return;
+    btn.disabled = true; btn.textContent = 'Un instant…';
+    const { error } = await sb.auth.updateUser({ data:profile });
+    btn.disabled = false; btn.textContent = label;
+    if (error) { err.textContent = authMessage(error); return; }
+    if (sheet) sheet.editProfile = false;
+    renderHome(); toast('Profil enregistré.');
   }
   if (f.id === 'pass-form') {
     const password = f.querySelector('#new-pass').value;
