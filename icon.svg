@@ -1,4 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" fill="#E8A317"/>
-<text x="256" y="360" text-anchor="middle" font-family="Tamil Sangam MN, Tamil MN, Noto Sans Tamil, sans-serif" font-weight="700" font-size="340" fill="#2E1F00">க</text>
+<rect width="512" height="512" fill="#C8102E"/>
+<circle cx="256" cy="256" r="200" fill="#FFC20E"/>
+<circle cx="256" cy="256" r="222" fill="none" stroke="#FFC20E" stroke-width="8" stroke-dasharray="2 22" stroke-linecap="round"/>
+<g transform="translate(91 96) scale(3.3)">
+  <g stroke="#2A1410" stroke-width="3" stroke-linejoin="round"><circle cx="22" cy="27" r="13" fill="#F28C1B"/><circle cx="78" cy="27" r="13" fill="#F28C1B"/><ellipse cx="50" cy="57" rx="40" ry="35" fill="#F28C1B"/></g>
+  <circle cx="22" cy="27" r="6" fill="#FFD9B0"/><circle cx="78" cy="27" r="6" fill="#FFD9B0"/>
+  <g fill="#2A1410"><path d="M46 23h8l-2 13h-4z"/><path d="M33 27c4 3 6 7 5 12l-4-1c0-4-1-7-3-9z"/><path d="M67 27c-4 3-6 7-5 12l4-1c0-4 1-7 3-9z"/><path d="M11 51c7 0 12 2 15 5l-2 3c-4-3-8-4-13-4z"/><path d="M12 63c6-1 10 0 13 2l-1 3c-4-1-7-2-12-1z"/><path d="M89 51c-7 0-12 2-15 5l2 3c4-3 8-4 13-4z"/><path d="M88 63c-6-1-10 0-13 2l1 3c4-1 7-2 12-1z"/></g>
+  <path d="M29 68c0-10 9-16 21-16s21 6 21 16c0 9-9 16-21 16s-21-7-21-16z" fill="#FFF4E2"/>
+  <circle cx="25" cy="67" r="5" fill="#FF6F61" opacity=".5"/><circle cx="75" cy="67" r="5" fill="#FF6F61" opacity=".5"/>
+  <circle cx="36" cy="50" r="5.2" fill="#2A1410"/><circle cx="64" cy="50" r="5.2" fill="#2A1410"/><circle cx="37.7" cy="48.3" r="1.8" fill="#fff"/><circle cx="65.7" cy="48.3" r="1.8" fill="#fff"/>
+  
+  <path d="M44 61h12c0 4-3 7-6 7s-6-3-6-7z" fill="#2A1410"/>
+  <g fill="#2A1410"><circle cx="39" cy="72" r="1.2"/><circle cx="36" cy="68" r="1.2"/><circle cx="61" cy="72" r="1.2"/><circle cx="64" cy="68" r="1.2"/></g>
+  <path d="M50 68v3M50 71c-2 4-7 5-10 2M50 71c2 4 7 5 10 2" fill="none" stroke="#2A1410" stroke-width="2.6" stroke-linecap="round"/><path d="M46 75.5c1 3 7 3 8 0z" fill="#E8505B"/>
+</g>
 </svg>
