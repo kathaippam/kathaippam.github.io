@@ -269,8 +269,8 @@ p{margin:0}
 .login-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-shadow)}
 .brand>div{min-width:0}
 .brand h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:560px){.login-btn span{display:none}.login-btn{width:40px;padding:0;justify-content:center}}
-@media (max-width:400px){.brand p{display:none}.stat{padding:6px 3px}.top .login-btn{display:none}.brand h1{font-size:1.2rem}}
+@media (max-width:560px){.top .login-btn{display:none}.brand p{white-space:normal;line-height:1.2;font-size:.74rem;margin-top:2px}.stat{padding:6px 4px}}
+@media (max-width:350px){.brand p{display:none}}
 .hero-cta{margin:0 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:2px dashed var(--line);font-size:.92rem;color:var(--muted)}
 .hero-cta .btn{min-height:44px;padding:8px 14px;font-size:.9rem;flex:none}
 .hero{margin-top:18px;border-radius:20px;overflow:hidden;background:var(--surface);border:2px solid var(--line);border-bottom-width:5px}
@@ -288,7 +288,9 @@ p{margin:0}
 @media (max-width:420px){
   .prompt{font-size:1.35rem}
   .card-new .big{font-size:2rem}
-  .brand p{display:none}
+  .brand h1{font-size:1.2rem}
+  .top-in{gap:8px}
+  .brand{gap:8px}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important}
