@@ -267,8 +267,12 @@ p{margin:0}
 .login-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:12px;border:2px solid var(--accent-shadow);background:var(--accent);color:var(--on-accent);font:700 .92rem/1 var(--body);white-space:nowrap;box-shadow:0 3px 0 var(--accent-shadow)}
 .login-btn svg{width:18px;height:18px}
 .login-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-shadow)}
-@media (max-width:420px){.brand p{display:none}.stat{padding:6px 4px}.top-in.has-login .brand>div{display:none}}
-@media (max-width:360px){.login-btn span{display:none}.login-btn{padding:0 9px}}
+.brand>div{min-width:0}
+.brand h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){.login-btn span{display:none}.login-btn{width:40px;padding:0;justify-content:center}}
+@media (max-width:400px){.brand p{display:none}.stat{padding:6px 3px}.top .login-btn{display:none}.brand h1{font-size:1.2rem}}
+.hero-cta{margin:0 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:2px dashed var(--line);font-size:.92rem;color:var(--muted)}
+.hero-cta .btn{min-height:44px;padding:8px 14px;font-size:.9rem;flex:none}
 .hero{margin-top:18px;border-radius:20px;overflow:hidden;background:var(--surface);border:2px solid var(--line);border-bottom-width:5px}
 .scene{display:block;width:100%;height:auto;aspect-ratio:360/170}
 .speech{position:relative;margin:14px 14px 0;padding:12px 14px;border-radius:14px;background:var(--accent);color:var(--on-accent);display:grid;gap:3px}
@@ -740,12 +744,12 @@ function renderHome(scrollToCurrent) {
     </section>`;
   }).join('');
   app.innerHTML = `
-    <header class="top"><div class="top-in${sb && !user ? ' has-login' : ''}">
+    <header class="top"><div class="top-in">
       <div class="brand"><span class="brand-mark" aria-hidden="true">${tigerSVG()}</span><div><h1>Kathaippam</h1><p>Le tamoul d'Eelam, en français</p></div></div>
       <div class="stats">
         <span class="stat streak" title="Jours d'affilée">${ICON.flame}<b>${liveStreak()}</b></span>
         <span class="stat xp" title="Points gagnés">${ICON.bolt}<b>${P.xp}</b></span>
-        ${sb && !user ? `<button class="login-btn" data-act="account">${ICON.user}<span>Se connecter</span></button>` : ''}
+        ${sb && !user ? `<button class="login-btn" data-act="account" aria-label="Se connecter">${ICON.user}<span>Se connecter</span></button>` : ''}
         <button class="icon-btn" data-act="settings" aria-label="Réglages">${ICON.gear}</button>
       </div>
     </div></header>
@@ -834,6 +838,7 @@ function heroHTML() {
   return `<section class="hero">${SCENE}
     <div class="speech"><b>${b}</b><span>${sub}</span>${P.tamil && tm ? `<span class="tm">${tm}</span>` : ''}</div>
     <p class="intro"><b>Kathaippam</b> veut dire « parlons » à Jaffna. Apprends le tamoul familier d'Eelam, écrit en lettres latines, comme ça se prononce.</p>
+    ${sb && !user ? '<div class="hero-cta"><span>Garde ta progression sur tous tes appareils.</span><button class="btn" data-act="account">Se connecter</button></div>' : ''}
   </section>`;
 }
 
