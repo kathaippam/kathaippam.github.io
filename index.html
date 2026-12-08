@@ -124,6 +124,10 @@ p{margin:0}
 .all-btn svg{width:18px;height:18px;transform:rotate(180deg);transition:transform .2s}
 .all-btn .down svg{transform:none}
 .all-btn span{display:grid}
+.units-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.here-btn{background:var(--primary);color:var(--on-primary);border-color:var(--primary-deep);box-shadow:0 3px 0 var(--primary-deep)}
+.here-btn svg{transform:none;width:18px;height:18px}
+@media (max-width:420px){.units-bar h2{font-size:1.1rem}.all-btn{padding:0 10px;font-size:.85rem}}
 .guide-btn{flex:none;display:inline-flex;align-items:center;gap:6px;border:2px solid color-mix(in srgb,var(--on-unit) 45%,transparent);background:transparent;color:var(--on-unit);border-radius:12px;padding:8px 12px;font:700 .9rem/1 var(--display)}
 .guide-btn svg{width:18px;height:18px}
 .guide-btn:hover{background:color-mix(in srgb,var(--on-unit) 14%,transparent)}
@@ -787,7 +791,10 @@ function renderHome(scrollToCurrent) {
     <main class="wrap">
       ${heroHTML()}
       <div class="units-bar"><h2>Les unités</h2>
+        <div class="units-tools">
+        <button class="all-btn here-btn" data-act="go-current">${ICON.target}${cur >= LESSONS.length ? 'Fin' : 'Où j\'en suis'}</button>
         <button class="all-btn" data-act="toggle-all" aria-expanded="${FOLDED.size < UNITS.length}">${FOLDED.size < UNITS.length ? 'Tout fermer' : 'Tout ouvrir'}<span class="${FOLDED.size < UNITS.length ? '' : 'down'}">${ICON.chev}</span></button>
+        </div>
       </div>
       ${units}
       <p class="finish">${cur >= LESSONS.length ? 'Tout est terminé. Sabash ! Refais les révisions pour garder la main.' : `${Object.keys(P.done).length} leçon${Object.keys(P.done).length > 1 ? 's' : ''} terminée${Object.keys(P.done).length > 1 ? 's' : ''} sur ${LESSONS.length}`}</p>
@@ -1132,6 +1139,12 @@ app.addEventListener('click', ev => {
     case 'guide': sheet = { kind:'guide', unit:id }; renderHome(); break;
     case 'settings': sheet = { kind:'settings' }; renderHome(); break;
     case 'to-top': window.scrollTo({ top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); break;
+    case 'go-current': {
+      FOLDED.delete(currentUnitId()); renderHome();
+      const n = document.getElementById('current-node') || document.querySelector('.finish');
+      if (n) n.scrollIntoView({ block:'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      break;
+    }
     case 'toggle-unit': FOLDED.has(id) ? FOLDED.delete(id) : FOLDED.add(id); renderHome(); break;
     case 'toggle-all': FOLDED = FOLDED.size < UNITS.length ? new Set(UNITS.map(u => u.id)) : new Set(); renderHome(); break;
     case 'account': authMode = 'login'; sheet = { kind:'account' }; renderHome(); break;
