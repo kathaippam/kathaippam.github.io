@@ -102,10 +102,28 @@ p{margin:0}
 .intro{color:var(--muted);max-width:60ch}
 .intro b{color:var(--ink)}
 .unit{margin-top:24px}
+.units-bar + .unit{margin-top:14px}
 .unit-banner{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100' preserveAspectRatio='none'><g fill='white' fill-opacity='.17'><path d='M120 0H64c14 10 24 22 56 30z'/><path d='M120 42c-30-4-52 6-66 22 22-8 44-8 66-4z'/><path d='M120 78c-22-2-36 8-42 22h42z'/><path d='M96 0c4 6 10 10 24 12V0z'/></g></svg>") right/130px 100% no-repeat,var(--uc);color:var(--on-unit);border-radius:var(--r);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 0 color-mix(in srgb,var(--uc) 65%,#000)}
 .unit-banner .eyebrow{font:700 .72rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
 .unit-banner h2{font-size:1.45rem;font-weight:800}
 .unit-banner p.sub{font-size:.9rem;opacity:.9;margin-top:2px}
+.brand{background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;border-radius:12px}
+.unit-head{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;display:block}
+.unit-tools{flex:none;display:flex;align-items:center;gap:8px}
+.fold-btn{width:40px;height:40px;border-radius:12px;border:2px solid color-mix(in srgb,var(--on-unit) 45%,transparent);background:transparent;color:var(--on-unit);display:grid;place-items:center}
+.fold-btn svg{width:20px;height:20px;transition:transform .2s;transform:rotate(180deg)}
+.unit.folded .fold-btn svg{transform:none}
+.fold-btn:hover{background:color-mix(in srgb,var(--on-unit) 14%,transparent)}
+.unit.folded{margin-top:12px}
+.unit.folded .unit-banner{padding-block:12px}
+.unit.folded .unit-banner p.sub{display:none}
+.unit.folded .unit-banner h2{font-size:1.25rem}
+.units-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+.units-bar h2{font-size:1.25rem;font-weight:800}
+.all-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 .9rem/1 var(--display);box-shadow:0 3px 0 var(--line)}
+.all-btn svg{width:18px;height:18px;transform:rotate(180deg);transition:transform .2s}
+.all-btn .down svg{transform:none}
+.all-btn span{display:grid}
 .guide-btn{flex:none;display:inline-flex;align-items:center;gap:6px;border:2px solid color-mix(in srgb,var(--on-unit) 45%,transparent);background:transparent;color:var(--on-unit);border-radius:12px;padding:8px 12px;font:700 .9rem/1 var(--display)}
 .guide-btn svg{width:18px;height:18px}
 .guide-btn:hover{background:color-mix(in srgb,var(--on-unit) 14%,transparent)}
@@ -498,6 +516,7 @@ UNITS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 UNITS.forEach((u, i) => { u.c = `--u${i + 1}`; });
 
 const ICON = {
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>',
   user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg>',
   star:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -554,6 +573,9 @@ const ALL = UNITS.flatMap(u => u.items);
 
 /* ---------- Saved progress (this browser only) ---------- */
 const KEY = 'kathaippam-v1';
+const FOLD_KEY = 'kathaippam-folded';
+let FOLDED = (() => { try { return new Set(JSON.parse(localStorage.getItem(FOLD_KEY)) || []); } catch (e) { return new Set(); } })();
+function saveFolded() { try { localStorage.setItem(FOLD_KEY, JSON.stringify([...FOLDED])); } catch (e) {} }
 const DEFAULTS = { done:{}, xp:0, streak:0, last:null, seen:{}, tamil:false, sound:true };
 function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') return Object.assign({}, DEFAULTS, s); } catch (e) {}
@@ -737,17 +759,23 @@ function renderHome(scrollToCurrent) {
         <span class="node-label">${esc(L.label)}</span>
       </div>`;
     }).join('');
-    return `<section class="unit" style="--uc:var(${u.c})">
+    const folded = FOLDED.has(u.id), nDone = u.lessons.filter(L => P.done[L.id]).length;
+    return `<section class="unit${folded ? ' folded' : ''}" style="--uc:var(${u.c})">
       <div class="unit-banner">
-        <div><p class="eyebrow">Unité ${ui + 1}</p><h2>${esc(u.title)}</h2><p class="sub">${esc(u.sub)}</p></div>
-        <button class="guide-btn" data-act="guide" data-id="${u.id}">${ICON.book}Guide</button>
+        <button class="unit-head" data-act="toggle-unit" data-id="${u.id}" aria-expanded="${!folded}">
+          <p class="eyebrow">Unité ${ui + 1} · ${nDone}/${u.lessons.length}</p><h2>${esc(u.title)}</h2><p class="sub">${esc(u.sub)}</p>
+        </button>
+        <div class="unit-tools">
+          <button class="guide-btn" data-act="guide" data-id="${u.id}">${ICON.book}Guide</button>
+          <button class="fold-btn" data-act="toggle-unit" data-id="${u.id}" aria-expanded="${!folded}" aria-label="${folded ? 'Afficher' : 'Masquer'} les leçons de ${esc(u.title)}">${ICON.chev}</button>
+        </div>
       </div>
-      <div class="path">${nodes}</div>
+      ${folded ? '' : `<div class="path">${nodes}</div>`}
     </section>`;
   }).join('');
   app.innerHTML = `
     <header class="top"><div class="top-in">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">${tigerSVG()}</span><div><h1>Kathaippam</h1><p>Le tamoul d'Eelam, en français</p></div></div>
+      <button class="brand" data-act="to-top" aria-label="Kathaippam, remonter en haut"><span class="brand-mark" aria-hidden="true">${tigerSVG()}</span><div><h1>Kathaippam</h1><p>Le tamoul d'Eelam, en français</p></div></button>
       <div class="stats">
         <span class="stat streak" title="Jours d'affilée">${ICON.flame}<b>${liveStreak()}</b></span>
         <span class="stat xp" title="Points gagnés">${ICON.bolt}<b>${P.xp}</b></span>
@@ -757,6 +785,9 @@ function renderHome(scrollToCurrent) {
     </div></header>
     <main class="wrap">
       ${heroHTML()}
+      <div class="units-bar"><h2>Les unités</h2>
+        <button class="all-btn" data-act="toggle-all" aria-expanded="${FOLDED.size < UNITS.length}">${FOLDED.size < UNITS.length ? 'Tout fermer' : 'Tout ouvrir'}<span class="${FOLDED.size < UNITS.length ? '' : 'down'}">${ICON.chev}</span></button>
+      </div>
       ${units}
       <p class="finish">${cur >= LESSONS.length ? 'Tout est terminé. Sabash ! Refais les révisions pour garder la main.' : `${Object.keys(P.done).length} leçon${Object.keys(P.done).length > 1 ? 's' : ''} terminée${Object.keys(P.done).length > 1 ? 's' : ''} sur ${LESSONS.length}`}</p>
     </main>
@@ -1099,6 +1130,9 @@ app.addEventListener('click', ev => {
     }
     case 'guide': sheet = { kind:'guide', unit:id }; renderHome(); break;
     case 'settings': sheet = { kind:'settings' }; renderHome(); break;
+    case 'to-top': window.scrollTo({ top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); break;
+    case 'toggle-unit': FOLDED.has(id) ? FOLDED.delete(id) : FOLDED.add(id); saveFolded(); renderHome(); break;
+    case 'toggle-all': FOLDED = FOLDED.size < UNITS.length ? new Set(UNITS.map(u => u.id)) : new Set(); saveFolded(); renderHome(); break;
     case 'account': authMode = 'login'; sheet = { kind:'account' }; renderHome(); break;
     case 'close-sheet': sheet = null; renderHome(); break;
     case 'toggle-tamil': P.tamil = !P.tamil; save(); renderHome(); break;
