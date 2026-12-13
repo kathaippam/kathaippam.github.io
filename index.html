@@ -706,8 +706,8 @@ UNITS.forEach(u => {
   const R = { id: `${u.id}-rev`, unit: u, items: u.items, kind: 'review', label: 'Révision' };
   u.lessons.push(R); LESSONS.push(R);
 });
-// A test after every 4 units, mixing the words of those 4 units.
-const TEST_EVERY = 4, TESTS = [];
+// A test after every 3 units, mixing the words of those units.
+const TEST_EVERY = 3, TESTS = [];
 LESSONS.length = 0;
 UNITS.forEach((u, i) => {
   LESSONS.push(...u.lessons);
