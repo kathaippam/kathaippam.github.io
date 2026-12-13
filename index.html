@@ -715,12 +715,14 @@ UNITS.forEach((u, i) => {
   if (((i + 1) % TEST_EVERY === 0 && left >= 2) || left === 0) {
     const start = TESTS.length * TEST_EVERY;   // the last test also takes a leftover unit
     const n = TESTS.length + 1, from = start + 1, group = UNITS.slice(start, i + 1);
-    const tu = { id:`test-${n}`, title:`Test ${n}`, sub:`Les mots des unités ${from} à ${i + 1}`, isTest:true, after:u.id, items:group.flatMap(g => g.items) };
+    const tu = { id:`exam-${n}`,   // ids changed when tests moved to every 3 units, so old passes don't count
+      title:`Test ${n}`, sub:`Les mots des unités ${from} à ${i + 1}`, isTest:true, after:u.id, items:group.flatMap(g => g.items) };
     const T = { id:tu.id, unit:tu, items:tu.items, kind:'test', label:tu.sub };
     tu.lessons = [T]; TESTS.push(tu); LESSONS.push(T);
   }
 });
 const ALL = UNITS.flatMap(u => u.items);
+const doneCount = () => LESSONS.filter(l => P.done[l.id]).length;
 
 /* ---------- Saved progress (this browser only) ---------- */
 const KEY = 'kathaippam-v1';
@@ -785,7 +787,7 @@ if (sb) {
     if (!user) freshSignup = false;
     if (event === 'PASSWORD_RECOVERY') sheet = { kind:'settings', recovery:true };
     // Supabase calls must not run inside this callback, hence the timeout.
-    if (user && user.id !== before) setTimeout(async () => { await pull(); foldToCurrent(); if (!S) renderHome(Object.keys(P.done).length > 0); }, 0);
+    if (user && user.id !== before) setTimeout(async () => { await pull(); foldToCurrent(); if (!S) renderHome(doneCount() > 0); }, 0);
     if (!S && event !== 'TOKEN_REFRESHED') renderHome();
   });
 }
@@ -949,7 +951,7 @@ function renderHome(scrollToCurrent) {
         </div>
       </div>
       ${units}
-      <p class="finish">${cur >= LESSONS.length ? 'Tout est terminé. Sabash ! Refais les révisions pour garder la main.' : `${Object.keys(P.done).length} leçon${Object.keys(P.done).length > 1 ? 's' : ''} terminée${Object.keys(P.done).length > 1 ? 's' : ''} sur ${LESSONS.length}`}</p>
+      <p class="finish">${cur >= LESSONS.length ? 'Tout est terminé. Sabash ! Refais les révisions pour garder la main.' : `${doneCount()} leçon${doneCount() > 1 ? 's' : ''} terminée${doneCount() > 1 ? 's' : ''} sur ${LESSONS.length}`}</p>
     </main>
     ${renderSheet()}`;
   if (scrollToCurrent) { const n = document.getElementById('current-node'); if (n) n.scrollIntoView({ block:'center' }); }
@@ -965,7 +967,7 @@ function testHTML(tu, idx, cur) {
   return `<section class="test-block"><div class="test-card">
     <button class="node ${state} ${tier}" data-act="start" data-id="${T.id}" ${state === 'current' ? 'id="current-node"' : ''}
       aria-label="${esc(tu.title)}${state === 'locked' ? ' (verrouillé)' : state === 'done' ? `, meilleur score ${best} %` : ''}">${icon}</button>
-    <div><p class="eyebrow">Révision</p><h2>${esc(tu.title)}</h2><p class="sub">${state === 'locked' ? `Se débloque après l'unité ${tu.sub.split(' à ')[1]}. ` : ''}${esc(tu.sub)}, sans aide.</p>${btn}</div>
+    <div><p class="eyebrow">Révision</p><h2>${esc(tu.title)}</h2><p class="sub">${state === 'locked' ? (P.done[LESSONS[idx - 1].id] ? `Passe d'abord le ${LESSONS[cur].unit.title}. ` : `Se débloque après l'unité ${tu.sub.split(' à ')[1]}. `) : ''}${esc(tu.sub)}, sans aide.</p>${btn}</div>
   </div></section>`;
 }
 
@@ -1344,7 +1346,11 @@ app.addEventListener('click', ev => {
   switch (act) {
     case 'start': {
       const idx = LESSONS.findIndex(l => l.id === id);
-      if (idx > currentIndex() && !P.done[id]) { toast('Termine d\'abord la leçon précédente.'); return; }
+      if (idx > currentIndex() && !P.done[id]) {
+        const block = LESSONS[currentIndex()];
+        toast(block && block.kind === 'test' ? `Passe d'abord le ${block.unit.title} pour continuer.` : 'Termine d\'abord la leçon précédente.');
+        return;
+      }
       startLesson(LESSONS[idx]); break;
     }
     case 'guide': sheet = { kind:'guide', unit:id }; renderHome(); break;
@@ -1467,7 +1473,7 @@ document.addEventListener('keydown', ev => {
 });
 
 foldToCurrent();
-renderHome(Object.keys(P.done).length > 0);
+renderHome(doneCount() > 0);
 </script>
 </body>
 </html>
