@@ -794,7 +794,8 @@ function renderHome(scrollToCurrent) {
     const nodes = u.lessons.map((L, li) => {
       const idx = gi++;
       const state = P.done[L.id] ? 'done' : idx === cur ? 'current' : 'locked';
-      const best = state === 'done' && P.best ? P.best[L.id] : undefined;
+      // Lessons finished before scores were saved count as 100%.
+      const best = state === 'done' ? ((P.best || {})[L.id] ?? 100) : undefined;
       const tier = best === undefined || best >= 100 ? '' : best >= 80 ? 'mid' : 'lo';
       const icon = best !== undefined ? `<span class="pct">${best}%</span>` : state === 'done' ? ICON.check : state === 'locked' ? ICON.lock : (L.kind === 'review' ? ICON.repeat : ICON.star);
       return `<div class="node-row" style="--x:${OFFSETS[li % OFFSETS.length]}px">
@@ -1345,4 +1346,3 @@ renderHome(Object.keys(P.done).length > 0);
 </script>
 </body>
 </html>
-<!-- build 2026-12-13b -->
