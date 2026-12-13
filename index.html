@@ -229,6 +229,7 @@ p{margin:0}
 .l-foot.ok .fb-txt strong{color:var(--good)} .l-foot.ko .fb-txt strong{color:var(--bad)}
 .fb-txt .fb-sub{font-size:.85rem;color:var(--muted)}
 .fb-txt .ans{font-weight:600}
+.fb-txt .fb-phon{font:600 1rem/1.2 "Charis SIL","Doulos SIL","Gentium Plus","Times New Roman",serif;color:var(--ink);opacity:.75;letter-spacing:.02em}
 .l-foot.ok .ans{color:var(--good)} .l-foot.ko .ans{color:var(--bad)}
 
 /* End screens */
@@ -1048,7 +1049,7 @@ function exerciseHTML() {
   return '';
 }
 
-const PRAISE = [['Sabash !', '« Bravo » en tamoul'], ['Nalladhu !', '« C\'est bien » en tamoul'], ['Super !', '']];
+const PRAISE = [['Sabash !', '« Bravo » en tamoul', 'சபாஷ்'], ['Nalladhu !', '« C\'est bien » en tamoul', 'நல்லது'], ['Super !', '']];
 
 function footHTML() {
   const e = ex();
@@ -1058,11 +1059,11 @@ function footHTML() {
   const it = e.item, showFr = e.type === 'pick' && e.dir === 'toFr';
   const ans = showFr ? it.fr : it.ta;
   if (S.result.ok) {
-    const [t, sub] = S.praise;
+    const [t, sub, tm] = S.praise;
     const body = S.result.near
       ? `<span class="ans">Presque parfait. On écrit : ${esc(it.ta)}</span>`
       : (sub ? `<span class="fb-sub">${sub}</span>` : '');
-    return `<div class="foot-in"><div class="fb"><span class="fb-ico">${ICON.check}</span><div class="fb-txt"><strong>${t}</strong>${body}${it.note && e.type !== 'pick' ? `<span class="fb-sub">${esc(it.note)}</span>` : ''}</div></div>
+    return `<div class="foot-in"><div class="fb"><span class="fb-ico">${ICON.check}</span><div class="fb-txt"><strong>${t}</strong>${tm ? `<span class="fb-phon">${esc(ipa(tm))}</span>` : ''}${body}${it.note && e.type !== 'pick' ? `<span class="fb-sub">${esc(it.note)}</span>` : ''}</div></div>
       <button class="btn good block" id="primary" data-act="primary">Continuer</button></div>`;
   }
   return `<div class="foot-in"><div class="fb"><span class="fb-ico">${ICON.x}</span><div class="fb-txt"><strong>Pas tout à fait</strong>
