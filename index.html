@@ -176,7 +176,7 @@ p{margin:0}
 .l-inner{max-width:600px;margin:0 auto;padding-block:12px 24px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
 .kicker{font:700 .78rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--sel)}
 .prompt{font-size:1.6rem;font-weight:800}
-.prompt q{quotes:"« " " »"}
+.prompt q{quotes:"« " " »"}
 .say{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:var(--r);background:var(--surface);border:2px solid var(--line)}
 .say .fr{font-size:1.15rem;font-weight:600}
 .opts{display:grid;gap:10px}
@@ -341,19 +341,19 @@ p{margin:0}
 <script>
 const UNITS = [
   { id:'salut', title:'Salutations', sub:'Bonjour, ça va, merci, au revoir', c:'--u1',
-    unitNote:'Ici, on vouvoie toujours avec « ningal ». C\'est la forme respectueuse, et elle marche avec tout le monde.', items:[
+    unitNote:'Ici, on vouvoie toujours avec « ningal ». C\'est la forme respectueuse, et elle marche avec tout le monde.', items:[
     {fr:'bonjour', ta:'vanakam', tm:'வணக்கம்', note:'Se dit à toute heure de la journée.', alt:['vanakkam']},
-    {fr:'ça va ?', ta:'eppidi, sougama ?', tm:'எப்பிடி, சுகமா?', note:'Mot à mot « alors, ça va ? ». « Eppidi » est la prononciation de Jaffna, en Inde on dit « eppadi ». On peut aussi dire juste « sougama ? ». La voix monte sur « ma ».', alt:['eppidi sugamaa','eppadi sugama','eppadi sougama','sougama','sugamaa']},
-    {fr:'oui', ta:'om', tm:'ஓம்', note:'Le « oui » typique du Sri Lanka. En Inde on dit « aama ».', alt:['om','oam']},
+    {fr:'ça va ?', ta:'eppidi, sougama ?', tm:'எப்பிடி, சுகமா?', note:'Mot à mot « alors, ça va ? ». « Eppidi » est la prononciation de Jaffna, en Inde on dit « eppadi ». On peut aussi dire juste « sougama ? ». La voix monte sur « ma ».', alt:['eppidi sugamaa','eppadi sugama','eppadi sougama','sougama','sugamaa']},
+    {fr:'oui', ta:'om', tm:'ஓம்', note:'Le « oui » typique du Sri Lanka. En Inde on dit « aama ».', alt:['om','oam']},
     {fr:'merci', ta:'nandri', tm:'நன்றி', note:'Entre proches, on remercie peu : ça peut sembler trop formel.'},
     {fr:'oui, ça va', ta:'om, sougam', tm:'ஓம், சுகம்', alt:['om sugam','oam sugam']},
-    {fr:'et vous ?', ta:'ningal eppidi ?', tm:'நீங்கள் எப்பிடி?', note:'« Ningal » est le « vous » de politesse. À utiliser avec les aînés et les gens qu\'on ne connaît pas.', alt:['neengal eppidi','ningal eppadi','neenga eppadi']},
-    {fr:'pas mal', ta:'paravayillai', tm:'பரவாயில்லை', note:'Veut aussi dire « ce n\'est pas grave ».', alt:['paravaayillai','paravailai']},
-    {fr:'au revoir (je pars)', ta:'poyitou varen', tm:'போயிட்டு வாறன்', note:'Mot à mot « je pars et je reviens ». Ne dis jamais seulement « poren » : ça porte malheur. À Jaffna on entend aussi « poyitou varan ».', alt:['poyittu vaaren','poyitou varan','poittu varen','poitu varan']},
-    {fr:'au revoir (à celui qui part)', ta:'sari, poyitou vango', tm:'சரி, போயிட்டு வாங்கோ', note:'Mot à mot « d\'accord, allez et revenez ». Le « -go » à la fin rend la phrase polie, c\'est typique de Jaffna.', alt:['sari poyittu vaango','sari poitu vango','sari poyitu vanga']},
+    {fr:'et vous ?', ta:'ningal eppidi ?', tm:'நீங்கள் எப்பிடி?', note:'« Ningal » est le « vous » de politesse. À utiliser avec les aînés et les gens qu\'on ne connaît pas.', alt:['neengal eppidi','ningal eppadi','neenga eppadi']},
+    {fr:'pas mal', ta:'paravayillai', tm:'பரவாயில்லை', note:'Veut aussi dire « ce n\'est pas grave ».', alt:['paravaayillai','paravailai']},
+    {fr:'au revoir (je pars)', ta:'poyitou varen', tm:'போயிட்டு வாறன்', note:'Mot à mot « je pars et je reviens ». Ne dis jamais seulement « poren » : ça porte malheur. À Jaffna on entend aussi « poyitou varan ».', alt:['poyittu vaaren','poyitou varan','poittu varen','poitu varan']},
+    {fr:'au revoir (à celui qui part)', ta:'sari, poyitou vango', tm:'சரி, போயிட்டு வாங்கோ', note:'Mot à mot « d\'accord, allez et revenez ». Le « -go » à la fin rend la phrase polie, c\'est typique de Jaffna.', alt:['sari poyittu vaango','sari poitu vango','sari poyitu vanga']},
   ]},
   { id:'famille', title:'La famille', sub:'Parents, frères et sœurs, grands-parents, cousins', c:'--u2',
-    unitNote:'Pour les grands-parents, on colle deux mots : appa + amma = appamma, la mère de papa. Et les enfants des frères de papa ou des sœurs de maman ne sont pas des « cousins » : on les appelle anna, akka, tambi, tangatchi.', items:[
+    unitNote:'Pour les grands-parents, on colle deux mots : appa + amma = appamma, la mère de papa. Et les enfants des frères de papa ou des sœurs de maman ne sont pas des « cousins » : on les appelle anna, akka, tambi, tangatchi.', items:[
     {fr:'papa', ta:'appa', tm:'அப்பா'},
     {fr:'maman', ta:'amma', tm:'அம்மா'},
     {fr:'grand frère', ta:'anna', tm:'அண்ணா', note:'On le dit aussi à un homme un peu plus âgé, par respect.'},
@@ -366,15 +366,15 @@ const UNITS = [
     {fr:'grand-mère (côté maman)', ta:'ammamma', tm:'அம்மம்மா', note:'La mère de maman : amma + amma.'},
     {fr:'mamie', ta:'atchi', tm:'ஆச்சி', note:'Très utilisé à Jaffna.', alt:['aachchi','achi']},
     {fr:'papi', ta:'appou', tm:'அப்பு', note:'Utilisé à Jaffna.', alt:['appu']},
-    {fr:'cousin (fils de mama ou mami)', ta:'matchan', tm:'மச்சான்', note:'Entre potes, ça veut aussi dire « mon pote ».', alt:['machchan','machan']},
+    {fr:'cousin (fils de mama ou mami)', ta:'matchan', tm:'மச்சான்', note:'Entre potes, ça veut aussi dire « mon pote ».', alt:['machchan','machan']},
     {fr:'cousine (fille de mama ou mami)', ta:'matchal', tm:'மச்சாள்', alt:['machchal','machal']},
   ]},
   { id:'oncles', title:'Oncles et tantes', sub:'Chaque oncle a son nom', c:'--u4',
-    unitNote:'En tamoul, on ne dit pas juste « oncle » : le mot change selon le côté de la famille et l\'âge.', items:[
-    {fr:'oncle (frère aîné de papa)', ta:'periyappa', tm:'பெரியப்பா', note:'Mot à mot « grand papa ».', alt:['periyappa']},
-    {fr:'oncle (frère cadet de papa)', ta:'sittappa', tm:'சித்தப்பா', note:'À Jaffna on dit aussi « kounjiappou ».', alt:['siththappa','kounjiappou','kunjiappu']},
-    {fr:'tante (sœur aînée de maman)', ta:'periyamma', tm:'பெரியம்மா', note:'Mot à mot « grande maman ».', alt:['periyamma']},
-    {fr:'tante (sœur cadette de maman)', ta:'sitti', tm:'சித்தி', note:'À Jaffna on dit aussi « kounjamma ».', alt:['siththi','kounjamma','kunjamma']},
+    unitNote:'En tamoul, on ne dit pas juste « oncle » : le mot change selon le côté de la famille et l\'âge.', items:[
+    {fr:'oncle (frère aîné de papa)', ta:'periyappa', tm:'பெரியப்பா', note:'Mot à mot « grand papa ».', alt:['periyappa']},
+    {fr:'oncle (frère cadet de papa)', ta:'sittappa', tm:'சித்தப்பா', note:'À Jaffna on dit aussi « kounjiappou ».', alt:['siththappa','kounjiappou','kunjiappu']},
+    {fr:'tante (sœur aînée de maman)', ta:'periyamma', tm:'பெரியம்மா', note:'Mot à mot « grande maman ».', alt:['periyamma']},
+    {fr:'tante (sœur cadette de maman)', ta:'sitti', tm:'சித்தி', note:'À Jaffna on dit aussi « kounjamma ».', alt:['siththi','kounjamma','kunjamma']},
     {fr:'oncle (frère de maman)', ta:'mama', tm:'மாமா', note:'On le dit aussi aux hommes plus âgés, par respect.', alt:['maama']},
     {fr:'tante (sœur de papa)', ta:'mami', tm:'மாமி', note:'On le dit aussi aux femmes plus âgées, par respect.', alt:['maami']},
   ]},
@@ -387,191 +387,191 @@ const UNITS = [
   ]},
   { id:'phrases', title:'Phrases du quotidien', sub:'Ce qu\'on dit tous les jours, en vouvoyant', c:'--u6',
     unitNote:'Toutes ces phrases sont au vouvoiement : tu peux les dire à tes aînés sans risque.', items:[
-    {fr:'comment allez-vous ?', ta:'eppidi iroukkiringal ?', tm:'எப்பிடி இருக்கிறீங்கள்?', note:'« Eppidi » est la prononciation de Jaffna. En Inde on dit « eppadi ».', alt:['eppidi irukkireengal','eppadi irukkeengal','eppidi irukiringal']},
-    {fr:'je vais bien', ta:'nan nalla iroukkiren', tm:'நான் நல்லா இருக்கிறன்', note:'À Jaffna on entend aussi « iroukkiran ».', alt:['naan nallaa irukkiren','nan nalla iroukkiran']},
+    {fr:'comment allez-vous ?', ta:'eppidi iroukkiringal ?', tm:'எப்பிடி இருக்கிறீங்கள்?', note:'« Eppidi » est la prononciation de Jaffna. En Inde on dit « eppadi ».', alt:['eppidi irukkireengal','eppadi irukkeengal','eppidi irukiringal']},
+    {fr:'je vais bien', ta:'nan nalla iroukkiren', tm:'நான் நல்லா இருக்கிறன்', note:'À Jaffna on entend aussi « iroukkiran ».', alt:['naan nallaa irukkiren','nan nalla iroukkiran']},
     {fr:'qu\'est-ce que vous faites ?', ta:'enna seyyiringal ?', tm:'என்ன செய்யிறீங்கள்?', alt:['enna seyyireengal','enna seyiringal']},
     {fr:'vous avez mangé ?', ta:'sapittingala ?', tm:'சாப்பிட்டீங்களா?', note:'Question très courante : c\'est une façon de montrer qu\'on tient à quelqu\'un.', alt:['saappitteengalaa','sapitingala']},
-    {fr:'venez ici', ta:'inga vango', tm:'இங்க வாங்கோ', note:'Le « -go » à la fin rend la demande polie. À Jaffna on dit aussi « indja vango ».', alt:['inga vaango','inja vango','indja vango','inga vanga']},
+    {fr:'venez ici', ta:'inga vango', tm:'இங்க வாங்கோ', note:'Le « -go » à la fin rend la demande polie. À Jaffna on dit aussi « indja vango ».', alt:['inga vaango','inja vango','indja vango','inga vanga']},
     {fr:'je sais pas', ta:'enakkou teriyadou', tm:'எனக்குத் தெரியாது', alt:['enakku theriyaathu','enaku teriyadu']},
     {fr:'on se voit plus tard', ta:'pirakou santippam', tm:'பிறகு சந்திப்பம்', alt:['piragu santhippam','piraku santipam']},
     {fr:'d\'accord', ta:'sari', tm:'சரி'},
   ]},
   { id:'verbes', title:'Verbes du quotidien', sub:'Manger, boire, aller, venir…', c:'--u7',
-    unitNote:'Ces verbes sont à l\'infinitif. Pour demander poliment, on change la fin en « -oungo » : sapida (manger) devient sapidoungo (mangez).', items:[
+    unitNote:'Ces verbes sont à l\'infinitif. Pour demander poliment, on change la fin en « -oungo » : sapida (manger) devient sapidoungo (mangez).', items:[
     {fr:'manger', ta:'sapida', tm:'சாப்பிட', alt:['saappida','sappida']},
     {fr:'boire', ta:'koudikka', tm:'குடிக்க', alt:['kudikka','koudika']},
     {fr:'aller', ta:'poga', tm:'போக', alt:['pooga','poha']},
     {fr:'venir', ta:'vara', tm:'வர', alt:['vaara']},
-    {fr:'parler', ta:'kathaikka', tm:'கதைக்க', note:'Mot typique du Sri Lanka. En Inde on dit « pesa ».', alt:['kadaikka','kathaika']},
+    {fr:'parler', ta:'kathaikka', tm:'கதைக்க', note:'Mot typique du Sri Lanka. En Inde on dit « pesa ».', alt:['kadaikka','kathaika']},
     {fr:'regarder, voir', ta:'parkka', tm:'பார்க்க', alt:['paarkka','parka']},
     {fr:'donner', ta:'koudoukka', tm:'குடுக்க', alt:['kudukka','koudouka']},
     {fr:'faire', ta:'seyya', tm:'செய்ய', alt:['seya','cheyya']},
-    {fr:'acheter', ta:'vanga', tm:'வாங்க', note:'Attention : en Inde, « vanga » veut aussi dire « venez ». À Jaffna, on dit « vango » pour venez.', alt:['vaanga']},
+    {fr:'acheter', ta:'vanga', tm:'வாங்க', note:'Attention : en Inde, « vanga » veut aussi dire « venez ». À Jaffna, on dit « vango » pour venez.', alt:['vaanga']},
     {fr:'être, rester, s\'asseoir', ta:'irukka', tm:'இருக்க', alt:['iroukka','iruka']},
-    {fr:'se coucher, aller dormir', ta:'padoukka', tm:'படுக்க', note:'Mot à mot « s\'allonger ». C\'est ce qu\'on dit pour aller dormir.', alt:['padukka','paduka']},
-    {fr:'travailler', ta:'velai seyya', tm:'வேலை செய்ய', note:'Mot à mot « faire du travail ». Vélai = travail.', alt:['velai seyya','velai seya']},
+    {fr:'se coucher, aller dormir', ta:'padoukka', tm:'படுக்க', note:'Mot à mot « s\'allonger ». C\'est ce qu\'on dit pour aller dormir.', alt:['padukka','paduka']},
+    {fr:'travailler', ta:'velai seyya', tm:'வேலை செய்ய', note:'Mot à mot « faire du travail ». Vélai = travail.', alt:['velai seyya','velai seya']},
   ]},
   { id:'actions', title:'Actions du quotidien', sub:'Accueillir, demander, comprendre', c:'--u8',
-    unitNote:'Toutes ces phrases sont polies. La fin « -go » est la marque de politesse typique de Jaffna.', items:[
+    unitNote:'Toutes ces phrases sont polies. La fin « -go » est la marque de politesse typique de Jaffna.', items:[
     {fr:'mangez', ta:'sapidoungo', tm:'சாப்பிடுங்கோ', note:'On le dit sans arrêt aux invités. Refuser une fois, c\'est poli. Refuser deux fois, c\'est vexant.', alt:['saappidungo','sapidungo']},
     {fr:'asseyez-vous', ta:'iroungo', tm:'இருங்கோ', note:'La première chose qu\'on dit quand quelqu\'un arrive à la maison.', alt:['irungo','irounga']},
     {fr:'buvez du thé', ta:'tetanni koudiyoungo', tm:'தேத்தண்ணி குடியுங்கோ', alt:['theththanni kudiyungo','tetanni kudiungo']},
     {fr:'venez manger', ta:'sapida vango', tm:'சாப்பிட வாங்கோ', alt:['saappida vaango','sapida vanga']},
-    {fr:'attendez un peu', ta:'kontcham poroungo', tm:'கொஞ்சம் பொறுங்கோ', note:'Très Jaffna. On entend aussi « kontcham iroungo ».', alt:['konjam porungo','konjam irungo','kontcham iroungo']},
-    {fr:'parlez doucement', ta:'mella kathaiyoungo', tm:'மெல்லக் கதையுங்கோ', note:'Mella veut dire « doucement » ou « lentement ».', alt:['mella kathaiyungo','mella kadaiungo']},
-    {fr:'répétez, s\'il vous plaît', ta:'tiroumba solloungo', tm:'திரும்பச் சொல்லுங்கோ', note:'Mot à mot « redites ». La forme en « -go » suffit pour être poli.', alt:['thirumba sollungo','tirumba solungo']},
-    {fr:'je ne comprends pas', ta:'enakkou vilangellai', tm:'எனக்கு விளங்கேல்லை', note:'Très typique du Sri Lanka. En Inde on dirait « puriyala ».', alt:['enakku vilangelle','enaku vilangelai']},
-    {fr:'je vais dormir', ta:'nan padoukka poren', tm:'நான் படுக்கப் போறன்', note:'À Jaffna on entend aussi « poran ».', alt:['naan padukka poren','nan padukka poran']},
-    {fr:'je vais au travail', ta:'nan velaikkou poren', tm:'நான் வேலைக்குப் போறன்', note:'Vélaikkou = « au travail ».', alt:['naan velaikku poren','nan velaikku poran']},
+    {fr:'attendez un peu', ta:'kontcham poroungo', tm:'கொஞ்சம் பொறுங்கோ', note:'Très Jaffna. On entend aussi « kontcham iroungo ».', alt:['konjam porungo','konjam irungo','kontcham iroungo']},
+    {fr:'parlez doucement', ta:'mella kathaiyoungo', tm:'மெல்லக் கதையுங்கோ', note:'Mella veut dire « doucement » ou « lentement ».', alt:['mella kathaiyungo','mella kadaiungo']},
+    {fr:'répétez, s\'il vous plaît', ta:'tiroumba solloungo', tm:'திரும்பச் சொல்லுங்கோ', note:'Mot à mot « redites ». La forme en « -go » suffit pour être poli.', alt:['thirumba sollungo','tirumba solungo']},
+    {fr:'je ne comprends pas', ta:'enakkou vilangellai', tm:'எனக்கு விளங்கேல்லை', note:'Très typique du Sri Lanka. En Inde on dirait « puriyala ».', alt:['enakku vilangelle','enaku vilangelai']},
+    {fr:'je vais dormir', ta:'nan padoukka poren', tm:'நான் படுக்கப் போறன்', note:'À Jaffna on entend aussi « poran ».', alt:['naan padukka poren','nan padukka poran']},
+    {fr:'je vais au travail', ta:'nan velaikkou poren', tm:'நான் வேலைக்குப் போறன்', note:'Vélaikkou = « au travail ».', alt:['naan velaikku poren','nan velaikku poran']},
   ]},
   { id:'aliments', title:'Les aliments', sub:'Riz, curry, thé, piment', c:'--u9', items:[
-    {fr:'riz (cuit)', ta:'sorou', tm:'சோறு', note:'Le riz cuit, celui qu\'on mange. Le riz cru se dit « arisi ».', alt:['soru','chorou']},
+    {fr:'riz (cuit)', ta:'sorou', tm:'சோறு', note:'Le riz cuit, celui qu\'on mange. Le riz cru se dit « arisi ».', alt:['soru','chorou']},
     {fr:'curry', ta:'kari', tm:'கறி', alt:['kary','curry']},
     {fr:'eau', ta:'tanni', tm:'தண்ணி', alt:['thanni','tani']},
-    {fr:'thé', ta:'tetanni', tm:'தேத்தண்ணி', note:'Mot de Jaffna : mot à mot « eau de thé ». Il se boit sucré, avec du lait.', alt:['theththanni','tetani']},
+    {fr:'thé', ta:'tetanni', tm:'தேத்தண்ணி', note:'Mot de Jaffna : mot à mot « eau de thé ». Il se boit sucré, avec du lait.', alt:['theththanni','tetani']},
     {fr:'lait', ta:'pal', tm:'பால்', alt:['paal']},
     {fr:'poisson', ta:'min', tm:'மீன்', alt:['meen']},
-    {fr:'poulet', ta:'kozhi', tm:'கோழி', note:'Le « zh » se dit comme un « r » très doux.', alt:['koli','kori','kozi']},
+    {fr:'poulet', ta:'kozhi', tm:'கோழி', note:'Le « zh » se dit comme un « r » très doux.', alt:['koli','kori','kozi']},
     {fr:'œuf', ta:'mouttai', tm:'முட்டை', alt:['muttai','moutai']},
-    {fr:'légumes', ta:'marakkari', tm:'மரக்கறி', note:'Mot typique du Sri Lanka. En Inde on dit « kaaykari ».', alt:['marakari']},
+    {fr:'légumes', ta:'marakkari', tm:'மரக்கறி', note:'Mot typique du Sri Lanka. En Inde on dit « kaaykari ».', alt:['marakari']},
     {fr:'pain', ta:'pan', tm:'பாண்', alt:['paan']},
     {fr:'piment', ta:'milagay', tm:'மிளகாய்', alt:['milagai','milakai']},
-    {fr:'c\'est délicieux', ta:'nalla rousi', tm:'நல்ல ருசி', note:'Mot à mot « bon goût ». Le plus beau compliment à faire à celle ou celui qui a cuisiné.', alt:['nalla rusi','nala rusi']},
+    {fr:'c\'est délicieux', ta:'nalla rousi', tm:'நல்ல ருசி', note:'Mot à mot « bon goût ». Le plus beau compliment à faire à celle ou celui qui a cuisiné.', alt:['nalla rusi','nala rusi']},
   ]},
   { id:'directions', title:'Les directions', sub:'Droite, gauche, ici, là-bas', c:'--u10', items:[
-    {fr:'à droite', ta:'valappakkam', tm:'வலப்பக்கம்', note:'Pakkam veut dire « côté ».', alt:['valapakkam','valappakam']},
+    {fr:'à droite', ta:'valappakkam', tm:'வலப்பக்கம்', note:'Pakkam veut dire « côté ».', alt:['valapakkam','valappakam']},
     {fr:'à gauche', ta:'idappakkam', tm:'இடப்பக்கம்', alt:['idapakkam','idappakam']},
     {fr:'tout droit', ta:'nera', tm:'நேரா', alt:['neraa','naera']},
-    {fr:'ici', ta:'inga', tm:'இங்க', note:'À Jaffna on dit aussi « indja ».', alt:['inja','indja']},
-    {fr:'là-bas', ta:'anga', tm:'அங்க', note:'À Jaffna on dit aussi « andja ».', alt:['anja','andja']},
+    {fr:'ici', ta:'inga', tm:'இங்க', note:'À Jaffna on dit aussi « indja ».', alt:['inja','indja']},
+    {fr:'là-bas', ta:'anga', tm:'அங்க', note:'À Jaffna on dit aussi « andja ».', alt:['anja','andja']},
     {fr:'près', ta:'kitta', tm:'கிட்ட', alt:['kita']},
     {fr:'loin', ta:'touram', tm:'தூரம்', alt:['thooram','turam']},
-    {fr:'où ?', ta:'enga ?', tm:'எங்க?', note:'À Jaffna on dit aussi « endja ».', alt:['enja','endja']},
+    {fr:'où ?', ta:'enga ?', tm:'எங்க?', note:'À Jaffna on dit aussi « endja ».', alt:['enja','endja']},
     {fr:'où est la maison ?', ta:'vidou enga ?', tm:'வீடு எங்க?', note:'Vidou = maison.', alt:['veedu enga','vidu enga']},
     {fr:'c\'est loin ?', ta:'tourama ?', tm:'தூரமா?', alt:['thooramaa','turama']},
     {fr:'tournez à droite', ta:'valappakkam tiroumboungo', tm:'வலப்பக்கம் திரும்புங்கோ', alt:['valappakkam thirumbungo','valapakkam tirumbungo']},
     {fr:'allez tout droit', ta:'nera pongo', tm:'நேரா போங்கோ', alt:['neraa poongo','nera ponga']},
   ]},
   { id:'utiles', title:'Mots utiles', sub:'Non, pardon, combien, quand…', c:'--u11', items:[
-    {fr:'non', ta:'illai', tm:'இல்லை', note:'On l\'entend aussi raccourci en « ille ».', alt:['ille','ilai']},
-    {fr:'pardon, excusez-moi', ta:'mannikkavoum', tm:'மன்னிக்கவும்', note:'Assez formel. Dans la vie de tous les jours, beaucoup disent simplement « sorry ».', alt:['mannikkavum','manikavum']},
-    {fr:'combien ?', ta:'evvalavou ?', tm:'எவ்வளவு?', note:'Pour demander un prix : « evvalavou ? ».', alt:['evvalavu','evalavu']},
+    {fr:'non', ta:'illai', tm:'இல்லை', note:'On l\'entend aussi raccourci en « ille ».', alt:['ille','ilai']},
+    {fr:'pardon, excusez-moi', ta:'mannikkavoum', tm:'மன்னிக்கவும்', note:'Assez formel. Dans la vie de tous les jours, beaucoup disent simplement « sorry ».', alt:['mannikkavum','manikavum']},
+    {fr:'combien ?', ta:'evvalavou ?', tm:'எவ்வளவு?', note:'Pour demander un prix : « evvalavou ? ».', alt:['evvalavu','evalavu']},
     {fr:'quoi ?', ta:'enna ?', tm:'என்ன?', alt:['enna','ena']},
     {fr:'quand ?', ta:'eppa ?', tm:'எப்ப?', alt:['eppa','epa']},
     {fr:'pourquoi ?', ta:'en ?', tm:'ஏன்?', alt:['een','aen']},
-    {fr:'qui ?', ta:'ar ?', tm:'ஆர்?', note:'Mot de Jaffna. En Inde on dit « yaar ».', alt:['aar','yar','yaar']},
+    {fr:'qui ?', ta:'ar ?', tm:'ஆர்?', note:'Mot de Jaffna. En Inde on dit « yaar ».', alt:['aar','yar','yaar']},
     {fr:'maintenant', ta:'ippa', tm:'இப்ப', alt:['ipa','ippo']},
-    {fr:'aujourd\'hui', ta:'indaikkou', tm:'இண்டைக்கு', note:'Mot de Jaffna. En Inde on dit « innaikku ».', alt:['indaikku','indaiku']},
+    {fr:'aujourd\'hui', ta:'indaikkou', tm:'இண்டைக்கு', note:'Mot de Jaffna. En Inde on dit « innaikku ».', alt:['indaikku','indaiku']},
     {fr:'demain', ta:'nalaikkou', tm:'நாளைக்கு', alt:['naalaikku','nalaiku']},
     {fr:'hier', ta:'nettou', tm:'நேற்று', alt:['nettu','netrou','netru']},
     {fr:'un peu', ta:'kontcham', tm:'கொஞ்சம்', alt:['konjam','kontcham']},
   ]},
   { id:'pronoms', title:'Les pronoms', sub:'Je, vous, il, elle, nous…', c:'--u12',
-    unitNote:'On reste au vouvoiement : « ningal » pour parler à quelqu\'un. Pour parler d\'un aîné, on dit « avar » plutôt que « avan » ou « aval ».', items:[
+    unitNote:'On reste au vouvoiement : « ningal » pour parler à quelqu\'un. Pour parler d\'un aîné, on dit « avar » plutôt que « avan » ou « aval ».', items:[
     {fr:'je, moi', ta:'nan', tm:'நான்', alt:['naan']},
-    {fr:'vous', ta:'ningal', tm:'நீங்கள்', note:'Le « vous » de politesse, et aussi le « vous » pluriel.', alt:['neengal','ninggal']},
+    {fr:'vous', ta:'ningal', tm:'நீங்கள்', note:'Le « vous » de politesse, et aussi le « vous » pluriel.', alt:['neengal','ninggal']},
     {fr:'il (plus jeune ou même âge)', ta:'avan', tm:'அவன்', note:'Pour un garçon ou un homme plus jeune que soi, ou du même âge.', alt:['awan']},
     {fr:'elle (plus jeune ou même âge)', ta:'aval', tm:'அவள்', note:'Pour une fille ou une femme plus jeune que soi, ou du même âge.', alt:['awal']},
     {fr:'il ou elle (poli, pour un aîné)', ta:'avar', tm:'அவர்', note:'La forme respectueuse, pour un homme ou une femme plus âgé.', alt:['awar']},
     {fr:'nous', ta:'nangal', tm:'நாங்கள்', alt:['naangal','nangel']},
-    {fr:'ils, elles', ta:'avai', tm:'அவை', note:'Mot de Jaffna. Plus formel : « avargal ».', alt:['avargal','avarkal']},
+    {fr:'ils, elles', ta:'avai', tm:'அவை', note:'Mot de Jaffna. Plus formel : « avargal ».', alt:['avargal','avarkal']},
     {fr:'ceci, ça (ici)', ta:'idou', tm:'இது', alt:['idu','ithu']},
     {fr:'cela (là-bas)', ta:'adou', tm:'அது', alt:['adu','athu']},
-    {fr:'mon, ma, mes', ta:'enra', tm:'என்ர', note:'Façon de Jaffna. Exemple : enra amma (ma mère). En Inde on dit « en ».', alt:['enra','enda','enda']},
+    {fr:'mon, ma, mes', ta:'enra', tm:'என்ர', note:'Façon de Jaffna. Exemple : enra amma (ma mère). En Inde on dit « en ».', alt:['enra','enda','enda']},
     {fr:'votre, vos', ta:'oungada', tm:'உங்கட', note:'Façon de Jaffna. Exemple : oungada vidou (votre maison).', alt:['ungada','ungade']},
-    {fr:'comment vous appelez-vous ?', ta:'oungada peyar enna ?', tm:'உங்கட பெயர் என்ன?', note:'Mot à mot « votre nom, quoi ? ». Péyar = nom.', alt:['ungada peyar enna','oungada peyar ena']},
+    {fr:'comment vous appelez-vous ?', ta:'oungada peyar enna ?', tm:'உங்கட பெயர் என்ன?', note:'Mot à mot « votre nom, quoi ? ». Péyar = nom.', alt:['ungada peyar enna','oungada peyar ena']},
   ]},
   { id:'chiffres', title:'Les chiffres', sub:'De 1 à 10, et combien ça coûte', c:'--u13',
     unitNote:'Ce sont les chiffres comme on les dit à Jaffna, à l\'oral. À l\'écrit ou en Inde, certains sont un peu différents (onrou, irandou, moundrou).', items:[
-    {fr:'un (1)', ta:'ondou', tm:'ஒண்டு', note:'Façon de Jaffna. En Inde on dit « onnou ».', alt:['ondu','onru','onnu']},
+    {fr:'un (1)', ta:'ondou', tm:'ஒண்டு', note:'Façon de Jaffna. En Inde on dit « onnou ».', alt:['ondu','onru','onnu']},
     {fr:'deux (2)', ta:'rendou', tm:'ரெண்டு', alt:['rendu','irandu','randu']},
-    {fr:'trois (3)', ta:'moundou', tm:'மூண்டு', note:'Façon de Jaffna. En Inde on dit « mounou ».', alt:['moondu','munru','moonu']},
+    {fr:'trois (3)', ta:'moundou', tm:'மூண்டு', note:'Façon de Jaffna. En Inde on dit « mounou ».', alt:['moondu','munru','moonu']},
     {fr:'quatre (4)', ta:'nalou', tm:'நாலு', alt:['naalu','nalu']},
     {fr:'cinq (5)', ta:'andjou', tm:'அஞ்சு', alt:['anju','anjou','ainthu']},
     {fr:'six (6)', ta:'arou', tm:'ஆறு', alt:['aaru','aru']},
-    {fr:'sept (7)', ta:'elou', tm:'ஏழு', note:'Écrit avec le son « zh », mais à Jaffna on dit presque « elou ».', alt:['ezhu','elu','yelu']},
+    {fr:'sept (7)', ta:'elou', tm:'ஏழு', note:'Écrit avec le son « zh », mais à Jaffna on dit presque « elou ».', alt:['ezhu','elu','yelu']},
     {fr:'huit (8)', ta:'ettou', tm:'எட்டு', alt:['ettu','etu']},
     {fr:'neuf (9)', ta:'onbadou', tm:'ஒன்பது', alt:['onpathu','onbathu','onbadu']},
     {fr:'dix (10)', ta:'pattou', tm:'பத்து', alt:['paththu','pattu']},
     {fr:'cent (100)', ta:'nourou', tm:'நூறு', alt:['nooru','nuru']},
-    {fr:'ça coûte combien ?', ta:'idou evvalavou ?', tm:'இது எவ்வளவு?', note:'Mot à mot « ceci, combien ? ».', alt:['idu evvalavu','ithu evalavu']},
+    {fr:'ça coûte combien ?', ta:'idou evvalavou ?', tm:'இது எவ்வளவு?', note:'Mot à mot « ceci, combien ? ».', alt:['idu evvalavu','ithu evalavu']},
   ]},
   { id:'maison', title:'La maison', sub:'Porte, cuisine, chaise, clé', c:'--u14',
     unitNote:'Plusieurs mots de la maison viennent du portugais, une trace de l\'histoire du Sri Lanka : koussini (cuisine), messai (table), yannal (fenêtre).', items:[
     {fr:'maison', ta:'vidou', tm:'வீடு', alt:['veedu','vidu']},
     {fr:'porte', ta:'kadavou', tm:'கதவு', alt:['kadavu','kathavu']},
     {fr:'chambre, pièce', ta:'arai', tm:'அறை', alt:['arey']},
-    {fr:'cuisine', ta:'koussini', tm:'குசினி', note:'Mot du Sri Lanka, du portugais « cozinha ».', alt:['kusini','kousini']},
+    {fr:'cuisine', ta:'koussini', tm:'குசினி', note:'Mot du Sri Lanka, du portugais « cozinha ».', alt:['kusini','kousini']},
     {fr:'lit', ta:'kattil', tm:'கட்டில்', alt:['katil']},
-    {fr:'chaise', ta:'kadirai', tm:'கதிரை', note:'Mot du Sri Lanka. En Inde on dit « narkali ».', alt:['kathirai','kadirey']},
-    {fr:'table', ta:'messai', tm:'மேசை', note:'Du portugais « mesa ».', alt:['mesai','mesei']},
-    {fr:'fenêtre', ta:'yannal', tm:'யன்னல்', note:'Mot de Jaffna. En Inde on dit « djannal ».', alt:['yanal','jannal']},
+    {fr:'chaise', ta:'kadirai', tm:'கதிரை', note:'Mot du Sri Lanka. En Inde on dit « narkali ».', alt:['kathirai','kadirey']},
+    {fr:'table', ta:'messai', tm:'மேசை', note:'Du portugais « mesa ».', alt:['mesai','mesei']},
+    {fr:'fenêtre', ta:'yannal', tm:'யன்னல்', note:'Mot de Jaffna. En Inde on dit « djannal ».', alt:['yanal','jannal']},
     {fr:'jardin, cour', ta:'valavou', tm:'வளவு', note:'Mot de Jaffna pour le terrain autour de la maison.', alt:['valavu','valau']},
-    {fr:'clé', ta:'tirappou', tm:'திறப்பு', note:'Mot du Sri Lanka. En Inde on dit « savi ».', alt:['thirappu','tirapu']},
-    {fr:'entrez', ta:'oulla vango', tm:'உள்ள வாங்கோ', note:'Mot à mot « venez à l\'intérieur ». À dire en accueillant quelqu\'un.', alt:['ulla vaango','oula vango']},
+    {fr:'clé', ta:'tirappou', tm:'திறப்பு', note:'Mot du Sri Lanka. En Inde on dit « savi ».', alt:['thirappu','tirapu']},
+    {fr:'entrez', ta:'oulla vango', tm:'உள்ள வாங்கோ', note:'Mot à mot « venez à l\'intérieur ». À dire en accueillant quelqu\'un.', alt:['ulla vaango','oula vango']},
     {fr:'fermez la porte', ta:'kadavai sattoungo', tm:'கதவைச் சாத்துங்கோ', alt:['kadavai saaththungo','kathavai sathungo']},
   ]},
   { id:'temps', title:'Le temps et les moments', sub:'Matin, soir, semaine, heure', c:'--u15', items:[
     {fr:'jour', ta:'nal', tm:'நாள்', alt:['naal']},
-    {fr:'matin', ta:'kalamai', tm:'காலமை', note:'Façon de Jaffna. En Inde on dit « kalaila ».', alt:['kaalamai','kalamei']},
+    {fr:'matin', ta:'kalamai', tm:'காலமை', note:'Façon de Jaffna. En Inde on dit « kalaila ».', alt:['kaalamai','kalamei']},
     {fr:'midi, après-midi', ta:'mattiyanam', tm:'மத்தியானம்', alt:['maththiyaanam','matiyanam']},
-    {fr:'soir', ta:'pinneram', tm:'பின்னேரம்', note:'Mot typique du Sri Lanka. En Inde on dit « sayangalam ».', alt:['pinneram','pineram']},
-    {fr:'nuit', ta:'iravou', tm:'இரவு', note:'À Jaffna on dit aussi « ra ».', alt:['iravu','irau']},
-    {fr:'semaine', ta:'kizhamai', tm:'கிழமை', note:'Veut aussi dire « jour de la semaine ».', alt:['kilamai','kizamai']},
+    {fr:'soir', ta:'pinneram', tm:'பின்னேரம்', note:'Mot typique du Sri Lanka. En Inde on dit « sayangalam ».', alt:['pinneram','pineram']},
+    {fr:'nuit', ta:'iravou', tm:'இரவு', note:'À Jaffna on dit aussi « ra ».', alt:['iravu','irau']},
+    {fr:'semaine', ta:'kizhamai', tm:'கிழமை', note:'Veut aussi dire « jour de la semaine ».', alt:['kilamai','kizamai']},
     {fr:'mois', ta:'masam', tm:'மாசம்', alt:['maasam','masem']},
     {fr:'année', ta:'varoucham', tm:'வருஷம்', alt:['varusham','varusam']},
     {fr:'heure', ta:'mani', tm:'மணி', alt:['maani']},
     {fr:'à quelle heure ?', ta:'ettanai manikkou ?', tm:'எத்தனை மணிக்கு?', alt:['eththanai manikku','etanai maniku']},
     {fr:'tous les jours', ta:'ovvorou naloum', tm:'ஒவ்வொரு நாளும்', alt:['ovvoru naalum','ovoru nalum']},
-    {fr:'à demain', ta:'nalaikkou santippam', tm:'நாளைக்கு சந்திப்பம்', note:'Mot à mot « demain, on se voit ».', alt:['naalaikku santhippam','nalaiku santipam']},
+    {fr:'à demain', ta:'nalaikkou santippam', tm:'நாளைக்கு சந்திப்பம்', note:'Mot à mot « demain, on se voit ».', alt:['naalaikku santhippam','nalaiku santipam']},
   ]},
   { id:'calendrier', title:'Jours, mois et saisons', sub:'Lundi, dimanche, les mois tamouls, la saison des pluies', c:'--u16',
-    unitNote:'Pour les dates, on utilise souvent les mois anglais (janavari, pebravari…). Les mois tamouls servent pour les fêtes : Thai Pongal en « tai », le nouvel an tamoul en « sittirai ». Chaque mois tamoul va du milieu d\'un mois français au milieu du suivant.', items:[
-    {fr:'lundi', ta:'tingal', tm:'திங்கள்', note:'On ajoute souvent « kizhamai » (jour) : « tingal kizhamai ». Pareil pour tous les jours.', alt:['thingal','tingal kizhamai','thingal kizhamai','tingal kilamai']},
+    unitNote:'Pour les dates, on utilise souvent les mois anglais (janavari, pebravari…). Les mois tamouls servent pour les fêtes : Thai Pongal en « tai », le nouvel an tamoul en « sittirai ». Chaque mois tamoul va du milieu d\'un mois français au milieu du suivant.', items:[
+    {fr:'lundi', ta:'tingal', tm:'திங்கள்', note:'On ajoute souvent « kizhamai » (jour) : « tingal kizhamai ». Pareil pour tous les jours.', alt:['thingal','tingal kizhamai','thingal kizhamai','tingal kilamai']},
     {fr:'mardi', ta:'sevvay', tm:'செவ்வாய்', alt:['sevvai','chevvai','sevai','sevvay kizhamai']},
     {fr:'mercredi', ta:'poudan', tm:'புதன்', alt:['puthan','pudhan','pudan','poudhan']},
-    {fr:'jeudi', ta:'viyalan', tm:'வியாழன்', note:'Écrit avec le son « zh », mais à Jaffna on dit presque « viyalan ».', alt:['viyazhan','viyaalan','vialan','viyazan']},
-    {fr:'vendredi', ta:'velli', tm:'வெள்ளி', note:'Veut aussi dire « argent » (le métal) et « étoile ».', alt:['veli','vellie']},
+    {fr:'jeudi', ta:'viyalan', tm:'வியாழன்', note:'Écrit avec le son « zh », mais à Jaffna on dit presque « viyalan ».', alt:['viyazhan','viyaalan','vialan','viyazan']},
+    {fr:'vendredi', ta:'velli', tm:'வெள்ளி', note:'Veut aussi dire « argent » (le métal) et « étoile ».', alt:['veli','vellie']},
     {fr:'samedi', ta:'sani', tm:'சனி', alt:['chani','sanni']},
     {fr:'dimanche', ta:'gnayirou', tm:'ஞாயிறு', alt:['gnayiru','nyayiru','nayiru','gnairu','nayirou']},
-    {fr:'on est quel jour aujourd\'hui ?', ta:'indaikkou enna kizhamai ?', tm:'இண்டைக்கு என்ன கிழமை?', note:'Mot à mot « aujourd\'hui, quel jour ? ».', alt:['indaikku enna kilamai','indaiku enna kizhamai','indaikkou enna kilamai']},
+    {fr:'on est quel jour aujourd\'hui ?', ta:'indaikkou enna kizhamai ?', tm:'இண்டைக்கு என்ன கிழமை?', note:'Mot à mot « aujourd\'hui, quel jour ? ».', alt:['indaikku enna kilamai','indaiku enna kizhamai','indaikkou enna kilamai']},
     {fr:'janvier-février (mois tamoul)', ta:'tai', tm:'தை', note:'Le mois de Thai Pongal, la fête des récoltes, vers le 14 janvier.', alt:['thai','thaai']},
     {fr:'février-mars (mois tamoul)', ta:'masi', tm:'மாசி', alt:['maasi','massi']},
     {fr:'mars-avril (mois tamoul)', ta:'panguni', tm:'பங்குனி', alt:['pangouni','panguny']},
-    {fr:'avril-mai (mois tamoul)', ta:'sittirai', tm:'சித்திரை', note:'Le nouvel an tamoul tombe le 14 avril, au début de « sittirai ».', alt:['chithirai','sithirai','chittirai','sitirai']},
+    {fr:'avril-mai (mois tamoul)', ta:'sittirai', tm:'சித்திரை', note:'Le nouvel an tamoul tombe le 14 avril, au début de « sittirai ».', alt:['chithirai','sithirai','chittirai','sitirai']},
     {fr:'mai-juin (mois tamoul)', ta:'vaigasi', tm:'வைகாசி', alt:['vaikasi','vaigaasi']},
     {fr:'juin-juillet (mois tamoul)', ta:'ani', tm:'ஆனி', alt:['aani','anni']},
     {fr:'juillet-août (mois tamoul)', ta:'adi', tm:'ஆடி', alt:['aadi','aadhi']},
     {fr:'août-septembre (mois tamoul)', ta:'avani', tm:'ஆவணி', alt:['aavani','avanni']},
     {fr:'septembre-octobre (mois tamoul)', ta:'pourattasi', tm:'புரட்டாசி', alt:['purattasi','purattaasi','puratasi']},
     {fr:'octobre-novembre (mois tamoul)', ta:'aippasi', tm:'ஐப்பசி', alt:['ayppasi','aipasi','ippasi']},
-    {fr:'novembre-décembre (mois tamoul)', ta:'karttigai', tm:'கார்த்திகை', note:'Le mois de la fête des lampes, « karttigai vilakkidou ».', alt:['karthigai','kaarthigai','kartigai']},
+    {fr:'novembre-décembre (mois tamoul)', ta:'karttigai', tm:'கார்த்திகை', note:'Le mois de la fête des lampes, « karttigai vilakkidou ».', alt:['karthigai','kaarthigai','kartigai']},
     {fr:'décembre-janvier (mois tamoul)', ta:'margazhi', tm:'மார்கழி', alt:['margali','maargazhi','markazhi','margazi']},
-    {fr:'saison', ta:'kalam', tm:'காலம்', note:'Veut aussi dire « époque, temps ».', alt:['kaalam','kalem']},
-    {fr:'saison des pluies', ta:'mazhai kalam', tm:'மழைக்காலம்', note:'« Mazhai » veut dire « pluie ». À Jaffna, la mousson tombe surtout d\'octobre à décembre.', alt:['malai kalam','mazhaikalam','mazhaikkalam','mazhai kaalam']},
-    {fr:'été, saison chaude', ta:'kodai kalam', tm:'கோடைகாலம்', note:'On dit aussi « veyil kalam », la saison du soleil.', alt:['kodai kaalam','kodaikalam','kodai','veyil kalam']},
-    {fr:'hiver, saison froide', ta:'koulir kalam', tm:'குளிர்காலம்', note:'« Koulir » veut dire « froid ». Au Sri Lanka, c\'est surtout les nuits plus fraîches de décembre-janvier.', alt:['kulir kalam','kulir kaalam','koulirkalam','kulirkalam']},
+    {fr:'saison', ta:'kalam', tm:'காலம்', note:'Veut aussi dire « époque, temps ».', alt:['kaalam','kalem']},
+    {fr:'saison des pluies', ta:'mazhai kalam', tm:'மழைக்காலம்', note:'« Mazhai » veut dire « pluie ». À Jaffna, la mousson tombe surtout d\'octobre à décembre.', alt:['malai kalam','mazhaikalam','mazhaikkalam','mazhai kaalam']},
+    {fr:'été, saison chaude', ta:'kodai kalam', tm:'கோடைகாலம்', note:'On dit aussi « veyil kalam », la saison du soleil.', alt:['kodai kaalam','kodaikalam','kodai','veyil kalam']},
+    {fr:'hiver, saison froide', ta:'koulir kalam', tm:'குளிர்காலம்', note:'« Koulir » veut dire « froid ». Au Sri Lanka, c\'est surtout les nuits plus fraîches de décembre-janvier.', alt:['kulir kalam','kulir kaalam','koulirkalam','kulirkalam']},
     {fr:'printemps', ta:'vasanta kalam', tm:'வசந்தகாலம்', note:'Mot plutôt écrit : au Sri Lanka, il n\'y a pas vraiment de printemps.', alt:['vasantha kalam','vasantham','vasanda kalam','vasantakalam']},
-    {fr:'automne', ta:'ilaiyoudir kalam', tm:'இலையுதிர்காலம்', note:'Mot à mot « la saison où les feuilles tombent ». Mot plutôt écrit.', alt:['ilaiyuthir kalam','ilaiyudhir kalam','ilaiyudir kalam']},
+    {fr:'automne', ta:'ilaiyoudir kalam', tm:'இலையுதிர்காலம்', note:'Mot à mot « la saison où les feuilles tombent ». Mot plutôt écrit.', alt:['ilaiyuthir kalam','ilaiyudhir kalam','ilaiyudir kalam']},
   ]},
   { id:'presenter', title:'Se présenter', sub:'Prénom, âge, d\'où vous venez, où vous habitez', c:'--u1',
-    unitNote:'À Jaffna, la première question après le prénom, c\'est souvent « ningal enda our ? » : de quel village êtes-vous ? On situe les gens par leur village d\'origine.', items:[
-    {fr:'je m\'appelle Ravi', ta:'enra peyar Ravi', tm:'என்ர பெயர் ரவி', note:'Remplacez « Ravi » par votre prénom. Mot à mot « mon nom, Ravi ».', alt:['enra peyar ravi','en peyar ravi','enda peyar ravi']},
+    unitNote:'À Jaffna, la première question après le prénom, c\'est souvent « ningal enda our ? » : de quel village êtes-vous ? On situe les gens par leur village d\'origine.', items:[
+    {fr:'je m\'appelle Ravi', ta:'enra peyar Ravi', tm:'என்ர பெயர் ரவி', note:'Remplacez « Ravi » par votre prénom. Mot à mot « mon nom, Ravi ».', alt:['enra peyar ravi','en peyar ravi','enda peyar ravi']},
     {fr:'âge', ta:'vayasou', tm:'வயசு', alt:['vayasu','vayassu','vayadhu']},
-    {fr:'quel âge avez-vous ?', ta:'oungalukkou ettanai vayasou ?', tm:'உங்களுக்கு எத்தனை வயசு?', note:'Mot à mot « à vous, combien d\'âge ? ».', alt:['ungalukku eththanai vayasu','oungalukou etanai vayasou','ungalukku ettanai vayasu']},
-    {fr:'j\'ai vingt ans', ta:'enakkou irouvadou vayasou', tm:'எனக்கு இருபது வயசு', note:'Mot à mot « à moi, vingt d\'âge ». Écrit « irubadu », mais on dit plutôt « irouvadou ».', alt:['enakku iruvadu vayasu','enakku irubathu vayasu','enakkou iroubadou vayasou']},
-    {fr:'vous êtes de quel village ?', ta:'ningal enda our ?', tm:'நீங்கள் எந்த ஊர்?', note:'« Our » veut dire village, ville d\'origine.', alt:['ningal entha oor','ningal enda oor','ninga enda our']},
+    {fr:'quel âge avez-vous ?', ta:'oungalukkou ettanai vayasou ?', tm:'உங்களுக்கு எத்தனை வயசு?', note:'Mot à mot « à vous, combien d\'âge ? ».', alt:['ungalukku eththanai vayasu','oungalukou etanai vayasou','ungalukku ettanai vayasu']},
+    {fr:'j\'ai vingt ans', ta:'enakkou irouvadou vayasou', tm:'எனக்கு இருபது வயசு', note:'Mot à mot « à moi, vingt d\'âge ». Écrit « irubadu », mais on dit plutôt « irouvadou ».', alt:['enakku iruvadu vayasu','enakku irubathu vayasu','enakkou iroubadou vayasou']},
+    {fr:'vous êtes de quel village ?', ta:'ningal enda our ?', tm:'நீங்கள் எந்த ஊர்?', note:'« Our » veut dire village, ville d\'origine.', alt:['ningal entha oor','ningal enda oor','ninga enda our']},
     {fr:'Jaffna', ta:'yalppanam', tm:'யாழ்ப்பாணம்', note:'Le nom tamoul de Jaffna.', alt:['yaalppaanam','yazhppanam','yalpanam']},
-    {fr:'je viens de Jaffna', ta:'nan yalppanam', tm:'நான் யாழ்ப்பாணம்', note:'Mot à mot « moi, Jaffna ». C\'est comme ça qu\'on répond.', alt:['naan yaalppaanam','nan yazhppanam','nan yalpanam']},
+    {fr:'je viens de Jaffna', ta:'nan yalppanam', tm:'நான் யாழ்ப்பாணம்', note:'Mot à mot « moi, Jaffna ». C\'est comme ça qu\'on répond.', alt:['naan yaalppaanam','nan yazhppanam','nan yalpanam']},
     {fr:'où habitez-vous ?', ta:'ningal enga iroukkiringal ?', tm:'நீங்கள் எங்க இருக்கிறீங்கள்?', alt:['ningal enga irukkireengal','ningal enga irukiringal','ninga enga irukkiringal']},
     {fr:'j\'habite en France', ta:'nan pransila iroukkiren', tm:'நான் பிரான்சில இருக்கிறன்', alt:['naan pransila irukkiren','nan fransila irukkiren','nan pransil iroukkiren']},
-    {fr:'je fais des études', ta:'nan padikkiren', tm:'நான் படிக்கிறன்', note:'Mot à mot « j\'étudie ».', alt:['naan padikkiren','nan padikiren']},
+    {fr:'je fais des études', ta:'nan padikkiren', tm:'நான் படிக்கிறன்', note:'Mot à mot « j\'étudie ».', alt:['naan padikkiren','nan padikiren']},
     {fr:'je travaille', ta:'nan velai seyyiren', tm:'நான் வேலை செய்யிறன்', alt:['naan velai seyyiren','nan velai seiyiren','nan vele seyyiren']},
-    {fr:'content, heureux', ta:'santosam', tm:'சந்தோசம்', note:'« Oungalai kandadil santosam » : content de vous voir.', alt:['santhosam','sandosam','santhoasam']},
+    {fr:'content, heureux', ta:'santosam', tm:'சந்தோசம்', note:'« Oungalai kandadil santosam » : content de vous voir.', alt:['santhosam','sandosam','santhoasam']},
   ]},
   { id:'corps', title:'Le corps', sub:'Tête, yeux, mains, et dire où on a mal', c:'--u1', items:[
     {fr:'tête', ta:'talai', tm:'தலை', alt:['thalai','tale']},
-    {fr:'cheveux', ta:'mayir', tm:'மயிர்', note:'On dit aussi « talaimayir », les cheveux de la tête.', alt:['mayiru','talaimayir']},
+    {fr:'cheveux', ta:'mayir', tm:'மயிர்', note:'On dit aussi « talaimayir », les cheveux de la tête.', alt:['mayiru','talaimayir']},
     {fr:'visage', ta:'mougam', tm:'முகம்', alt:['mugam','mukam']},
     {fr:'œil, yeux', ta:'kan', tm:'கண்', alt:['kann','kannu']},
     {fr:'nez', ta:'moukkou', tm:'மூக்கு', alt:['mookku','muku','mouku']},
@@ -582,58 +582,58 @@ const UNITS = [
     {fr:'pied, jambe', ta:'kal', tm:'கால்', note:'Le même mot pour le pied et la jambe.', alt:['kaal']},
     {fr:'ventre', ta:'vayirou', tm:'வயிறு', alt:['vayiru','vairu']},
     {fr:'dos', ta:'moudougou', tm:'முதுகு', alt:['muthugu','mudugu','moudoukou']},
-    {fr:'j\'ai mal à la tête', ta:'talai idikkoudou', tm:'தலை இடிக்குது', note:'Mot à mot « la tête cogne ». Façon de dire du Sri Lanka.', alt:['thalai idikkuthu','talai idikudu','talai idikkudu']},
-    {fr:'j\'ai mal au ventre', ta:'vayirou nogoudou', tm:'வயிறு நோகுது', note:'« Nogoudou » veut dire « ça fait mal ». Marche avec toutes les parties du corps.', alt:['vayiru noguthu','vayiru nogudu','vayirou nogudou']},
+    {fr:'j\'ai mal à la tête', ta:'talai idikkoudou', tm:'தலை இடிக்குது', note:'Mot à mot « la tête cogne ». Façon de dire du Sri Lanka.', alt:['thalai idikkuthu','talai idikudu','talai idikkudu']},
+    {fr:'j\'ai mal au ventre', ta:'vayirou nogoudou', tm:'வயிறு நோகுது', note:'« Nogoudou » veut dire « ça fait mal ». Marche avec toutes les parties du corps.', alt:['vayiru noguthu','vayiru nogudu','vayirou nogudou']},
   ]},
   { id:'resto', title:'Au restaurant', sub:'Commander, épicé ou pas, l\'addition', c:'--u1',
-    unitNote:'Au Sri Lanka, un petit restaurant s\'appelle un « hotel ». On demande toujours avec « -oungo » au bout, la forme polie.', items:[
-    {fr:'restaurant', ta:'hotel', tm:'ஹோட்டல்', note:'Au Sri Lanka, « hotel » veut dire petit restaurant, pas forcément un endroit où dormir.', alt:['hottal','hotal','hottel']},
+    unitNote:'Au Sri Lanka, un petit restaurant s\'appelle un « hotel ». On demande toujours avec « -oungo » au bout, la forme polie.', items:[
+    {fr:'restaurant', ta:'hotel', tm:'ஹோட்டல்', note:'Au Sri Lanka, « hotel » veut dire petit restaurant, pas forcément un endroit où dormir.', alt:['hottal','hotal','hottel']},
     {fr:'repas', ta:'sappadou', tm:'சாப்பாடு', alt:['saappaadu','sapadu','sappadu']},
-    {fr:'je voudrais du riz', ta:'enakkou sorou venoum', tm:'எனக்கு சோறு வேணும்', note:'Mot à mot « à moi, riz, il faut ». Changez « sorou » par ce que vous voulez.', alt:['enakku soru venum','enakkou sorou venum','enaku soru venum']},
+    {fr:'je voudrais du riz', ta:'enakkou sorou venoum', tm:'எனக்கு சோறு வேணும்', note:'Mot à mot « à moi, riz, il faut ». Changez « sorou » par ce que vous voulez.', alt:['enakku soru venum','enakkou sorou venum','enaku soru venum']},
     {fr:'il faut, je veux', ta:'venoum', tm:'வேணும்', alt:['venum','vennum','venoum']},
     {fr:'je n\'en veux pas', ta:'vendam', tm:'வேண்டாம்', alt:['vendaam','venam','vendam']},
-    {fr:'donnez de l\'eau, s\'il vous plaît', ta:'tanni taroungo', tm:'தண்ணி தாருங்கோ', note:'« Taroungo » : donnez, en vouvoyant.', alt:['thanni tharungo','tanni tarungo','tanni taarungo']},
-    {fr:'le piquant, épicé', ta:'ouraippou', tm:'உறைப்பு', note:'Mot de Jaffna. En Inde on dit « karam ».', alt:['uraippu','ouraipou','uraipu']},
+    {fr:'donnez de l\'eau, s\'il vous plaît', ta:'tanni taroungo', tm:'தண்ணி தாருங்கோ', note:'« Taroungo » : donnez, en vouvoyant.', alt:['thanni tharungo','tanni tarungo','tanni taarungo']},
+    {fr:'le piquant, épicé', ta:'ouraippou', tm:'உறைப்பு', note:'Mot de Jaffna. En Inde on dit « karam ».', alt:['uraippu','ouraipou','uraipu']},
     {fr:'pas épicé, s\'il vous plaît', ta:'ouraippou vendam', tm:'உறைப்பு வேண்டாம்', alt:['uraippu vendaam','uraipu vendam','ouraipou vendam']},
     {fr:'encore un peu', ta:'innoum kontcham', tm:'இன்னும் கொஞ்சம்', alt:['innum konjam','innoum konjam','inum kontcham']},
-    {fr:'végétarien', ta:'saivam', tm:'சைவம்', note:'« Saivam » : sans viande ni poisson. « Asaivam » : avec.', alt:['chaivam','saiva','saivem']},
-    {fr:'à emporter', ta:'parsal', tm:'பார்சல்', note:'De l\'anglais « parcel ». C\'est ce qu\'on dit au Sri Lanka.', alt:['parcel','parsel','paarsal']},
+    {fr:'végétarien', ta:'saivam', tm:'சைவம்', note:'« Saivam » : sans viande ni poisson. « Asaivam » : avec.', alt:['chaivam','saiva','saivem']},
+    {fr:'à emporter', ta:'parsal', tm:'பார்சல்', note:'De l\'anglais « parcel ». C\'est ce qu\'on dit au Sri Lanka.', alt:['parcel','parsel','paarsal']},
     {fr:'l\'addition, s\'il vous plaît', ta:'bil taroungo', tm:'பில் தாருங்கோ', alt:['bill tharungo','bill tarungo','bil tarungo']},
   ]},
   { id:'vetements', title:'Les vêtements', sub:'Chemise, sari, chaussures, et dire que c\'est beau', c:'--u1', items:[
-    {fr:'vêtements', ta:'oudouppou', tm:'உடுப்பு', note:'Mot de Jaffna. En Inde on dit plutôt « dress » ou « touni ».', alt:['uduppu','oudoupou','udupu']},
+    {fr:'vêtements', ta:'oudouppou', tm:'உடுப்பு', note:'Mot de Jaffna. En Inde on dit plutôt « dress » ou « touni ».', alt:['uduppu','oudoupou','udupu']},
     {fr:'chemise, haut', ta:'sattai', tm:'சட்டை', alt:['chattai','satai','sattei']},
-    {fr:'pantalon', ta:'kalsattai', tm:'காற்சட்டை', note:'Mot à mot « chemise des jambes ». Mot du Sri Lanka.', alt:['kaatsattai','kalsatai','kaalsattai']},
+    {fr:'pantalon', ta:'kalsattai', tm:'காற்சட்டை', note:'Mot à mot « chemise des jambes ». Mot du Sri Lanka.', alt:['kaatsattai','kalsatai','kaalsattai']},
     {fr:'sari', ta:'selai', tm:'சேலை', alt:['seelai','saree','sari']},
     {fr:'pagne d\'homme (vetti)', ta:'vetti', tm:'வேட்டி', note:'Le tissu blanc que portent les hommes pour les fêtes et au temple.', alt:['veshti','veti','vaetti']},
     {fr:'jupe', ta:'pavadai', tm:'பாவாடை', alt:['paavaadai','pavadei']},
-    {fr:'chaussures', ta:'sappattou', tm:'சப்பாத்து', note:'Mot du Sri Lanka, du portugais « sapato ».', alt:['sappaaththu','sapattu','sappattu']},
+    {fr:'chaussures', ta:'sappattou', tm:'சப்பாத்து', note:'Mot du Sri Lanka, du portugais « sapato ».', alt:['sappaaththu','sapattu','sappattu']},
     {fr:'sandales, tongs', ta:'serouppou', tm:'செருப்பு', alt:['seruppu','serupu','cheruppu']},
     {fr:'chapeau, casquette', ta:'toppi', tm:'தொப்பி', alt:['thoppi','topi']},
-    {fr:'lunettes', ta:'kannadi', tm:'கண்ணாடி', note:'Veut aussi dire « miroir » et « verre ».', alt:['kannaadi','kanadi']},
-    {fr:'beau, joli', ta:'vadivou', tm:'வடிவு', note:'Mot de Jaffna, très utilisé. En Inde on dit « azhagou ».', alt:['vadivu','vadivo']},
+    {fr:'lunettes', ta:'kannadi', tm:'கண்ணாடி', note:'Veut aussi dire « miroir » et « verre ».', alt:['kannaadi','kanadi']},
+    {fr:'beau, joli', ta:'vadivou', tm:'வடிவு', note:'Mot de Jaffna, très utilisé. En Inde on dit « azhagou ».', alt:['vadivu','vadivo']},
     {fr:'c\'est beau', ta:'vadiva iroukkou', tm:'வடிவா இருக்கு', alt:['vadivaa irukku','vadiva irukku','vadiva iroukou']},
   ]},
   { id:'animaux', title:'Les animaux', sub:'Chien, chat, éléphant, et le tigre', c:'--u1', items:[
     {fr:'animal', ta:'mirougam', tm:'மிருகம்', alt:['mirugam','mrugam','mirukam']},
     {fr:'chien', ta:'nay', tm:'நாய்', alt:['naay','nai','naai']},
     {fr:'chat', ta:'pounai', tm:'பூனை', alt:['poonai','punai','pounei']},
-    {fr:'vache, bœuf', ta:'madou', tm:'மாடு', note:'Pour la vache qui donne du lait, on dit aussi « pasou ».', alt:['maadu','madu']},
+    {fr:'vache, bœuf', ta:'madou', tm:'மாடு', note:'Pour la vache qui donne du lait, on dit aussi « pasou ».', alt:['maadu','madu']},
     {fr:'coq', ta:'seval', tm:'சேவல்', alt:['seeval','cheval','sevval']},
-    {fr:'oiseau', ta:'kourouvi', tm:'குருவி', note:'Veut dire « petit oiseau ». Le mot général est « paravai ».', alt:['kuruvi','kourvi']},
+    {fr:'oiseau', ta:'kourouvi', tm:'குருவி', note:'Veut dire « petit oiseau ». Le mot général est « paravai ».', alt:['kuruvi','kourvi']},
     {fr:'corbeau', ta:'kagam', tm:'காகம்', note:'On en voit partout à Jaffna.', alt:['kaakam','kakam','kaagam']},
     {fr:'singe', ta:'kourangou', tm:'குரங்கு', alt:['kurangu','kourangu','kurangou']},
     {fr:'serpent', ta:'pambou', tm:'பாம்பு', alt:['paambu','pambu']},
     {fr:'éléphant', ta:'yanai', tm:'யானை', alt:['yaanai','yanei','aanai']},
     {fr:'tigre', ta:'pouli', tm:'புலி', note:'Comme Puli, la mascotte !', alt:['puli','pully']},
-    {fr:'moustique', ta:'noulambou', tm:'நுளம்பு', note:'Mot du Sri Lanka. En Inde on dit « kosou ».', alt:['nulambu','noulambu','nulampu']},
+    {fr:'moustique', ta:'noulambou', tm:'நுளம்பு', note:'Mot du Sri Lanka. En Inde on dit « kosou ».', alt:['nulambu','noulambu','nulampu']},
   ]},
   { id:'sports', title:'Sports et loisirs', sub:'Jouer, courir, nager, le cricket', c:'--u1', items:[
     {fr:'sport, jeu', ta:'vilaiyattou', tm:'விளையாட்டு', alt:['vilaiyaattu','vilayattu','vilaiyatou']},
     {fr:'jouer', ta:'vilaiyada', tm:'விளையாட', alt:['vilaiyaada','vilayada']},
     {fr:'on joue ?', ta:'vilaiyaduvoma ?', tm:'விளையாடுவோமா?', alt:['vilaiyaaduvoma','vilayaduvoma','vilaiyadouvoma']},
     {fr:'cricket', ta:'kirikket', tm:'கிரிக்கெட்', note:'Le sport numéro un au Sri Lanka.', alt:['cricket','kiriket','krikket']},
-    {fr:'football', ta:'outaipandou', tm:'உதைபந்து', note:'Mot à mot « balle qu\'on frappe du pied ». On dit aussi juste « football ».', alt:['uthaipanthu','udaipandu','football','outhaipandou']},
+    {fr:'football', ta:'outaipandou', tm:'உதைபந்து', note:'Mot à mot « balle qu\'on frappe du pied ». On dit aussi juste « football ».', alt:['uthaipanthu','udaipandu','football','outhaipandou']},
     {fr:'courir', ta:'oda', tm:'ஓட', alt:['ooda','odaa']},
     {fr:'nager', ta:'ninda', tm:'நீந்த', alt:['neentha','neenda','nintha']},
     {fr:'marcher', ta:'nadakka', tm:'நடக்க', alt:['nadaka','nadakkaa']},
@@ -641,7 +641,7 @@ const UNITS = [
     {fr:'chanter', ta:'pada', tm:'பாட', alt:['paada','paadaa']},
     {fr:'vélo', ta:'saikil', tm:'சைக்கிள்', note:'À Jaffna, tout le monde circule à vélo.', alt:['cycle','saikkil','saikel']},
     {fr:'la mer', ta:'kadal', tm:'கடல்', alt:['kadel','kadhal']},
-    {fr:'j\'aime le cricket', ta:'enakkou kirikket pidikkoum', tm:'எனக்கு கிரிக்கெட் பிடிக்கும்', note:'Mot à mot « à moi, le cricket plaît ». Changez « kirikket » par ce que vous aimez.', alt:['enakku cricket pidikkum','enakku kiriket pidikkum','enakkou kirikket pidikoum']},
+    {fr:'j\'aime le cricket', ta:'enakkou kirikket pidikkoum', tm:'எனக்கு கிரிக்கெட் பிடிக்கும்', note:'Mot à mot « à moi, le cricket plaît ». Changez « kirikket » par ce que vous aimez.', alt:['enakku cricket pidikkum','enakku kiriket pidikkum','enakkou kirikket pidikoum']},
   ]},
 ];
 
@@ -983,10 +983,10 @@ function renderSheet() {
       <div class="sheet-head"><h2>${esc(u.title)}</h2><button class="icon-btn" data-act="close-sheet" aria-label="Fermer">${ICON.close}</button></div>
       ${u.unitNote ? `<p class="unit-note">${esc(u.unitNote)}</p>` : ''}
       <div class="tips"><b>Lire la prononciation</b><ul>
-        <li><b>ou</b> comme dans « loup »</li>
-        <li><b>e</b> se dit « é », comme dans « été »</li>
+        <li><b>ou</b> comme dans « loup »</li>
+        <li><b>e</b> se dit « é », comme dans « été »</li>
         <li><b>r</b> léger et roulé, comme en espagnol</li>
-        <li><b>tch</b> comme dans « tchèque »</li>
+        <li><b>tch</b> comme dans « tchèque »</li>
       </ul></div>
       <ul class="vocab">${u.items.map(it => `<li>
         <div><span class="ta">${esc(it.ta)}</span><span class="phon">${esc(ipa(it.tm))}</span>${P.tamil ? `<br><span class="tm">${it.tm}</span>` : ''}</div>
@@ -1041,10 +1041,10 @@ function heroHTML() {
   let b, sub, tm = '';
   if (user && freshSignup) { b = `Bienvenue${name} !`; sub = `Vanakam${name} ! Varoungo.`; tm = 'வணக்கம்! வாருங்கோ.'; }
   else if (user) { b = `Bonjour${name}, content de te revoir !`; sub = `Vanakam${name} ! Oungalai tiroumba kandatou santosam.`; tm = 'வணக்கம்! உங்களைத் திரும்பக் கண்டது சந்தோசம்.'; }
-  else { b = 'Vanakam ! Moi, c\'est Puli.'; sub = '« Puli » veut dire tigre. On apprend le tamoul ensemble ?'; }
+  else { b = 'Vanakam ! Moi, c\'est Puli.'; sub = '« Puli » veut dire tigre. On apprend le tamoul ensemble ?'; }
   return `<section class="hero">${SCENE}
     <div class="speech"><b>${b}</b><span>${sub}</span>${P.tamil && tm ? `<span class="tm">${tm}</span>` : ''}</div>
-    <p class="intro"><b>Kathaippam</b> veut dire « parlons » à Jaffna. Apprends le tamoul familier, écrit en lettres latines, comme ça se prononce.</p>
+    <p class="intro"><b>Kathaippam</b> veut dire « parlons » à Jaffna. Apprends le tamoul familier, écrit en lettres latines, comme ça se prononce.</p>
     ${sb && !user ? '<div class="hero-cta"><span>Garde ta progression sur tous tes appareils.</span><button class="btn" data-act="account">Se connecter</button></div>' : ''}
   </section>`;
 }
@@ -1211,8 +1211,8 @@ function exerciseHTML() {
   return '';
 }
 
-const MISS = [['Ayyo !', '« Oh non, dommage » en tamoul', 'ஐயோ'], ['Paravayillai !', '« Pas grave » en tamoul', 'பரவாயில்லை'], ['Kitta vandittingal !', '« Vous y étiez presque » en tamoul', 'கிட்ட வந்திட்டீங்கள்']];
-const PRAISE = [['Sabash !', '« Bravo » en tamoul', 'சபாஷ்'], ['Nalladhu !', '« C\'est bien » en tamoul', 'நல்லது'], ['Super !', '']];
+const MISS = [['Ayyo !', '« Oh non, dommage » en tamoul', 'ஐயோ'], ['Paravayillai !', '« Pas grave » en tamoul', 'பரவாயில்லை'], ['Kitta vandittingal !', '« Vous y étiez presque » en tamoul', 'கிட்ட வந்திட்டீங்கள்']];
+const PRAISE = [['Sabash !', '« Bravo » en tamoul', 'சபாஷ்'], ['Nalladhu !', '« C\'est bien » en tamoul', 'நல்லது'], ['Super !', '']];
 
 function footHTML() {
   const e = ex();
@@ -1440,7 +1440,7 @@ app.addEventListener('submit', async ev => {
 async function forgotPassword(f) {
   const email = f.querySelector('#auth-email').value.trim(), err = f.querySelector('.err'), info = f.querySelector('.info');
   err.textContent = ''; info.textContent = '';
-  if (!email) { err.textContent = 'Écris d\'abord ton e-mail, puis touche « Mot de passe oublié ? ».'; return; }
+  if (!email) { err.textContent = 'Écris d\'abord ton e-mail, puis touche « Mot de passe oublié ? ».'; return; }
   const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
   if (error) { err.textContent = authMessage(error); return; }
   info.textContent = 'Si un compte existe avec cet e-mail, tu vas recevoir un lien pour choisir un nouveau mot de passe.';
