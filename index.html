@@ -34,7 +34,7 @@ img{max-width:100%}
   --sel:#0E6E9A; --sel-bg:#E1F0F7;
   --good:#1F7A4D; --good-bg:#DFF2E5; --bad:#B42318; --bad-bg:#FCE4DF;
   --u1:#C8102E; --u2:#0E6E9A; --u3:#B5451B; --u4:#1F7A4D; --u5:#7B2D8E; --u6:#A3195B;
-  --u7:#0B7470; --u8:#8F5A00; --u9:#B42318; --u10:#2E4FA3; --u11:#55701C; --u12:#8E1B4F; --u13:#7A4A1E; --u14:#0F5F7A; --u15:#C2410C;
+  --u7:#0B7470; --u8:#8F5A00; --u9:#B42318; --u10:#2E4FA3; --u11:#55701C; --u12:#8E1B4F; --u13:#7A4A1E; --u14:#0F5F7A; --u15:#C2410C; --u16:#6D28D9;
   --on-unit:#FFFFFF; --heart:#E0244F; --flame:#F26B1D;
   --sky1:#FFC94A; --sky2:#FFF1D2; --sun:#FF7A1A; --land:#E9B866; --sea:#1C8DB8; --palm:#1D5731; --trunk:#6B4426;
   --display:"Baloo Thambi 2","Trebuchet MS",system-ui,sans-serif;
@@ -51,7 +51,7 @@ img{max-width:100%}
     --sel:#5EC4F0; --sel-bg:#10283A;
     --good:#5FD08F; --good-bg:#12301F; --bad:#FF8A73; --bad-bg:#3E1A14;
     --u1:#FF6B6B; --u2:#5EC4F0; --u3:#FF9A5C; --u4:#5FD08F; --u5:#C99BE6; --u6:#FF7FB5;
-    --u7:#4FD1C5; --u8:#FFC94D; --u9:#FF8A73; --u10:#8FA8FF; --u11:#B8D86B; --u12:#F08BB8; --u13:#E0A86B; --u14:#6EC1DE; --u15:#FFA45C;
+    --u7:#4FD1C5; --u8:#FFC94D; --u9:#FF8A73; --u10:#8FA8FF; --u11:#B8D86B; --u12:#F08BB8; --u13:#E0A86B; --u14:#6EC1DE; --u15:#FFA45C; --u16:#C4A5FF;
     --on-unit:#1A0A08; --heart:#FF6B81; --flame:#FF9B4D;
     --sky1:#3B1430; --sky2:#9A3F2C; --sun:#FFB347; --land:#6E4A2A; --sea:#0F4C66; --palm:#0E2A1A; --trunk:#3A2416;
     color-scheme:dark;
@@ -65,7 +65,7 @@ img{max-width:100%}
     --sel:#5EC4F0; --sel-bg:#10283A;
     --good:#5FD08F; --good-bg:#12301F; --bad:#FF8A73; --bad-bg:#3E1A14;
     --u1:#FF6B6B; --u2:#5EC4F0; --u3:#FF9A5C; --u4:#5FD08F; --u5:#C99BE6; --u6:#FF7FB5;
-    --u7:#4FD1C5; --u8:#FFC94D; --u9:#FF8A73; --u10:#8FA8FF; --u11:#B8D86B; --u12:#F08BB8; --u13:#E0A86B; --u14:#6EC1DE; --u15:#FFA45C;
+    --u7:#4FD1C5; --u8:#FFC94D; --u9:#FF8A73; --u10:#8FA8FF; --u11:#B8D86B; --u12:#F08BB8; --u13:#E0A86B; --u14:#6EC1DE; --u15:#FFA45C; --u16:#C4A5FF;
     --on-unit:#1A0A08; --heart:#FF6B81; --flame:#FF9B4D;
     --sky1:#3B1430; --sky2:#9A3F2C; --sun:#FFB347; --land:#6E4A2A; --sea:#0F4C66; --palm:#0E2A1A; --trunk:#3A2416;
     color-scheme:dark;
@@ -515,11 +515,40 @@ const UNITS = [
     {fr:'tous les jours', ta:'ovvorou naloum', tm:'ஒவ்வொரு நாளும்', alt:['ovvoru naalum','ovoru nalum']},
     {fr:'à demain', ta:'nalaikkou santippam', tm:'நாளைக்கு சந்திப்பம்', note:'Mot à mot « demain, on se voit ».', alt:['naalaikku santhippam','nalaiku santipam']},
   ]},
+  { id:'calendrier', title:'Jours, mois et saisons', sub:'Lundi, dimanche, les mois tamouls, la saison des pluies', c:'--u16',
+    unitNote:'Pour les dates, on utilise souvent les mois anglais (janavari, pebravari…). Les mois tamouls servent pour les fêtes : Thai Pongal en « tai », le nouvel an tamoul en « sittirai ». Chaque mois tamoul va du milieu d\'un mois français au milieu du suivant.', items:[
+    {fr:'lundi', ta:'tingal', tm:'திங்கள்', note:'On ajoute souvent « kizhamai » (jour) : « tingal kizhamai ». Pareil pour tous les jours.', alt:['thingal','tingal kizhamai','thingal kizhamai','tingal kilamai']},
+    {fr:'mardi', ta:'sevvay', tm:'செவ்வாய்', alt:['sevvai','chevvai','sevai','sevvay kizhamai']},
+    {fr:'mercredi', ta:'poudan', tm:'புதன்', alt:['puthan','pudhan','pudan','poudhan']},
+    {fr:'jeudi', ta:'viyalan', tm:'வியாழன்', note:'Écrit avec le son « zh », mais à Jaffna on dit presque « viyalan ».', alt:['viyazhan','viyaalan','vialan','viyazan']},
+    {fr:'vendredi', ta:'velli', tm:'வெள்ளி', note:'Veut aussi dire « argent » (le métal) et « étoile ».', alt:['veli','vellie']},
+    {fr:'samedi', ta:'sani', tm:'சனி', alt:['chani','sanni']},
+    {fr:'dimanche', ta:'gnayirou', tm:'ஞாயிறு', alt:['gnayiru','nyayiru','nayiru','gnairu','nayirou']},
+    {fr:'on est quel jour aujourd\'hui ?', ta:'indaikkou enna kizhamai ?', tm:'இண்டைக்கு என்ன கிழமை?', note:'Mot à mot « aujourd\'hui, quel jour ? ».', alt:['indaikku enna kilamai','indaiku enna kizhamai','indaikkou enna kilamai']},
+    {fr:'janvier-février (mois tamoul)', ta:'tai', tm:'தை', note:'Le mois de Thai Pongal, la fête des récoltes, vers le 14 janvier.', alt:['thai','thaai']},
+    {fr:'février-mars (mois tamoul)', ta:'masi', tm:'மாசி', alt:['maasi','massi']},
+    {fr:'mars-avril (mois tamoul)', ta:'panguni', tm:'பங்குனி', alt:['pangouni','panguny']},
+    {fr:'avril-mai (mois tamoul)', ta:'sittirai', tm:'சித்திரை', note:'Le nouvel an tamoul tombe le 14 avril, au début de « sittirai ».', alt:['chithirai','sithirai','chittirai','sitirai']},
+    {fr:'mai-juin (mois tamoul)', ta:'vaigasi', tm:'வைகாசி', alt:['vaikasi','vaigaasi']},
+    {fr:'juin-juillet (mois tamoul)', ta:'ani', tm:'ஆனி', alt:['aani','anni']},
+    {fr:'juillet-août (mois tamoul)', ta:'adi', tm:'ஆடி', alt:['aadi','aadhi']},
+    {fr:'août-septembre (mois tamoul)', ta:'avani', tm:'ஆவணி', alt:['aavani','avanni']},
+    {fr:'septembre-octobre (mois tamoul)', ta:'pourattasi', tm:'புரட்டாசி', alt:['purattasi','purattaasi','puratasi']},
+    {fr:'octobre-novembre (mois tamoul)', ta:'aippasi', tm:'ஐப்பசி', alt:['ayppasi','aipasi','ippasi']},
+    {fr:'novembre-décembre (mois tamoul)', ta:'karttigai', tm:'கார்த்திகை', note:'Le mois de la fête des lampes, « karttigai vilakkidou ».', alt:['karthigai','kaarthigai','kartigai']},
+    {fr:'décembre-janvier (mois tamoul)', ta:'margazhi', tm:'மார்கழி', alt:['margali','maargazhi','markazhi','margazi']},
+    {fr:'saison', ta:'kalam', tm:'காலம்', note:'Veut aussi dire « époque, temps ».', alt:['kaalam','kalem']},
+    {fr:'saison des pluies', ta:'mazhai kalam', tm:'மழைக்காலம்', note:'« Mazhai » veut dire « pluie ». À Jaffna, la mousson tombe surtout d\'octobre à décembre.', alt:['malai kalam','mazhaikalam','mazhaikkalam','mazhai kaalam']},
+    {fr:'été, saison chaude', ta:'kodai kalam', tm:'கோடைகாலம்', note:'On dit aussi « veyil kalam », la saison du soleil.', alt:['kodai kaalam','kodaikalam','kodai','veyil kalam']},
+    {fr:'hiver, saison froide', ta:'koulir kalam', tm:'குளிர்காலம்', note:'« Koulir » veut dire « froid ». Au Sri Lanka, c\'est surtout les nuits plus fraîches de décembre-janvier.', alt:['kulir kalam','kulir kaalam','koulirkalam','kulirkalam']},
+    {fr:'printemps', ta:'vasanta kalam', tm:'வசந்தகாலம்', note:'Mot plutôt écrit : au Sri Lanka, il n\'y a pas vraiment de printemps.', alt:['vasantha kalam','vasantham','vasanda kalam','vasantakalam']},
+    {fr:'automne', ta:'ilaiyoudir kalam', tm:'இலையுதிர்காலம்', note:'Mot à mot « la saison où les feuilles tombent ». Mot plutôt écrit.', alt:['ilaiyuthir kalam','ilaiyudhir kalam','ilaiyudir kalam']},
+  ]},
 ];
 
 // Learning order: greet, then the building blocks (pronouns, question words), the people around you,
 // concrete nouns, verbs, and finally the sentences that combine them.
-const ORDER = ['salut', 'pronoms', 'utiles', 'verbes', 'chiffres', 'famille', 'oncles', 'couple', 'aliments', 'maison', 'temps', 'phrases', 'actions', 'directions'];
+const ORDER = ['salut', 'pronoms', 'utiles', 'verbes', 'chiffres', 'famille', 'oncles', 'couple', 'aliments', 'maison', 'temps', 'calendrier', 'phrases', 'actions', 'directions'];
 UNITS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 UNITS.forEach((u, i) => { u.c = `--u${i + 1}`; });
 
@@ -1049,6 +1078,7 @@ function exerciseHTML() {
   return '';
 }
 
+const MISS = [['Ayyo !', '« Oh non, dommage » en tamoul', 'ஐயோ'], ['Paravayillai !', '« Pas grave » en tamoul', 'பரவாயில்லை'], ['Kitta vandittingal !', '« Vous y étiez presque » en tamoul', 'கிட்ட வந்திட்டீங்கள்']];
 const PRAISE = [['Sabash !', '« Bravo » en tamoul', 'சபாஷ்'], ['Nalladhu !', '« C\'est bien » en tamoul', 'நல்லது'], ['Super !', '']];
 
 function footHTML() {
@@ -1066,7 +1096,7 @@ function footHTML() {
     return `<div class="foot-in"><div class="fb"><span class="fb-ico">${ICON.check}</span><div class="fb-txt"><strong>${t}</strong>${tm ? `<span class="fb-phon">${esc(ipa(tm))}</span>` : ''}${body}${it.note && e.type !== 'pick' ? `<span class="fb-sub">${esc(it.note)}</span>` : ''}</div></div>
       <button class="btn good block" id="primary" data-act="primary">Continuer</button></div>`;
   }
-  return `<div class="foot-in"><div class="fb"><span class="fb-ico">${ICON.x}</span><div class="fb-txt"><strong>Pas tout à fait</strong>
+  return `<div class="foot-in"><div class="fb"><span class="fb-ico">${ICON.x}</span><div class="fb-txt"><strong>${S.miss[0]}</strong><span class="fb-phon">${esc(ipa(S.miss[2]))}</span><span class="fb-sub">${S.miss[1]}</span>
       <span class="ans">Bonne réponse : ${esc(ans)}</span>${!showFr && P.tamil ? `<span class="tm">${it.tm}</span>` : ''}
       ${showFr ? '' : `<span class="fb-sub">${esc(it.fr)}</span>`}</div></div>
     <button class="btn bad block" id="primary" data-act="primary">Continuer</button></div>`;
@@ -1105,7 +1135,7 @@ function check() {
   S.answered = true; S.result = { ok, near }; S.checks++;
   P.seen[e.item.key] = 1;
   if (ok) { S.praise = pickOne(PRAISE); tone(true); }
-  else { S.mistakes++; S.hearts--; tone(false); if (S.hearts > 0) S.q.push(cloneEx(e)); }
+  else { S.miss = pickOne(MISS); S.mistakes++; S.hearts--; tone(false); if (S.hearts > 0) S.q.push(cloneEx(e)); }
   renderLesson();
 }
 function next() {
