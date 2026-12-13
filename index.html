@@ -33,9 +33,9 @@ img{max-width:100%}
   --head:#C8102E; --head-ink:#FFFFFF;
   --sel:#0E6E9A; --sel-bg:#E1F0F7;
   --good:#1F7A4D; --good-bg:#DFF2E5; --bad:#B42318; --bad-bg:#FCE4DF;
-  --u1:#C8102E; --u2:#0E6E9A; --u3:#B5451B; --u4:#1F7A4D; --u5:#7B2D8E; --u6:#A3195B;
-  --u7:#0B7470; --u8:#8F5A00; --u9:#B42318; --u10:#2E4FA3; --u11:#55701C; --u12:#8E1B4F; --u13:#7A4A1E; --u14:#0F5F7A; --u15:#C2410C; --u16:#6D28D9;
-  --on-unit:#FFFFFF; --heart:#E0244F; --flame:#F26B1D;
+  --u1:#4338CA; --u2:#0E6E9A; --u3:#0E7C9B; --u4:#1F7A4D; --u5:#7B2D8E; --u6:#A3195B;
+  --u7:#0B7470; --u8:#475569; --u9:#A21CAF; --u10:#2E4FA3; --u11:#55701C; --u12:#8E1B4F; --u13:#1E3A8A; --u14:#0F5F7A; --u15:#166534; --u16:#6D28D9;
+  --on-unit:#FFFFFF; --score-mid:#F57C00; --score-mid-sh:#A85400; --score-lo:#D62839; --score-lo-sh:#8F1A26; --on-score-lo:#FFFFFF; --heart:#E0244F; --flame:#F26B1D;
   --sky1:#FFC94A; --sky2:#FFF1D2; --sun:#FF7A1A; --land:#E9B866; --sea:#1C8DB8; --palm:#1D5731; --trunk:#6B4426;
   --display:"Baloo Thambi 2","Trebuchet MS",system-ui,sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -50,9 +50,9 @@ img{max-width:100%}
     --head:#6E0D1C; --head-ink:#FFF3E6;
     --sel:#5EC4F0; --sel-bg:#10283A;
     --good:#5FD08F; --good-bg:#12301F; --bad:#FF8A73; --bad-bg:#3E1A14;
-    --u1:#FF6B6B; --u2:#5EC4F0; --u3:#FF9A5C; --u4:#5FD08F; --u5:#C99BE6; --u6:#FF7FB5;
-    --u7:#4FD1C5; --u8:#FFC94D; --u9:#FF8A73; --u10:#8FA8FF; --u11:#B8D86B; --u12:#F08BB8; --u13:#E0A86B; --u14:#6EC1DE; --u15:#FFA45C; --u16:#C4A5FF;
-    --on-unit:#1A0A08; --heart:#FF6B81; --flame:#FF9B4D;
+    --u1:#A5A1FF; --u2:#5EC4F0; --u3:#5FD4EE; --u4:#5FD08F; --u5:#C99BE6; --u6:#FF7FB5;
+    --u7:#4FD1C5; --u8:#A9B8CC; --u9:#EE9BF7; --u10:#8FA8FF; --u11:#B8D86B; --u12:#F08BB8; --u13:#93B4FF; --u14:#6EC1DE; --u15:#6FD69A; --u16:#C4A5FF;
+    --on-unit:#1A0A08; --score-mid:#FF9A3D; --score-mid-sh:#A85A12; --score-lo:#FF6B6B; --score-lo-sh:#A8323A; --on-score-lo:#1A0A08; --heart:#FF6B81; --flame:#FF9B4D;
     --sky1:#3B1430; --sky2:#9A3F2C; --sun:#FFB347; --land:#6E4A2A; --sea:#0F4C66; --palm:#0E2A1A; --trunk:#3A2416;
     color-scheme:dark;
   }
@@ -64,9 +64,9 @@ img{max-width:100%}
     --head:#6E0D1C; --head-ink:#FFF3E6;
     --sel:#5EC4F0; --sel-bg:#10283A;
     --good:#5FD08F; --good-bg:#12301F; --bad:#FF8A73; --bad-bg:#3E1A14;
-    --u1:#FF6B6B; --u2:#5EC4F0; --u3:#FF9A5C; --u4:#5FD08F; --u5:#C99BE6; --u6:#FF7FB5;
-    --u7:#4FD1C5; --u8:#FFC94D; --u9:#FF8A73; --u10:#8FA8FF; --u11:#B8D86B; --u12:#F08BB8; --u13:#E0A86B; --u14:#6EC1DE; --u15:#FFA45C; --u16:#C4A5FF;
-    --on-unit:#1A0A08; --heart:#FF6B81; --flame:#FF9B4D;
+    --u1:#A5A1FF; --u2:#5EC4F0; --u3:#5FD4EE; --u4:#5FD08F; --u5:#C99BE6; --u6:#FF7FB5;
+    --u7:#4FD1C5; --u8:#A9B8CC; --u9:#EE9BF7; --u10:#8FA8FF; --u11:#B8D86B; --u12:#F08BB8; --u13:#93B4FF; --u14:#6EC1DE; --u15:#6FD69A; --u16:#C4A5FF;
+    --on-unit:#1A0A08; --score-mid:#FF9A3D; --score-mid-sh:#A85A12; --score-lo:#FF6B6B; --score-lo-sh:#A8323A; --on-score-lo:#1A0A08; --heart:#FF6B81; --flame:#FF9B4D;
     --sky1:#3B1430; --sky2:#9A3F2C; --sun:#FFB347; --land:#6E4A2A; --sea:#0F4C66; --palm:#0E2A1A; --trunk:#3A2416;
     color-scheme:dark;
 }
@@ -138,6 +138,9 @@ p{margin:0}
 .node svg{width:32px;height:32px}
 .node.locked{background:var(--sunk);color:var(--muted);box-shadow:0 6px 0 var(--line)}
 .node.done{background:var(--accent);color:var(--on-accent);box-shadow:0 6px 0 var(--accent-shadow)}
+.node .pct{font:800 1.05rem/1 var(--display);letter-spacing:-.01em}
+.node.done.mid{background:var(--score-mid);color:var(--on-accent);box-shadow:0 6px 0 var(--score-mid-sh)}
+.node.done.lo{background:var(--score-lo);color:var(--on-score-lo);box-shadow:0 6px 0 var(--score-lo-sh)}
 .node.current{outline:4px solid color-mix(in srgb,var(--uc) 30%,transparent);outline-offset:5px}
 .node-label{font:600 .8rem/1 var(--body);color:var(--muted)}
 .bubble{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--surface);color:var(--uc);border:2px solid var(--line);border-radius:12px;padding:6px 12px;font:800 .9rem/1 var(--display);white-space:nowrap;letter-spacing:.02em;animation:bob 1.6s ease-in-out infinite}
@@ -614,7 +617,7 @@ const KEY = 'kathaippam-v1';
 let FOLDED = new Set();
 function currentUnitId() { const i = currentIndex(); return (LESSONS[i] || LESSONS[LESSONS.length - 1]).unit.id; }
 function foldToCurrent() { const cur = currentUnitId(); FOLDED = new Set(UNITS.filter(u => u.id !== cur).map(u => u.id)); }
-const DEFAULTS = { done:{}, xp:0, streak:0, last:null, seen:{}, tamil:false, sound:true };
+const DEFAULTS = { done:{}, best:{}, xp:0, streak:0, last:null, seen:{}, tamil:false, sound:true };
 function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') return Object.assign({}, DEFAULTS, s); } catch (e) {}
   return JSON.parse(JSON.stringify(DEFAULTS));
@@ -632,12 +635,14 @@ const SB_KEY = 'sb_publishable_CqdwP8qOGn5NbqSKXwMKkg_HB6uoN_g';
 const sb = (window.supabase && !/claude|anthropic/.test(location.hostname)) ? window.supabase.createClient(SB_URL, SB_KEY) : null;
 let user = null, freshSignup = false, pushTimer = null, syncOk = true, authMode = 'login';
 
+function maxEach(a = {}, b = {}) { const r = Object.assign({}, a); for (const k in b) r[k] = Math.max(r[k] || 0, b[k]); return r; }
 // Keeps the furthest progress from both sides; display settings stay per device.
 function merge(local, remote) {
   const newer = !remote.last ? local : !local.last ? remote : (dayNum(remote.last) > dayNum(local.last) ? remote : local);
   return Object.assign({}, DEFAULTS, local, {
     done: Object.assign({}, remote.done, local.done),
     seen: Object.assign({}, remote.seen, local.seen),
+    best: maxEach(remote.best, local.best),
     xp: Math.max(local.xp || 0, remote.xp || 0),
     streak: newer.streak || 0, last: newer.last || null,
   });
@@ -789,11 +794,13 @@ function renderHome(scrollToCurrent) {
     const nodes = u.lessons.map((L, li) => {
       const idx = gi++;
       const state = P.done[L.id] ? 'done' : idx === cur ? 'current' : 'locked';
-      const icon = state === 'done' ? ICON.check : state === 'locked' ? ICON.lock : (L.kind === 'review' ? ICON.repeat : ICON.star);
+      const best = state === 'done' && P.best ? P.best[L.id] : undefined;
+      const tier = best === undefined || best >= 100 ? '' : best >= 80 ? 'mid' : 'lo';
+      const icon = best !== undefined ? `<span class="pct">${best}%</span>` : state === 'done' ? ICON.check : state === 'locked' ? ICON.lock : (L.kind === 'review' ? ICON.repeat : ICON.star);
       return `<div class="node-row" style="--x:${OFFSETS[li % OFFSETS.length]}px">
         ${state === 'current' ? `<span class="bubble">${P.done[LESSONS[0].id] ? 'Continuer' : 'Commencer'}</span>` : ''}
-        <button class="node ${state}" data-act="start" data-id="${L.id}" ${state === 'current' ? 'id="current-node"' : ''}
-          aria-label="${esc(u.title)}, ${esc(L.label)}${state === 'locked' ? ' (verrouillée)' : state === 'done' ? ' (terminée)' : ''}">${icon}</button>
+        <button class="node ${state} ${tier}" data-act="start" data-id="${L.id}" ${state === 'current' ? 'id="current-node"' : ''}
+          aria-label="${esc(u.title)}, ${esc(L.label)}${state === 'locked' ? ' (verrouillée)' : state === 'done' ? ` (terminée${best !== undefined ? `, meilleur score ${best} %` : ''})` : ''}">${icon}</button>
         <span class="node-label">${esc(L.label)}</span>
       </div>`;
     }).join('');
@@ -1153,6 +1160,8 @@ function primary() {
 }
 function finish() {
   const gained = 10 + (S.mistakes === 0 ? 5 : 0);
+  const acc = S.checks ? Math.round((S.checks - S.mistakes) / S.checks * 100) : 100;
+  P.best = P.best || {}; P.best[S.L.id] = Math.max(P.best[S.L.id] || 0, acc);
   P.done[S.L.id] = true; P.xp += gained; bumpStreak(); save();
   renderEnd(true, gained);
 }
