@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#C8102E" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#6E0D1C" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Apprendre le tamoul familier d'Eelam en lettres latines, leçon par leçon.">
+<meta name="description" content="Apprendre le tamoul familier en lettres latines, leçon par leçon.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kathaippam">
@@ -186,6 +186,7 @@ p{margin:0}
 .card-new{background:var(--surface);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .card-new .big{font:800 2.4rem/1.1 var(--display);color:var(--primary);word-break:break-word}
 .card-new .fr{font-size:1.2rem;font-weight:600}
+.card-new .phon{margin-top:-2px;font-size:.98rem;color:var(--muted);font-style:italic}
 .card-new .tm{font-size:1rem}
 .note{font-size:.95rem;color:var(--muted);max-width:52ch}
 .card-new .note{margin-top:10px;padding-top:14px;border-top:2px dashed var(--line)}
@@ -330,7 +331,7 @@ const UNITS = [
     unitNote:'Ici, on vouvoie toujours avec « ningal ». C\'est la forme respectueuse, et elle marche avec tout le monde.', items:[
     {fr:'bonjour', ta:'vanakam', tm:'வணக்கம்', note:'Se dit à toute heure de la journée.', alt:['vanakkam']},
     {fr:'ça va ?', ta:'eppidi, sougama ?', tm:'எப்பிடி, சுகமா?', note:'Mot à mot « alors, ça va ? ». « Eppidi » est la prononciation de Jaffna, en Inde on dit « eppadi ». On peut aussi dire juste « sougama ? ». La voix monte sur « ma ».', alt:['eppidi sugamaa','eppadi sugama','eppadi sougama','sougama','sugamaa']},
-    {fr:'oui', ta:'om', tm:'ஓம்', note:'Le « oui » typique d\'Eelam. En Inde on dit « aama ».', alt:['om','oam']},
+    {fr:'oui', ta:'om', tm:'ஓம்', note:'Le « oui » typique du Sri Lanka. En Inde on dit « aama ».', alt:['om','oam']},
     {fr:'merci', ta:'nandri', tm:'நன்றி', note:'Entre proches, on remercie peu : ça peut sembler trop formel.'},
     {fr:'oui, ça va', ta:'om, sougam', tm:'ஓம், சுகம்', alt:['om sugam','oam sugam']},
     {fr:'et vous ?', ta:'ningal eppidi ?', tm:'நீங்கள் எப்பிடி?', note:'« Ningal » est le « vous » de politesse. À utiliser avec les aînés et les gens qu\'on ne connaît pas.', alt:['neengal eppidi','ningal eppadi','neenga eppadi']},
@@ -366,7 +367,7 @@ const UNITS = [
   ]},
   { id:'couple', title:'Couple et enfants', sub:'Mari, femme, fils, fille', c:'--u5', items:[
     {fr:'mari', ta:'pourouchan', tm:'புருஷன்', alt:['purushan','puruchan']},
-    {fr:'femme (épouse)', ta:'pendil', tm:'பெண்டில்', note:'Mot typique d\'Eelam.', alt:['pendil']},
+    {fr:'femme (épouse)', ta:'pendil', tm:'பெண்டில்', note:'Mot typique du Sri Lanka.', alt:['pendil']},
     {fr:'fils', ta:'magan', tm:'மகன்', alt:['mahan']},
     {fr:'fille (enfant)', ta:'magal', tm:'மகள்', alt:['mahal']},
     {fr:'bébé, petit', ta:'kounjou', tm:'குஞ்சு', note:'Mot affectueux pour un bébé ou un petit enfant.', alt:['kunju']},
@@ -388,7 +389,7 @@ const UNITS = [
     {fr:'boire', ta:'koudikka', tm:'குடிக்க', alt:['kudikka','koudika']},
     {fr:'aller', ta:'poga', tm:'போக', alt:['pooga','poha']},
     {fr:'venir', ta:'vara', tm:'வர', alt:['vaara']},
-    {fr:'parler', ta:'kathaikka', tm:'கதைக்க', note:'Mot typique d\'Eelam. En Inde on dit « pesa ».', alt:['kadaikka','kathaika']},
+    {fr:'parler', ta:'kathaikka', tm:'கதைக்க', note:'Mot typique du Sri Lanka. En Inde on dit « pesa ».', alt:['kadaikka','kathaika']},
     {fr:'regarder, voir', ta:'parkka', tm:'பார்க்க', alt:['paarkka','parka']},
     {fr:'donner', ta:'koudoukka', tm:'குடுக்க', alt:['kudukka','koudouka']},
     {fr:'faire', ta:'seyya', tm:'செய்ய', alt:['seya','cheyya']},
@@ -406,7 +407,7 @@ const UNITS = [
     {fr:'attendez un peu', ta:'kontcham poroungo', tm:'கொஞ்சம் பொறுங்கோ', note:'Très Jaffna. On entend aussi « kontcham iroungo ».', alt:['konjam porungo','konjam irungo','kontcham iroungo']},
     {fr:'parlez doucement', ta:'mella kathaiyoungo', tm:'மெல்லக் கதையுங்கோ', note:'Mella veut dire « doucement » ou « lentement ».', alt:['mella kathaiyungo','mella kadaiungo']},
     {fr:'répétez, s\'il vous plaît', ta:'tiroumba solloungo', tm:'திரும்பச் சொல்லுங்கோ', note:'Mot à mot « redites ». La forme en « -go » suffit pour être poli.', alt:['thirumba sollungo','tirumba solungo']},
-    {fr:'je ne comprends pas', ta:'enakkou vilangellai', tm:'எனக்கு விளங்கேல்லை', note:'Très typique d\'Eelam. En Inde on dirait « puriyala ».', alt:['enakku vilangelle','enaku vilangelai']},
+    {fr:'je ne comprends pas', ta:'enakkou vilangellai', tm:'எனக்கு விளங்கேல்லை', note:'Très typique du Sri Lanka. En Inde on dirait « puriyala ».', alt:['enakku vilangelle','enaku vilangelai']},
     {fr:'je vais dormir', ta:'nan padoukka poren', tm:'நான் படுக்கப் போறன்', note:'À Jaffna on entend aussi « poran ».', alt:['naan padukka poren','nan padukka poran']},
     {fr:'je vais au travail', ta:'nan velaikkou poren', tm:'நான் வேலைக்குப் போறன்', note:'Vélaikkou = « au travail ».', alt:['naan velaikku poren','nan velaikku poran']},
   ]},
@@ -489,11 +490,11 @@ const UNITS = [
     {fr:'chambre, pièce', ta:'arai', tm:'அறை', alt:['arey']},
     {fr:'cuisine', ta:'koussini', tm:'குசினி', note:'Mot du Sri Lanka, du portugais « cozinha ».', alt:['kusini','kousini']},
     {fr:'lit', ta:'kattil', tm:'கட்டில்', alt:['katil']},
-    {fr:'chaise', ta:'kadirai', tm:'கதிரை', note:'Mot d\'Eelam. En Inde on dit « narkali ».', alt:['kathirai','kadirey']},
+    {fr:'chaise', ta:'kadirai', tm:'கதிரை', note:'Mot du Sri Lanka. En Inde on dit « narkali ».', alt:['kathirai','kadirey']},
     {fr:'table', ta:'messai', tm:'மேசை', note:'Du portugais « mesa ».', alt:['mesai','mesei']},
     {fr:'fenêtre', ta:'yannal', tm:'யன்னல்', note:'Mot de Jaffna. En Inde on dit « djannal ».', alt:['yanal','jannal']},
     {fr:'jardin, cour', ta:'valavou', tm:'வளவு', note:'Mot de Jaffna pour le terrain autour de la maison.', alt:['valavu','valau']},
-    {fr:'clé', ta:'tirappou', tm:'திறப்பு', note:'Mot d\'Eelam. En Inde on dit « savi ».', alt:['thirappu','tirapu']},
+    {fr:'clé', ta:'tirappou', tm:'திறப்பு', note:'Mot du Sri Lanka. En Inde on dit « savi ».', alt:['thirappu','tirapu']},
     {fr:'entrez', ta:'oulla vango', tm:'உள்ள வாங்கோ', note:'Mot à mot « venez à l\'intérieur ». À dire en accueillant quelqu\'un.', alt:['ulla vaango','oula vango']},
     {fr:'fermez la porte', ta:'kadavai sattoungo', tm:'கதவைச் சாத்துங்கோ', alt:['kadavai saaththungo','kathavai sathungo']},
   ]},
@@ -501,7 +502,7 @@ const UNITS = [
     {fr:'jour', ta:'nal', tm:'நாள்', alt:['naal']},
     {fr:'matin', ta:'kalamai', tm:'காலமை', note:'Façon de Jaffna. En Inde on dit « kalaila ».', alt:['kaalamai','kalamei']},
     {fr:'midi, après-midi', ta:'mattiyanam', tm:'மத்தியானம்', alt:['maththiyaanam','matiyanam']},
-    {fr:'soir', ta:'pinneram', tm:'பின்னேரம்', note:'Mot typique d\'Eelam. En Inde on dit « sayangalam ».', alt:['pinneram','pineram']},
+    {fr:'soir', ta:'pinneram', tm:'பின்னேரம்', note:'Mot typique du Sri Lanka. En Inde on dit « sayangalam ».', alt:['pinneram','pineram']},
     {fr:'nuit', ta:'iravou', tm:'இரவு', note:'À Jaffna on dit aussi « ra ».', alt:['iravu','irau']},
     {fr:'semaine', ta:'kizhamai', tm:'கிழமை', note:'Veut aussi dire « jour de la semaine ».', alt:['kilamai','kizamai']},
     {fr:'mois', ta:'masam', tm:'மாசம்', alt:['maasam','masem']},
@@ -780,7 +781,7 @@ function renderHome(scrollToCurrent) {
   }).join('');
   app.innerHTML = `
     <header class="top"><div class="top-in">
-      <button class="brand" data-act="to-top" aria-label="Kathaippam, remonter en haut"><span class="brand-mark" aria-hidden="true">${tigerSVG()}</span><div><h1>Kathaippam</h1><p>Le tamoul d'Eelam, en français</p></div></button>
+      <button class="brand" data-act="to-top" aria-label="Kathaippam, remonter en haut"><span class="brand-mark" aria-hidden="true">${tigerSVG()}</span><div><h1>Kathaippam</h1><p>Le tamoul en français</p></div></button>
       <div class="stats">
         <span class="stat streak" title="Jours d'affilée">${ICON.flame}<b>${liveStreak()}</b></span>
         <span class="stat xp" title="Points gagnés">${ICON.bolt}<b>${P.xp}</b></span>
@@ -875,10 +876,10 @@ function heroHTML() {
   let b, sub, tm = '';
   if (user && freshSignup) { b = `Bienvenue${name} !`; sub = `Vanakam${name} ! Varoungo.`; tm = 'வணக்கம்! வாருங்கோ.'; }
   else if (user) { b = `Bonjour${name}, content de te revoir !`; sub = `Vanakam${name} ! Oungalai tiroumba kandatou santosam.`; tm = 'வணக்கம்! உங்களைத் திரும்பக் கண்டது சந்தோசம்.'; }
-  else { b = 'Vanakam ! Moi, c\'est Puli.'; sub = '« Puli » veut dire tigre. On apprend le tamoul d\'Eelam ensemble ?'; }
+  else { b = 'Vanakam ! Moi, c\'est Puli.'; sub = '« Puli » veut dire tigre. On apprend le tamoul ensemble ?'; }
   return `<section class="hero">${SCENE}
     <div class="speech"><b>${b}</b><span>${sub}</span>${P.tamil && tm ? `<span class="tm">${tm}</span>` : ''}</div>
-    <p class="intro"><b>Kathaippam</b> veut dire « parlons » à Jaffna. Apprends le tamoul familier d'Eelam, écrit en lettres latines, comme ça se prononce.</p>
+    <p class="intro"><b>Kathaippam</b> veut dire « parlons » à Jaffna. Apprends le tamoul familier, écrit en lettres latines, comme ça se prononce.</p>
     ${sb && !user ? '<div class="hero-cta"><span>Garde ta progression sur tous tes appareils.</span><button class="btn" data-act="account">Se connecter</button></div>' : ''}
   </section>`;
 }
@@ -949,6 +950,21 @@ function canCheck() {
   if (e.type === 'match') return S.solved.size === e.pairs.length;
   return true;
 }
+// How a French reader should say the word: e -> é, ai -> aï, soft g -> gu, s between vowels -> ss.
+function phon(ta) {
+  return ta.replace(/[a-z]+/gi, w => {
+    let r = '';
+    for (let i = 0; i < w.length; i++) {
+      const c = w[i], prev = w[i - 1] || '', next = w[i + 1] || '', V = 'aeiouy';
+      if (c === 'e' && !'ao'.includes(prev || '#') && next !== 'u') r += 'é';
+      else if (c === 'i' && prev === 'a') r += 'ï';
+      else if (c === 'g' && 'eiy'.includes(next || '#')) r += 'gu';
+      else if (c === 's' && prev && next && V.includes(prev) && V.includes(next)) r += 'ss';
+      else r += c;
+    }
+    return r;
+  });
+}
 const tmLine = it => P.tamil ? `<span class="tm">${it.tm}</span>` : '';
 
 function exerciseHTML() {
@@ -958,6 +974,7 @@ function exerciseHTML() {
     return `<p class="kicker">${multi ? 'Nouvelle expression' : 'Nouveau mot'}</p>
       <div class="card-new">
         <span class="big">${esc(it.ta)}</span>
+        <span class="phon">Se prononce « ${esc(phon(it.ta))} »</span>
         ${P.tamil ? `<span class="tm">${it.tm}</span>` : ''}
         <span class="fr">${esc(it.fr)}</span>
         ${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}
