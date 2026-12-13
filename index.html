@@ -34,7 +34,7 @@ img{max-width:100%}
   --sel:#0E6E9A; --sel-bg:#E1F0F7;
   --good:#1F7A4D; --good-bg:#DFF2E5; --bad:#B42318; --bad-bg:#FCE4DF;
   --u1:#9BD3DF; --u2:#C9B6D8; --u3:#73BF98; --u4:#A7C4E6; --u5:#E1C2DB; --u6:#98D0C2;
-  --u7:#9AA8CB; --u8:#D1E09C; --u9:#F4BCD5; --u10:#A0D0E8; --u11:#CEC6D8; --u12:#C3DFCD; --u13:#EF92BC; --u14:#C2D8E3; --u15:#DCCBB0; --u16:#B7B7B9;
+  --u7:#9AA8CB; --u8:#D1E09C; --u9:#F4BCD5; --u10:#A0D0E8; --u11:#CEC6D8; --u12:#C3DFCD; --u13:#EF92BC; --u14:#C2D8E3; --u15:#DCCBB0; --u16:#B7B7B9; --u17:#D4E9F8; --u18:#D3E6CC; --u19:#DEDEEC; --u20:#DFE0D5; --u21:#D5C2B4;
   --on-unit:#FFFFFF; --test:#3A2420; --on-test:#FFF3E6; --score-mid:#F57C00; --score-mid-sh:#A85400; --score-lo:#D62839; --score-lo-sh:#8F1A26; --on-score-lo:#FFFFFF; --heart:#E0244F; --flame:#F26B1D;
   --sky1:#FFC94A; --sky2:#FFF1D2; --sun:#FF7A1A; --land:#E9B866; --sea:#1C8DB8; --palm:#1D5731; --trunk:#6B4426;
   --display:"Baloo Thambi 2","Trebuchet MS",system-ui,sans-serif;
@@ -51,7 +51,7 @@ img{max-width:100%}
     --sel:#5EC4F0; --sel-bg:#10283A;
     --good:#5FD08F; --good-bg:#12301F; --bad:#FF8A73; --bad-bg:#3E1A14;
     --u1:#9BD3DF; --u2:#C9B6D8; --u3:#73BF98; --u4:#A7C4E6; --u5:#E1C2DB; --u6:#98D0C2;
-    --u7:#9AA8CB; --u8:#D1E09C; --u9:#F4BCD5; --u10:#A0D0E8; --u11:#CEC6D8; --u12:#C3DFCD; --u13:#EF92BC; --u14:#C2D8E3; --u15:#DCCBB0; --u16:#B7B7B9;
+    --u7:#9AA8CB; --u8:#D1E09C; --u9:#F4BCD5; --u10:#A0D0E8; --u11:#CEC6D8; --u12:#C3DFCD; --u13:#EF92BC; --u14:#C2D8E3; --u15:#DCCBB0; --u16:#B7B7B9; --u17:#D4E9F8; --u18:#D3E6CC; --u19:#DEDEEC; --u20:#DFE0D5; --u21:#D5C2B4;
     --on-unit:#1A0A08; --test:#F8EBDD; --on-test:#1A0A08; --score-mid:#FF9A3D; --score-mid-sh:#A85A12; --score-lo:#FF6B6B; --score-lo-sh:#A8323A; --on-score-lo:#1A0A08; --heart:#FF6B81; --flame:#FF9B4D;
     --sky1:#3B1430; --sky2:#9A3F2C; --sun:#FFB347; --land:#6E4A2A; --sea:#0F4C66; --palm:#0E2A1A; --trunk:#3A2416;
     color-scheme:dark;
@@ -65,7 +65,7 @@ img{max-width:100%}
     --sel:#5EC4F0; --sel-bg:#10283A;
     --good:#5FD08F; --good-bg:#12301F; --bad:#FF8A73; --bad-bg:#3E1A14;
     --u1:#9BD3DF; --u2:#C9B6D8; --u3:#73BF98; --u4:#A7C4E6; --u5:#E1C2DB; --u6:#98D0C2;
-    --u7:#9AA8CB; --u8:#D1E09C; --u9:#F4BCD5; --u10:#A0D0E8; --u11:#CEC6D8; --u12:#C3DFCD; --u13:#EF92BC; --u14:#C2D8E3; --u15:#DCCBB0; --u16:#B7B7B9;
+    --u7:#9AA8CB; --u8:#D1E09C; --u9:#F4BCD5; --u10:#A0D0E8; --u11:#CEC6D8; --u12:#C3DFCD; --u13:#EF92BC; --u14:#C2D8E3; --u15:#DCCBB0; --u16:#B7B7B9; --u17:#D4E9F8; --u18:#D3E6CC; --u19:#DEDEEC; --u20:#DFE0D5; --u21:#D5C2B4;
     --on-unit:#1A0A08; --test:#F8EBDD; --on-test:#1A0A08; --score-mid:#FF9A3D; --score-mid-sh:#A85A12; --score-lo:#FF6B6B; --score-lo-sh:#A8323A; --on-score-lo:#1A0A08; --heart:#FF6B81; --flame:#FF9B4D;
     --sky1:#3B1430; --sky2:#9A3F2C; --sun:#FFB347; --land:#6E4A2A; --sea:#0F4C66; --palm:#0E2A1A; --trunk:#3A2416;
     color-scheme:dark;
@@ -554,11 +554,100 @@ const UNITS = [
     {fr:'printemps', ta:'vasanta kalam', tm:'வசந்தகாலம்', note:'Mot plutôt écrit : au Sri Lanka, il n\'y a pas vraiment de printemps.', alt:['vasantha kalam','vasantham','vasanda kalam','vasantakalam']},
     {fr:'automne', ta:'ilaiyoudir kalam', tm:'இலையுதிர்காலம்', note:'Mot à mot « la saison où les feuilles tombent ». Mot plutôt écrit.', alt:['ilaiyuthir kalam','ilaiyudhir kalam','ilaiyudir kalam']},
   ]},
+  { id:'presenter', title:'Se présenter', sub:'Prénom, âge, d\'où vous venez, où vous habitez', c:'--u1',
+    unitNote:'À Jaffna, la première question après le prénom, c\'est souvent « ningal enda our ? » : de quel village êtes-vous ? On situe les gens par leur village d\'origine.', items:[
+    {fr:'je m\'appelle Ravi', ta:'enra peyar Ravi', tm:'என்ர பெயர் ரவி', note:'Remplacez « Ravi » par votre prénom. Mot à mot « mon nom, Ravi ».', alt:['enra peyar ravi','en peyar ravi','enda peyar ravi']},
+    {fr:'âge', ta:'vayasou', tm:'வயசு', alt:['vayasu','vayassu','vayadhu']},
+    {fr:'quel âge avez-vous ?', ta:'oungalukkou ettanai vayasou ?', tm:'உங்களுக்கு எத்தனை வயசு?', note:'Mot à mot « à vous, combien d\'âge ? ».', alt:['ungalukku eththanai vayasu','oungalukou etanai vayasou','ungalukku ettanai vayasu']},
+    {fr:'j\'ai vingt ans', ta:'enakkou irouvadou vayasou', tm:'எனக்கு இருபது வயசு', note:'Mot à mot « à moi, vingt d\'âge ». Écrit « irubadu », mais on dit plutôt « irouvadou ».', alt:['enakku iruvadu vayasu','enakku irubathu vayasu','enakkou iroubadou vayasou']},
+    {fr:'vous êtes de quel village ?', ta:'ningal enda our ?', tm:'நீங்கள் எந்த ஊர்?', note:'« Our » veut dire village, ville d\'origine.', alt:['ningal entha oor','ningal enda oor','ninga enda our']},
+    {fr:'Jaffna', ta:'yalppanam', tm:'யாழ்ப்பாணம்', note:'Le nom tamoul de Jaffna.', alt:['yaalppaanam','yazhppanam','yalpanam']},
+    {fr:'je viens de Jaffna', ta:'nan yalppanam', tm:'நான் யாழ்ப்பாணம்', note:'Mot à mot « moi, Jaffna ». C\'est comme ça qu\'on répond.', alt:['naan yaalppaanam','nan yazhppanam','nan yalpanam']},
+    {fr:'où habitez-vous ?', ta:'ningal enga iroukkiringal ?', tm:'நீங்கள் எங்க இருக்கிறீங்கள்?', alt:['ningal enga irukkireengal','ningal enga irukiringal','ninga enga irukkiringal']},
+    {fr:'j\'habite en France', ta:'nan pransila iroukkiren', tm:'நான் பிரான்சில இருக்கிறன்', alt:['naan pransila irukkiren','nan fransila irukkiren','nan pransil iroukkiren']},
+    {fr:'je fais des études', ta:'nan padikkiren', tm:'நான் படிக்கிறன்', note:'Mot à mot « j\'étudie ».', alt:['naan padikkiren','nan padikiren']},
+    {fr:'je travaille', ta:'nan velai seyyiren', tm:'நான் வேலை செய்யிறன்', alt:['naan velai seyyiren','nan velai seiyiren','nan vele seyyiren']},
+    {fr:'content, heureux', ta:'santosam', tm:'சந்தோசம்', note:'« Oungalai kandadil santosam » : content de vous voir.', alt:['santhosam','sandosam','santhoasam']},
+  ]},
+  { id:'corps', title:'Le corps', sub:'Tête, yeux, mains, et dire où on a mal', c:'--u1', items:[
+    {fr:'tête', ta:'talai', tm:'தலை', alt:['thalai','tale']},
+    {fr:'cheveux', ta:'mayir', tm:'மயிர்', note:'On dit aussi « talaimayir », les cheveux de la tête.', alt:['mayiru','talaimayir']},
+    {fr:'visage', ta:'mougam', tm:'முகம்', alt:['mugam','mukam']},
+    {fr:'œil, yeux', ta:'kan', tm:'கண்', alt:['kann','kannu']},
+    {fr:'nez', ta:'moukkou', tm:'மூக்கு', alt:['mookku','muku','mouku']},
+    {fr:'bouche', ta:'vay', tm:'வாய்', alt:['vaay','vai']},
+    {fr:'oreille', ta:'kadou', tm:'காது', alt:['kaadu','kaathu','kadu']},
+    {fr:'main', ta:'kai', tm:'கை', alt:['kaai','kay']},
+    {fr:'doigt', ta:'viral', tm:'விரல்', alt:['viralu']},
+    {fr:'pied, jambe', ta:'kal', tm:'கால்', note:'Le même mot pour le pied et la jambe.', alt:['kaal']},
+    {fr:'ventre', ta:'vayirou', tm:'வயிறு', alt:['vayiru','vairu']},
+    {fr:'dos', ta:'moudougou', tm:'முதுகு', alt:['muthugu','mudugu','moudoukou']},
+    {fr:'j\'ai mal à la tête', ta:'talai idikkoudou', tm:'தலை இடிக்குது', note:'Mot à mot « la tête cogne ». Façon de dire du Sri Lanka.', alt:['thalai idikkuthu','talai idikudu','talai idikkudu']},
+    {fr:'j\'ai mal au ventre', ta:'vayirou nogoudou', tm:'வயிறு நோகுது', note:'« Nogoudou » veut dire « ça fait mal ». Marche avec toutes les parties du corps.', alt:['vayiru noguthu','vayiru nogudu','vayirou nogudou']},
+  ]},
+  { id:'resto', title:'Au restaurant', sub:'Commander, épicé ou pas, l\'addition', c:'--u1',
+    unitNote:'Au Sri Lanka, un petit restaurant s\'appelle un « hotel ». On demande toujours avec « -oungo » au bout, la forme polie.', items:[
+    {fr:'restaurant', ta:'hotel', tm:'ஹோட்டல்', note:'Au Sri Lanka, « hotel » veut dire petit restaurant, pas forcément un endroit où dormir.', alt:['hottal','hotal','hottel']},
+    {fr:'repas', ta:'sappadou', tm:'சாப்பாடு', alt:['saappaadu','sapadu','sappadu']},
+    {fr:'je voudrais du riz', ta:'enakkou sorou venoum', tm:'எனக்கு சோறு வேணும்', note:'Mot à mot « à moi, riz, il faut ». Changez « sorou » par ce que vous voulez.', alt:['enakku soru venum','enakkou sorou venum','enaku soru venum']},
+    {fr:'il faut, je veux', ta:'venoum', tm:'வேணும்', alt:['venum','vennum','venoum']},
+    {fr:'je n\'en veux pas', ta:'vendam', tm:'வேண்டாம்', alt:['vendaam','venam','vendam']},
+    {fr:'donnez de l\'eau, s\'il vous plaît', ta:'tanni taroungo', tm:'தண்ணி தாருங்கோ', note:'« Taroungo » : donnez, en vouvoyant.', alt:['thanni tharungo','tanni tarungo','tanni taarungo']},
+    {fr:'le piquant, épicé', ta:'ouraippou', tm:'உறைப்பு', note:'Mot de Jaffna. En Inde on dit « karam ».', alt:['uraippu','ouraipou','uraipu']},
+    {fr:'pas épicé, s\'il vous plaît', ta:'ouraippou vendam', tm:'உறைப்பு வேண்டாம்', alt:['uraippu vendaam','uraipu vendam','ouraipou vendam']},
+    {fr:'encore un peu', ta:'innoum kontcham', tm:'இன்னும் கொஞ்சம்', alt:['innum konjam','innoum konjam','inum kontcham']},
+    {fr:'végétarien', ta:'saivam', tm:'சைவம்', note:'« Saivam » : sans viande ni poisson. « Asaivam » : avec.', alt:['chaivam','saiva','saivem']},
+    {fr:'à emporter', ta:'parsal', tm:'பார்சல்', note:'De l\'anglais « parcel ». C\'est ce qu\'on dit au Sri Lanka.', alt:['parcel','parsel','paarsal']},
+    {fr:'l\'addition, s\'il vous plaît', ta:'bil taroungo', tm:'பில் தாருங்கோ', alt:['bill tharungo','bill tarungo','bil tarungo']},
+  ]},
+  { id:'vetements', title:'Les vêtements', sub:'Chemise, sari, chaussures, et dire que c\'est beau', c:'--u1', items:[
+    {fr:'vêtements', ta:'oudouppou', tm:'உடுப்பு', note:'Mot de Jaffna. En Inde on dit plutôt « dress » ou « touni ».', alt:['uduppu','oudoupou','udupu']},
+    {fr:'chemise, haut', ta:'sattai', tm:'சட்டை', alt:['chattai','satai','sattei']},
+    {fr:'pantalon', ta:'kalsattai', tm:'காற்சட்டை', note:'Mot à mot « chemise des jambes ». Mot du Sri Lanka.', alt:['kaatsattai','kalsatai','kaalsattai']},
+    {fr:'sari', ta:'selai', tm:'சேலை', alt:['seelai','saree','sari']},
+    {fr:'pagne d\'homme (vetti)', ta:'vetti', tm:'வேட்டி', note:'Le tissu blanc que portent les hommes pour les fêtes et au temple.', alt:['veshti','veti','vaetti']},
+    {fr:'jupe', ta:'pavadai', tm:'பாவாடை', alt:['paavaadai','pavadei']},
+    {fr:'chaussures', ta:'sappattou', tm:'சப்பாத்து', note:'Mot du Sri Lanka, du portugais « sapato ».', alt:['sappaaththu','sapattu','sappattu']},
+    {fr:'sandales, tongs', ta:'serouppou', tm:'செருப்பு', alt:['seruppu','serupu','cheruppu']},
+    {fr:'chapeau, casquette', ta:'toppi', tm:'தொப்பி', alt:['thoppi','topi']},
+    {fr:'lunettes', ta:'kannadi', tm:'கண்ணாடி', note:'Veut aussi dire « miroir » et « verre ».', alt:['kannaadi','kanadi']},
+    {fr:'beau, joli', ta:'vadivou', tm:'வடிவு', note:'Mot de Jaffna, très utilisé. En Inde on dit « azhagou ».', alt:['vadivu','vadivo']},
+    {fr:'c\'est beau', ta:'vadiva iroukkou', tm:'வடிவா இருக்கு', alt:['vadivaa irukku','vadiva irukku','vadiva iroukou']},
+  ]},
+  { id:'animaux', title:'Les animaux', sub:'Chien, chat, éléphant, et le tigre', c:'--u1', items:[
+    {fr:'animal', ta:'mirougam', tm:'மிருகம்', alt:['mirugam','mrugam','mirukam']},
+    {fr:'chien', ta:'nay', tm:'நாய்', alt:['naay','nai','naai']},
+    {fr:'chat', ta:'pounai', tm:'பூனை', alt:['poonai','punai','pounei']},
+    {fr:'vache, bœuf', ta:'madou', tm:'மாடு', note:'Pour la vache qui donne du lait, on dit aussi « pasou ».', alt:['maadu','madu']},
+    {fr:'coq', ta:'seval', tm:'சேவல்', alt:['seeval','cheval','sevval']},
+    {fr:'oiseau', ta:'kourouvi', tm:'குருவி', note:'Veut dire « petit oiseau ». Le mot général est « paravai ».', alt:['kuruvi','kourvi']},
+    {fr:'corbeau', ta:'kagam', tm:'காகம்', note:'On en voit partout à Jaffna.', alt:['kaakam','kakam','kaagam']},
+    {fr:'singe', ta:'kourangou', tm:'குரங்கு', alt:['kurangu','kourangu','kurangou']},
+    {fr:'serpent', ta:'pambou', tm:'பாம்பு', alt:['paambu','pambu']},
+    {fr:'éléphant', ta:'yanai', tm:'யானை', alt:['yaanai','yanei','aanai']},
+    {fr:'tigre', ta:'pouli', tm:'புலி', note:'Comme Puli, la mascotte !', alt:['puli','pully']},
+    {fr:'moustique', ta:'noulambou', tm:'நுளம்பு', note:'Mot du Sri Lanka. En Inde on dit « kosou ».', alt:['nulambu','noulambu','nulampu']},
+  ]},
+  { id:'sports', title:'Sports et loisirs', sub:'Jouer, courir, nager, le cricket', c:'--u1', items:[
+    {fr:'sport, jeu', ta:'vilaiyattou', tm:'விளையாட்டு', alt:['vilaiyaattu','vilayattu','vilaiyatou']},
+    {fr:'jouer', ta:'vilaiyada', tm:'விளையாட', alt:['vilaiyaada','vilayada']},
+    {fr:'on joue ?', ta:'vilaiyaduvoma ?', tm:'விளையாடுவோமா?', alt:['vilaiyaaduvoma','vilayaduvoma','vilaiyadouvoma']},
+    {fr:'cricket', ta:'kirikket', tm:'கிரிக்கெட்', note:'Le sport numéro un au Sri Lanka.', alt:['cricket','kiriket','krikket']},
+    {fr:'football', ta:'outaipandou', tm:'உதைபந்து', note:'Mot à mot « balle qu\'on frappe du pied ». On dit aussi juste « football ».', alt:['uthaipanthu','udaipandu','football','outhaipandou']},
+    {fr:'courir', ta:'oda', tm:'ஓட', alt:['ooda','odaa']},
+    {fr:'nager', ta:'ninda', tm:'நீந்த', alt:['neentha','neenda','nintha']},
+    {fr:'marcher', ta:'nadakka', tm:'நடக்க', alt:['nadaka','nadakkaa']},
+    {fr:'danser', ta:'ada', tm:'ஆட', alt:['aada','aadaa']},
+    {fr:'chanter', ta:'pada', tm:'பாட', alt:['paada','paadaa']},
+    {fr:'vélo', ta:'saikil', tm:'சைக்கிள்', note:'À Jaffna, tout le monde circule à vélo.', alt:['cycle','saikkil','saikel']},
+    {fr:'la mer', ta:'kadal', tm:'கடல்', alt:['kadel','kadhal']},
+    {fr:'j\'aime le cricket', ta:'enakkou kirikket pidikkoum', tm:'எனக்கு கிரிக்கெட் பிடிக்கும்', note:'Mot à mot « à moi, le cricket plaît ». Changez « kirikket » par ce que vous aimez.', alt:['enakku cricket pidikkum','enakku kiriket pidikkum','enakkou kirikket pidikoum']},
+  ]},
 ];
 
 // Learning order: greet, then the building blocks (pronouns, question words), the people around you,
 // concrete nouns, verbs, and finally the sentences that combine them.
-const ORDER = ['salut', 'pronoms', 'utiles', 'verbes', 'chiffres', 'famille', 'oncles', 'couple', 'aliments', 'maison', 'temps', 'calendrier', 'phrases', 'actions', 'directions'];
+const ORDER = ['salut', 'pronoms', 'utiles', 'verbes', 'chiffres', 'presenter', 'famille', 'oncles', 'couple', 'corps', 'aliments', 'resto', 'maison', 'vetements', 'animaux', 'temps', 'calendrier', 'sports', 'phrases', 'actions', 'directions'];
 UNITS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 UNITS.forEach((u, i) => { u.c = `--u${i + 1}`; });
 
@@ -622,9 +711,9 @@ const TEST_EVERY = 4, TESTS = [];
 LESSONS.length = 0;
 UNITS.forEach((u, i) => {
   LESSONS.push(...u.lessons);
-  const last = i === UNITS.length - 1;
-  if ((i + 1) % TEST_EVERY === 0 || last) {
-    const start = i - (i % TEST_EVERY);   // the last test covers whatever units are left
+  const left = UNITS.length - 1 - i;      // units still to come after this one
+  if (((i + 1) % TEST_EVERY === 0 && left >= 2) || left === 0) {
+    const start = TESTS.length * TEST_EVERY;   // the last test also takes a leftover unit
     const n = TESTS.length + 1, from = start + 1, group = UNITS.slice(start, i + 1);
     const tu = { id:`test-${n}`, title:`Test ${n}`, sub:`Les mots des unités ${from} à ${i + 1}`, isTest:true, after:u.id, items:group.flatMap(g => g.items) };
     const T = { id:tu.id, unit:tu, items:tu.items, kind:'test', label:tu.sub };
@@ -1055,7 +1144,7 @@ function ipaWord(w) {
     if (p && p.c === c) { out += 'ː'; return; }                        // doubled nasal / liquid
     if (c === 'r') { out += n && n.c === 'r' ? 't' : p && p.c === 'n' ? 'dr' : 'r'; return; }  // ற்ற -> tː, ன்ற -> ndr
     if (STOP[c]) {
-      if (!n) return;                                                   // silent sandhi consonant at word end
+      if (!n) { if (c !== 'ʈ') return; out += 'ʈ'; return; }           // க் ச் த் ப் at word end are sandhi and silent; ட் (cricket) is said
       if (n && n.c === c) { out += c === 'c' ? 'tʃ' : STOP[c][0]; return; }
       if (!p) { out += STOP[c][0]; return; }
       if (p.c && NASAL.has(p.c)) { out += STOP[c][1]; return; }
