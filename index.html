@@ -186,7 +186,7 @@ p{margin:0}
 .card-new{background:var(--surface);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .card-new .big{font:800 2.4rem/1.1 var(--display);color:var(--primary);word-break:break-word}
 .card-new .fr{font-size:1.2rem;font-weight:600}
-.card-new .phon{margin-top:-2px;font-size:.98rem;color:var(--muted);font-style:italic}
+.card-new .phon{margin-top:-2px;font:500 1.05rem/1.3 "Charis SIL","Doulos SIL","Gentium Plus","Times New Roman",serif;color:var(--muted);letter-spacing:.02em}
 .card-new .tm{font-size:1rem}
 .note{font-size:.95rem;color:var(--muted);max-width:52ch}
 .card-new .note{margin-top:10px;padding-top:14px;border-top:2px dashed var(--line)}
@@ -950,21 +950,47 @@ function canCheck() {
   if (e.type === 'match') return S.solved.size === e.pairs.length;
   return true;
 }
-// How a French reader should say the word: e -> é, ai -> aï, soft g -> gu, s between vowels -> ss.
-function phon(ta) {
-  return ta.replace(/[a-z]+/gi, w => {
-    let r = '';
-    for (let i = 0; i < w.length; i++) {
-      const c = w[i], prev = w[i - 1] || '', next = w[i + 1] || '', V = 'aeiouy';
-      if (c === 'e' && !'ao'.includes(prev || '#') && next !== 'u') r += 'é';
-      else if (c === 'i' && prev === 'a') r += 'ï';
-      else if (c === 'g' && 'eiy'.includes(next || '#')) r += 'gu';
-      else if (c === 's' && prev && next && V.includes(prev) && V.includes(next)) r += 'ss';
-      else r += c;
+// IPA transcription built from the Tamil script, with spoken Jaffna rules
+// (stops are voiced between vowels and after a nasal, doubled stops stay voiceless).
+const TA_V = {'அ':'a','ஆ':'aː','இ':'i','ஈ':'iː','உ':'u','ஊ':'uː','எ':'e','ஏ':'eː','ஐ':'ai̯','ஒ':'o','ஓ':'oː','ஔ':'au̯'};
+const TA_S = {'ா':'aː','ி':'i','ீ':'iː','ு':'u','ூ':'uː','ெ':'e','ே':'eː','ை':'ai̯','ொ':'o','ோ':'oː','ௌ':'au̯'};
+const TA_C = {'க':'k','ங':'ŋ','ச':'c','ஞ':'ɲ','ட':'ʈ','ண':'ɳ','த':'t','ந':'n̪','ப':'p','ம':'m','ய':'j','ர':'ɾ','ல':'l','வ':'ʋ','ழ':'ɻ','ள':'ɭ','ற':'r','ன':'n','ஜ':'dʒ','ஷ':'ʃ','ஸ':'s','ஹ':'h'};
+// [initial, after a nasal, between vowels]
+const STOP = { k:['k','ɡ','ɡ'], c:['s','dʒ','s'], 'ʈ':['ʈ','ɖ','ɖ'], t:['t̪','d̪','d̪'], p:['p','b','b'] };
+const NASAL = new Set(['ŋ','ɲ','ɳ','n̪','m','n']);
+function ipaWord(w) {
+  const T = [];
+  for (let i = 0; i < w.length; i++) {
+    const ch = w[i];
+    if (TA_V[ch]) T.push({ v:TA_V[ch] });
+    else if (TA_C[ch]) {
+      T.push({ c:TA_C[ch] });
+      const nx = w[i + 1];
+      if (nx === '்') i++;
+      else if (TA_S[nx]) { T.push({ v:TA_S[nx] }); i++; }
+      else T.push({ v:'a' });
     }
-    return r;
+  }
+  let out = '';
+  T.forEach((t, i) => {
+    if (t.v) { out += t.v; return; }
+    const p = T[i - 1], n = T[i + 1], c = t.c;
+    if (p && p.c === c && STOP[c]) { out += 'ː'; return; }            // second half of a doubled stop
+    if (p && p.c === c) { out += 'ː'; return; }                        // doubled nasal / liquid
+    if (c === 'r') { out += n && n.c === 'r' ? 't' : p && p.c === 'n' ? 'dr' : 'r'; return; }  // ற்ற -> tː, ன்ற -> ndr
+    if (STOP[c]) {
+      if (!n) return;                                                   // silent sandhi consonant at word end
+      if (n && n.c === c) { out += c === 'c' ? 'tʃ' : STOP[c][0]; return; }
+      if (!p) { out += STOP[c][0]; return; }
+      if (p.c && NASAL.has(p.c)) { out += STOP[c][1]; return; }
+      if (p.v) { out += STOP[c][2]; return; }
+      out += STOP[c][0]; return;
+    }
+    out += c;
   });
+  return out;
 }
+function ipa(tm) { return '[' + tm.replace(/[஀-௿]+/g, ipaWord).replace(/\s*\?\s*$/, '').replace(/[!?]/g, '').trim() + ']'; }
 const tmLine = it => P.tamil ? `<span class="tm">${it.tm}</span>` : '';
 
 function exerciseHTML() {
@@ -974,7 +1000,7 @@ function exerciseHTML() {
     return `<p class="kicker">${multi ? 'Nouvelle expression' : 'Nouveau mot'}</p>
       <div class="card-new">
         <span class="big">${esc(it.ta)}</span>
-        <span class="phon">Se prononce « ${esc(phon(it.ta))} »</span>
+        <span class="phon">${esc(ipa(it.tm))}</span>
         ${P.tamil ? `<span class="tm">${it.tm}</span>` : ''}
         <span class="fr">${esc(it.fr)}</span>
         ${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}
