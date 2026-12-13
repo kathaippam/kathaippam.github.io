@@ -186,7 +186,8 @@ p{margin:0}
 .card-new{background:var(--surface);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .card-new .big{font:800 2.4rem/1.1 var(--display);color:var(--primary);word-break:break-word}
 .card-new .fr{font-size:1.2rem;font-weight:600}
-.vocab .phon{font:500 .92rem/1.3 "Charis SIL","Doulos SIL","Gentium Plus","Times New Roman",serif;color:var(--muted);letter-spacing:.02em}
+.vocab .phon{display:block;margin-top:1px;font:600 1rem/1.25 "Charis SIL","Doulos SIL","Gentium Plus","Times New Roman",serif;color:var(--ink);opacity:.75;letter-spacing:.02em}
+.vocab .ta{display:block;line-height:1.2}
 .card-new .phon{margin-top:-2px;font:500 1.05rem/1.3 "Charis SIL","Doulos SIL","Gentium Plus","Times New Roman",serif;color:var(--muted);letter-spacing:.02em}
 .card-new .tm{font-size:1rem}
 .note{font-size:.95rem;color:var(--muted);max-width:52ch}
@@ -825,7 +826,7 @@ function renderSheet() {
         <li><b>tch</b> comme dans « tchèque »</li>
       </ul></div>
       <ul class="vocab">${u.items.map(it => `<li>
-        <div><span class="ta">${esc(it.ta)}</span><br><span class="phon">${esc(ipa(it.tm))}</span>${P.tamil ? `<br><span class="tm">${it.tm}</span>` : ''}</div>
+        <div><span class="ta">${esc(it.ta)}</span><span class="phon">${esc(ipa(it.tm))}</span>${P.tamil ? `<br><span class="tm">${it.tm}</span>` : ''}</div>
         <div class="frc">${esc(it.fr)}</div>
         ${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}
       </li>`).join('')}</ul>
